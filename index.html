@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision Joëlle — Électrocinétique</title>
+<meta name="theme-color" content="#1F4E79">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231F4E79'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23FFB74D'/%3E%3C/svg%3E">
+<style>
+:root{--azur:#1F4E79;--azurc:#E8F1FA;--vert:#2E7D32;--vertc:#E8F5E9;--orange:#D35400;--orangec:#FFF1E0;--rouge:#B71C1C;--rougec:#FDECEA;--violet:#5B2C83;--violetc:#F1E9F8;--gris:#5F6B7A;--bg:#F4F6F9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Fira Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:#1c2733}
+#app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{background:#fff;border-right:1px solid #d9e1ea;position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:30px}
+aside .brand{background:linear-gradient(135deg,#1F4E79,#2d6ca8);color:#fff;padding:16px 16px 12px;border-bottom:4px solid var(--orange)}
+aside .brand b{font-size:19px;display:block}
+aside .brand span{font-size:12.5px;opacity:.9}
+#prog{margin:10px 14px 2px;font-size:12.5px;color:var(--gris)}
+#prog .bar{height:7px;background:#e3e9f0;border-radius:6px;margin-top:4px;overflow:hidden}
+#prog .bar i{display:block;height:100%;background:var(--vert);width:0;transition:width .4s}
+.grp{margin:10px 0 0}
+.grp h4{margin:0;padding:6px 16px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--azur);background:var(--azurc)}
+.grp button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:7px 16px;font:inherit;font-size:14px;color:#1c2733;cursor:pointer;border-left:4px solid transparent}
+.grp button:hover{background:#f1f5f9}
+.grp button.on{background:#fff4e8;border-left-color:var(--orange);font-weight:600}
+.grp button .ck{width:16px;height:16px;border-radius:50%;border:2px solid #b9c4d1;flex:none;font-size:11px;line-height:12px;text-align:center;color:#fff}
+.grp button.done .ck{background:var(--vert);border-color:var(--vert)}
+#content{min-width:0;padding:0 22px 40px}
+#topbar{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
+#burger{display:none;border:2px solid var(--azur);background:#fff;color:var(--azur);border-radius:10px;font-weight:700;padding:6px 12px;cursor:pointer;font:inherit}
+#crumb{font-size:13px;color:var(--gris)}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+@media(max-width:1180px){main{grid-template-columns:1fr}}
+@media(max-width:900px){#app{grid-template-columns:1fr}aside{position:fixed;z-index:20;width:290px;left:-300px;transition:left .25s;box-shadow:2px 0 14px rgba(0,0,0,.2)}aside.open{left:0}#burger{display:block}#content{padding:0 12px 40px}}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,40,70,.12);overflow:hidden}
+.card h2{margin:0;padding:11px 16px;font-size:16px;background:var(--azurc);color:var(--azur);border-bottom:1px solid #cfe0f1}
+svg{display:block;width:100%;height:auto}
+#panel{padding:0 0 12px}
+#stepbody{padding:12px 16px;font-size:15px;line-height:1.5;min-height:230px}
+#stepbody h3{margin:0 0 6px;font-size:17px;color:var(--vert)}
+.ctrl{display:flex;gap:8px;align-items:center;padding:4px 16px 0;flex-wrap:wrap}
+.ctrl button,.nx button{border:0;background:var(--azur);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit;font-size:14px}
+.ctrl button.sec,.nx button.sec{background:#e3e9f0;color:var(--azur)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
+.dots i{width:11px;height:11px;border-radius:50%;background:#cfd8e3;display:block;cursor:pointer}
+.dots i.on{background:var(--orange)}
+.dots i.done{background:var(--vert)}
+.nx{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.eq{background:var(--azurc);border-left:4px solid var(--azur);padding:6px 10px;margin:7px 0;border-radius:4px;font-size:15px;overflow-x:auto}
+.good{background:var(--vertc);border-left:4px solid var(--vert);padding:6px 10px;margin:7px 0;border-radius:4px}
+.warn{background:var(--rougec);border-left:4px solid var(--rouge);padding:6px 10px;margin:7px 0;border-radius:4px}
+.tip{background:var(--orangec);border-left:4px solid var(--orange);padding:6px 10px;margin:7px 0;border-radius:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.9em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:var(--orange)}
+.mat{display:inline-grid;gap:2px 10px;padding:4px 10px;border-left:2px solid #333;border-right:2px solid #333;border-radius:6px;text-align:center;vertical-align:middle;font-size:15px}
+.mat span{padding:0 2px}
+/* SVG */
+.wire{stroke:#222;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sym{stroke:#222;stroke-width:2.4;fill:#fff}
+.lbl{font-size:15px;fill:#222}
+.cell{font-size:26px;fill:#1c2733;font-weight:600;text-anchor:middle}
+.cell.o{fill:#D35400}.cell.g{fill:#9aa5b1}.cell.b{fill:#1F4E79}.cell.r{fill:#B71C1C}
+.term{font-size:18px;fill:#1c2733;font-weight:600}.term.big{font-size:23px}.term.g{fill:#2E7D32}.term.r{fill:#B71C1C}
+.cap{font-size:14px;fill:#5F6B7A;text-anchor:middle}
+.big{font-size:19px;fill:#1c2733}
+.nodelbl{font-size:17px;font-weight:700;fill:var(--azur)}
+.cur{font-size:15px;font-weight:700;fill:var(--rouge)}
+.grn{font-size:15px;font-weight:700;fill:var(--vert)}
+[data-s]{opacity:0;transition:opacity .6s;pointer-events:none}
+[data-s].show{opacity:1}
+.flow{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:0.1 15.9;animation:mv linear infinite}
+@keyframes mv{to{stroke-dashoffset:-16}}
+.halo{fill:none;stroke:var(--orange);stroke-width:3;stroke-dasharray:8 6;animation:hl 1.2s linear infinite}
+@keyframes hl{to{stroke-dashoffset:-28}}
+.box{fill:rgba(211,84,0,.06);stroke:var(--orange);stroke-width:3;stroke-dasharray:9 6;animation:hl 1.4s linear infinite}
+.hlp{fill:none;stroke:var(--orange);stroke-width:9;stroke-linecap:round;stroke-opacity:.45}
+.chip{fill:#fff;stroke:var(--rouge);stroke-width:1.5}
+.chipg{fill:#fff;stroke:var(--vert);stroke-width:1.5}
+.chipb{fill:#fff;stroke:var(--azur);stroke-width:1.5}
+.lab{display:grid;grid-template-columns:210px 1fr;gap:6px 12px;padding:12px 18px 6px;align-items:center;font-size:14px}
+.lab span{display:flex;gap:12px;align-items:center}
+.lab input[type=range]{width:100%}
+.lab output{min-width:52px;text-align:right;font-weight:700;color:var(--azur)}
+.res{display:flex;gap:10px;flex-wrap:wrap;padding:6px 16px 8px}
+.res div{background:var(--azurc);border-radius:8px;padding:8px 12px;font-size:15px}
+.res b{color:var(--azur)}
+/* pages */
+#page{padding:20px 24px;font-size:15.5px;line-height:1.55}
+#page h2{margin:0 0 6px;padding:0;background:none;border:0;font-size:24px;color:var(--azur)}
+#page h3{margin:18px 0 6px;color:var(--vert);font-size:18px}
+.plan{border-collapse:collapse;width:100%;margin:8px 0}
+.plan td,.plan th{border-bottom:1px solid #e1e8ef;padding:8px 8px;text-align:left;vertical-align:top;font-size:14.5px}
+.plan th{background:var(--azurc);color:var(--azur)}
+.plan a,.lnk{color:var(--azur);font-weight:600;cursor:pointer;text-decoration:underline}
+.plan input{width:18px;height:18px;accent-color:var(--vert)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:12px 0}
+.cd{border-radius:12px;padding:12px 14px;border:2px solid;font-size:14.5px}
+.cd h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+.cd.a{background:var(--azurc);border-color:var(--azur)} .cd.a h4{color:var(--azur)}
+.cd.v{background:var(--vertc);border-color:var(--vert)} .cd.v h4{color:var(--vert)}
+.cd.o{background:var(--orangec);border-color:var(--orange)} .cd.o h4{color:var(--orange)}
+.cd.r{background:var(--rougec);border-color:var(--rouge)} .cd.r h4{color:var(--rouge)}
+.cd.p{background:var(--violetc);border-color:var(--violet)} .cd.p h4{color:var(--violet)}
+.cd ul{margin:4px 0 0;padding-left:18px}
+.q{border:1px solid #d9e1ea;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border:2px solid #cfd8e3;border-radius:10px;background:#fff;font:inherit;font-size:14.5px;cursor:pointer}
+.q button:hover{border-color:var(--azur)}
+.q button.ok{background:var(--vertc);border-color:var(--vert)}
+.q button.ko{background:var(--rougec);border-color:var(--rouge)}
+.ex{background:#EEF3F9;border-left:4px solid var(--azur);padding:8px 12px;border-radius:4px;margin:6px 0}
+.q .ex{display:none;margin-top:6px;font-size:14px;background:var(--orangec);border-left:4px solid var(--orange);padding:6px 10px;border-radius:4px}
+.score{font-size:20px;font-weight:700;color:var(--azur);margin:10px 0}
+.pill{display:inline-block;background:var(--azurc);color:var(--azur);border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-left:6px}
+
+/* ---- défis : chrono, QCM d'exercice, examen, badges ---- */
+#chal{margin:10px 14px 0;padding:10px 12px;border-radius:10px;background:var(--orangec);border-left:5px solid var(--orange);font-size:14.5px}
+#chal .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#chal button{border:0;background:var(--orange);color:#fff;padding:7px 13px;border-radius:8px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+#chal button.sec{background:#fff;color:var(--orange);border:2px solid var(--orange)}
+#chal .tm{font-size:30px;font-weight:800;color:var(--azur);font-variant-numeric:tabular-nums;min-width:86px}
+#chal .tm.low{color:var(--rouge);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.45}}
+#chal .pb{height:7px;background:#fff;border-radius:6px;margin-top:8px;overflow:hidden}
+#chal .pb i{display:block;height:100%;background:var(--orange)}
+#chal .note{margin-top:6px;font-size:13px;color:var(--gris)}
+#chal .ans{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+#chal .ans label{display:flex;flex-direction:column;font-size:13px;color:var(--gris);font-weight:600}
+#chal .ans input{width:110px;padding:7px 8px;border:2px solid #cfd8e3;border-radius:8px;font:inherit;font-size:16px}
+#chal .ans input.ok{border-color:var(--vert);background:var(--vertc)}
+#chal .ans input.ko{border-color:var(--rouge);background:var(--rougec)}
+#qcmcard{margin-top:18px;padding:0 0 12px}
+#qcmcard .in{padding:4px 16px}
+.q button.sel{border-color:var(--azur);background:var(--azurc)}
+.q button:disabled{cursor:default}
+.cd.g{background:#f1f3f6;border-color:#cfd6df;color:#8a95a3}.cd.g h4{color:#8a95a3}
+.bdg{font-size:34px;line-height:1}
+#reset{padding:14px 14px 0}
+#reset button{width:100%;border:2px dashed #c9d3df;background:#fff;color:var(--gris);border-radius:10px;padding:8px;font:inherit;font-size:13px;cursor:pointer}
+#reset button.sure{border-color:var(--rouge);color:var(--rouge);background:var(--rougec);font-weight:700}
+#pts{margin-top:6px;font-weight:700;color:var(--orange)}
+#xtimer{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--orange);padding:8px 0;font-size:26px;font-weight:800;color:var(--azur);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side">
+  <div class="brand"><b>⚡ Révision Joëlle</b><span>Électrocinétique · nodale et mailles</span></div>
+  <div id="prog"></div>
+  <div id="menu"></div>
+  <div id="reset"><button id="rbtn">↺ Recommencer ma progression</button></div>
+</aside>
+<div id="content">
+  <div id="topbar"><button id="burger">☰ Menu</button><span id="crumb"></span></div>
+  <main id="main">
+    <section class="card" id="figcard"><h2 id="stitle"></h2><svg id="svg" viewBox="0 0 780 340"></svg><div id="labbox"></div></section>
+    <section class="card" id="panel">
+      <h2 id="ptitle">Explication</h2>
+      <div id="chal" style="display:none"></div>
+      <div id="stepbody"></div>
+      <div class="ctrl"><button id="prev" class="sec">◀ Précédent</button><button id="next">Suivant ▶</button><button id="replay" class="sec">↺ Recommencer</button><button id="auto" class="sec">▶ Lecture auto</button></div>
+      <div class="dots" id="dots"></div>
+    </section>
+  </main>
+  <div id="page" class="card" style="display:none"></div>
+  <div id="qcmcard" class="card" style="display:none"></div>
+  <div class="nx"><button id="sprev" class="sec">◀ Scène précédente</button><button id="snext">Scène suivante ▶</button></div>
+</div>
+</div>
+<script>
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("svg");
+let SC=null, step=0, timer=null;
+
+/* ---------- petites fonctions de dessin ---------- */
+function mk(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!==undefined)e.textContent=txt;return e}
+function add(node,range){ // range "a-b" ou "a" : étapes où l'élément est visible
+  if(range!==undefined&&range!==null){node.dataset.s=range;}
+  svg.appendChild(node);return node}
+function inRange(r,s){const p=String(r).split("-");const a=+p[0],b=p.length>1?+p[1]:a;return s>=a&&s<=b}
+function wire(pts,range){return add(mk("path",{class:"wire",d:"M"+pts.map(p=>p.join(",")).join(" L")}),range)}
+function dot(x,y,range){return add(mk("circle",{cx:x,cy:y,r:4.5,fill:"#111"}),range)}
+function text(x,y,s,cls,range,anchor){return add(mk("text",{x,y,class:cls||"lbl","text-anchor":anchor||"middle"},s),range)}
+function zig(x1,y1,x2,y2,body=58){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,lead=(L-body)/2;
+  const P=[[x1,y1],[x1+ux*lead,y1+uy*lead]];const n=6;
+  for(let i=0;i<n;i++){const t=lead+body*(i+.5)/n,a=(i%2?-1:1)*9;P.push([x1+ux*t+nx*a,y1+uy*t+ny*a])}
+  P.push([x2-ux*lead,y2-uy*lead],[x2,y2]);return P}
+function resistor(x1,y1,x2,y2,label,side,range){wire(zig(x1,y1,x2,y2),range);
+  const mx=(x1+x2)/2,my=(y1+y2)/2;
+  if(y1===y2)text(mx,my-18,label,"lbl",range);
+  else text(mx+(side==="l"?-18:18),my+5,label,"lbl",range,side==="l"?"end":"start")}
+function vsrc(cx,cy,vert,plusFirst,label,side,range){ // plusFirst : borne + vers le haut (vert) / la gauche (horiz)
+  add(mk("circle",{class:"sym",cx,cy,r:17}),range);
+  const o=7;
+  if(vert){text(cx,cy+(plusFirst?-o:o)+5,"+","lbl",range);text(cx,cy+(plusFirst?o:-o)+5,"−","lbl",range)}
+  else{text(cx+(plusFirst?-o:o),cy+5,"+","lbl",range);text(cx+(plusFirst?o:-o),cy+5,"−","lbl",range)}
+  if(label){ if(vert)text(cx+(side==="l"?-26:26),cy+5,label,"lbl",range,side==="l"?"end":"start"); else text(cx,cy-26,label,"lbl",range)}}
+function isrc(cx,cy,dir,label,side,range){ // dir : "up" ou "down"
+  add(mk("circle",{class:"sym",cx,cy,r:17}),range);
+  const s=dir==="up"?1:-1;
+  add(mk("path",{d:`M${cx},${cy+11*s} L${cx},${cy-11*s} M${cx-6},${cy-5*s} L${cx},${cy-11*s} L${cx+6},${cy-5*s}`,stroke:"#222","stroke-width":2.4,fill:"none","stroke-linecap":"round"}),range);
+  if(label)text(cx+(side==="l"?-26:26),cy+5,label,"lbl",range,side==="l"?"end":"start")}
+function ground(x,y,range){const g=[mk("path",{class:"wire",d:`M${x},${y} L${x},${y+10} M${x-14},${y+10} L${x+14},${y+10} M${x-9},${y+16} L${x+9},${y+16} M${x-4},${y+22} L${x+4},${y+22}`})];g.forEach(n=>add(n,range))}
+function flow(pts,amps,color,range,w){ // pts dans le sens du courant ; vitesse ∝ amps
+  const p=add(mk("path",{class:"flow",d:"M"+pts.map(q=>q.join(",")).join(" L"),stroke:color||"#E65100","stroke-width":w||5}),range);
+  const sp=Math.max(10,20*Math.abs(amps));p.style.animationDuration=(16/sp)+"s";return p}
+function chip(x,y,s,cls,range,w){const wd=w||s.length*8.6+14;
+  add(mk("rect",{x:x-wd/2,y:y-15,width:wd,height:24,rx:7,class:cls||"chip"}),range);
+  return text(x,y+2,s,"cur",range)}
+function arrow(x1,y1,x2,y2,col,range){const a=Math.atan2(y2-y1,x2-x1),h=9;return add(mk('path',{d:`M${x1},${y1} L${x2},${y2} M${x2-h*Math.cos(a-0.5)},${y2-h*Math.sin(a-0.5)} L${x2},${y2} L${x2-h*Math.cos(a+0.5)},${y2-h*Math.sin(a+0.5)}`,stroke:col,'stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}),range)}
+function clear(){while(svg.firstChild)svg.removeChild(svg.firstChild)}
+function F(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`}
+
+/* ---------- les scènes ---------- */
+const SCENES=[];
+
+/* 0 : loi d'Ohm */
+SCENES.push({id:"ohm",name:"Loi d'Ohm",title:"Dans une résistance, le courant va du potentiel HAUT vers le BAS",lab:"ohm",vb:"0 0 780 300"});
+/* 1 : KCL */
+SCENES.push({id:"kcl",name:"Loi des nœuds",title:"KCL : tout ce qui entre dans un nœud en ressort",lab:"kcl",vb:"0 0 780 340"});
+
+/* 2 : nodale exemple 1 */
+function geomNodal(){ // dessine le circuit de l'exemple 1 et renvoie les coordonnées utiles
+  const T=90,B=270,X1=250,X2=520,XL=90,XR=690;
+  wire([[XL,B],[XL,B-65]]);wire([[XL,T+65],[XL,T],[X1,T]]);
+  isrc(XL,180,"up","4 A","l");
+  resistor(X1,T,X2,T,"2 Ω");wire([[X2,T],[XR,T],[XR,T+65]]);isrc(XR,180,"down","1 A","r");wire([[XR,B-65],[XR,B],[XL,B]]);
+  resistor(X1,T,X1,B,"4 Ω","l");resistor(X2,T,X2,B,"4 Ω","r");
+  dot(X1,T);dot(X2,T);dot(X1,B);dot(X2,B);ground(385,B);
+  return {T,B,X1,X2,XL,XR}}
+SCENES.push({id:"nodal",name:"Nodale pas à pas",title:"Analyse nodale — l'exemple 1 (4 A, 4 Ω, 2 Ω, 4 Ω, 1 A)",vb:"0 0 780 340",
+ build(){const g=geomNodal(),{T,B,X1,X2,XL,XR}=g;
+  text(X1-8,T-14,"v₁","nodelbl","0-3","end");text(X2+8,T-14,"v₂","nodelbl","0-3","start");
+  text(385,B+48,"masse = 0 V","lbl","1-5");
+  add(mk("circle",{cx:385,cy:B+8,r:26,class:"halo"}),"1");
+  // étape 2 : nœud 1
+  add(mk("circle",{cx:X1,cy:T,r:15,class:"halo"}),"2");
+  chip(135,T-30,"4 A entre","chipg","2",92);chip(X1+46,T+78,"v₁/4 ↓","chip","2");chip(X1+120,T+40,"(v₁−v₂)/2 →","chip","2",124);
+  // étape 3 : nœud 2
+  add(mk("circle",{cx:X2,cy:T,r:15,class:"halo"}),"3");
+  chip(X2-120,T+40,"(v₁−v₂)/2 entre","chipg","3",140);chip(X2-50,T+78,"v₂/4 ↓","chip","3");chip(X2+110,T-30,"1 A →","chip","3");
+  // étape 4 : valeurs
+  text(X1-8,T-14,"v₁ = 8 V","nodelbl","4-5","end");text(X2+8,T-14,"v₂ = 4 V","nodelbl","4-5","start");
+  // étape 5 : courants réels animés
+  flow([[XL,B],[XL,T],[X1,T]],4,"#D35400","5");flow([[X1,T],[X1,B]],2,"#D35400","5");flow([[X1,T],[X2,T]],2,"#D35400","5");
+  flow([[X2,T],[X2,B]],1,"#D35400","5");flow([[X2,T],[XR,T],[XR,B]],1,"#D35400","5");
+  flow([[XR,B],[X2,B]],1,"#D35400","5");flow([[X2,B],[X1,B]],2,"#D35400","5");flow([[X1,B],[XL,B]],4,"#D35400","5");
+  text(X1+26,175,"2 A","cur","5","start");text(X2-26,175,"1 A","cur","5","end");text(385,T+30,"2 A","cur","5");text(160,T-12,"4 A","cur","5");
+  },
+ steps:[
+ {t:"Le circuit",h:`<p>Deux sources de courant (4 A et 1 A) et trois résistances. On cherche les <b class="a">tensions des nœuds</b> du haut.</p><p>Il y a <b>3 nœuds</b> : la masse (fil du bas), le nœud 1 et le nœud 2. On aura donc <b>3 − 1 = 2 équations</b>.</p>`},
+ {t:"① Je choisis la masse et je nomme les nœuds",h:`<p>La masse est le fil du bas : <b class="o">v = 0 V</b>. Les deux autres nœuds s'appellent <b class="a">v₁</b> et <b class="a">v₂</b> : ce sont mes inconnues.</p><div class="tip"><b>Aide-mémoire :</b> la masse, c'est l'altitude zéro. Les tensions de nœud sont des altitudes.</div>`},
+ {t:"② KCL au nœud 1",h:`<p>Je regarde ce qui <b class="g">entre</b> et ce qui <b class="r">sort</b> du nœud 1 :</p><ul><li>entre : la source, <b class="g">4 A</b></li><li>sort par la résistance du bas (4 Ω) : ${F("v₁","4")}</li><li>sort par la résistance de 2 Ω : ${F("v₁ − v₂","2")}</li></ul><div class="eq">${F("v₁","4")} + ${F("v₁ − v₂","2")} = 4 &nbsp;⟹&nbsp; <b>3v₁ − 2v₂ = 16</b></div><p><small>(on a multiplié par 4)</small></p><div class="tip"><b>Phrase magique :</b> « mon nœud moins le voisin, divisé par R ».</div>`},
+ {t:"② KCL au nœud 2",h:`<ul><li>entre : le courant venu du nœud 1, ${F("v₁ − v₂","2")}</li><li>sort par la résistance de 4 Ω : ${F("v₂","4")}</li><li>sort par la source : <b class="r">1 A</b></li></ul><div class="eq">${F("v₁ − v₂","2")} = ${F("v₂","4")} + 1 &nbsp;⟹&nbsp; <b>2v₁ − 3v₂ = 4</b></div>`},
+ {t:"③ Je résous le système",h:`<div class="eq">3v₁ − 2v₂ = 16<br>2v₁ − 3v₂ = 4</div><p>Cramer : Δ = 3(−3) − (−2)(2) = −5 ; Δ₁ = 16(−3) − (−2)(4) = −40 ; Δ₂ = 3·4 − 16·2 = −20.</p><div class="good"><b>v₁ = −40/−5 = 8 V</b><br><b>v₂ = −20/−5 = 4 V</b></div>`},
+ {t:"Vérification : regarde le courant circuler !",h:`<p>Les points orange sont le courant (ils vont d'autant plus vite que le courant est grand).</p><ul><li>résistance de gauche : 8/4 = <b>2 A</b> ↓</li><li>résistance du milieu : (8 − 4)/2 = <b>2 A</b> →</li><li>résistance de droite : 4/4 = <b>1 A</b> ↓</li></ul><div class="good"><b>Nœud 1 :</b> entre 4 A, sort 2 + 2 = 4 A ✔<br><b>Nœud 2 :</b> entre 2 A, sort 1 + 1 = 2 A ✔</div>`}
+ ]});
+
+/* 3 : mailles exemple 2 */
+function geomMesh(){const T=90,B=270,XL=110,XM=380,XR=650;
+  wire([[XL,B],[XL,B-65]]);wire([[XL,T+65],[XL,T]]);vsrc(XL,180,true,true,"10 V","l");
+  resistor(XL,T,XM,T,"2 Ω");resistor(XM,T,XR,T,"1 Ω");
+  wire([[XR,T],[XR,T+65]]);vsrc(XR,180,true,true,"2 V","r");wire([[XR,B-65],[XR,B],[XL,B]]);
+  resistor(XM,T,XM,B,"4 Ω","r");dot(XM,T);dot(XM,B);
+  return {T,B,XL,XM,XR}}
+SCENES.push({id:"mesh",name:"Mailles pas à pas",title:"Analyse des mailles — l'exemple 2 (10 V, 2 Ω, 4 Ω, 1 Ω, 2 V)",vb:"0 0 780 340",
+ build(){const {T,B,XL,XM,XR}=geomMesh();
+  const loop1=[[XL+30,B-30],[XL+30,T+30],[XM-58,T+30],[XM-58,B-30],[XL+30,B-30]];
+  const loop2=[[XM+58,B-30],[XM+58,T+30],[XR-30,T+30],[XR-30,B-30],[XM+58,B-30]];
+  // étape 1 : deux boucles horaires
+  flow(loop1,3,"#1F4E79","1",6);flow(loop2,2.2,"#D35400","1",6);
+  text((XL+XM)/2,180,"i₁","nodelbl","1-4");text((XM+XR)/2,180,"i₂","nodelbl","1-4");
+  chip(XL+78,B-8,"i₁ tourne ↻","chip","1",96);chip(XR-78,B-8,"i₂ tourne ↻","chip","1",96);
+  // étape 2 : KVL maille 1
+  add(mk("path",{class:"box",d:"M"+loop1.map(p=>p.join(",")).join(" L")+" Z"}),"2");
+  flow(loop1,3,"#1F4E79","2",6);
+  chip(XL+62,180,"+10","chipg","2",52);chip((XL+XM)/2,T+60,"−2·i₁","chip","2",80);chip(XM-58,215,"−4(i₁−i₂)","chip","2",110);
+  // étape 3 : KVL maille 2
+  add(mk("path",{class:"box",d:"M"+loop2.map(p=>p.join(",")).join(" L")+" Z"}),"3");
+  flow(loop2,2.2,"#D35400","3",6);
+  chip(XM+58,215,"−4(i₂−i₁)","chip","3",110);chip((XM+XR)/2,T+60,"−1·i₂","chip","3",80);chip(XR-58,180,"−2","chip","3",44);
+  // étape 4 : valeurs
+  text((XL+XM)/2,206,"= 3 A","cur","4-5");text((XM+XR)/2,206,"= 2 A","cur","4-5");
+  // étape 5 : vrais courants
+  flow([[XL,B],[XL,T],[XM,T]],3,"#1F4E79","5");flow([[XM,T],[XM,B]],1,"#1F4E79","5");flow([[XM,B],[XL,B]],3,"#1F4E79","5");
+  flow([[XM,T],[XR,T],[XR,B]],2,"#D35400","5");flow([[XR,B],[XM,B]],2,"#D35400","5");
+  text((XL+XM)/2,T-36,"3 A →","cur","5");text(XM+22,150,"1 A ↓","cur","5","start");text((XM+XR)/2,T-36,"2 A →","cur","5");
+  },
+ steps:[
+ {t:"Le circuit",h:`<p>Deux sources de tension (10 V et 2 V), trois résistances « en haut » et une résistance au milieu (4 Ω) <b>partagée</b> par les deux mailles.</p><p>Il y a <b>2 mailles</b> (2 « fenêtres »), donc <b>2 équations</b>.</p>`},
+ {t:"① Un courant horaire par maille",h:`<p>Dans chaque maille, j'imagine un courant qui tourne <b class="a">dans le sens des aiguilles d'une montre</b> : <b class="a">i₁</b> à gauche, <b class="o">i₂</b> à droite.</p><p>Regarde la résistance du milieu : les deux courants y passent en <b>sens opposés</b> (i₁ vers le bas, i₂ vers le haut). Le vrai courant dedans est donc la <b>différence</b> : i₁ − i₂.</p>`},
+ {t:"② KVL dans la maille 1",h:`<p>Je fais le tour de la maille 1 dans le sens horaire :</p><ul><li>la source de 10 V : du − vers le + → <b class="g">montée de 10 V</b></li><li>résistance de 2 Ω : <b class="r">2·i₁</b></li><li>résistance partagée (4 Ω) : <b class="r">4(i₁ − i₂)</b></li></ul><div class="eq">(2 + 4)·i₁ − 4·i₂ = 10 &nbsp;⟹&nbsp; <b>3i₁ − 2i₂ = 5</b></div>`},
+ {t:"② KVL dans la maille 2",h:`<ul><li>résistance partagée : <b class="r">4(i₂ − i₁)</b></li><li>résistance de 1 Ω : <b class="r">1·i₂</b></li><li>source de 2 V : on la traverse du + vers le − → <b class="r">descente de 2 V</b></li></ul><div class="eq">(4 + 1)·i₂ − 4·i₁ = −2 &nbsp;⟹&nbsp; <b>−4i₁ + 5i₂ = −2</b></div><div class="warn"><b>Piège :</b> le terme de la maille voisine est toujours précédé d'un signe « − » (tous les courants tournent dans le même sens).</div>`},
+ {t:"③ Je résous",h:`<div class="eq">3i₁ − 2i₂ = 5<br>−4i₁ + 5i₂ = −2</div><p>Cramer : Δ = 15 − 8 = 7 ; Δ₁ = 25 − 4 = 21 ; Δ₂ = −6 + 20 = 14.</p><div class="good"><b>i₁ = 3 A</b><br><b>i₂ = 2 A</b></div>`},
+ {t:"Les vrais courants dans les branches",h:`<ul><li>résistance de 2 Ω : <b>3 A</b> →</li><li>résistance partagée de 4 Ω : i₁ − i₂ = <b>1 A</b> ↓</li><li>résistance de 1 Ω : <b>2 A</b> →</li></ul><div class="good"><b>Contrôle par la puissance :</b> la source de 10 V fournit 30 W ; les résistances consomment 18 + 4 + 4 = 26 W et la source de 2 V absorbe 4 W. 26 + 4 = 30 ✔</div>`}
+ ]});
+
+/* 4 : supernœud */
+SCENES.push({id:"super",name:"Supernœud",title:"Supernœud — source de tension entre deux nœuds (6 A, 3 Ω, 6 V, 6 Ω, 2 Ω, 4 Ω)",vb:"0 0 780 340",
+ build(){const T=100,B=270,XL=80,X1=200,X2=410,X3=640;
+  wire([[XL,B],[XL,B-65]]);wire([[XL,T+65],[XL,T],[X1,T]]);isrc(XL,185,"up","6 A","l");
+  resistor(X1,T,X1,B,"3 Ω","l");
+  wire([[X1,T],[X1+108,T]]);vsrc(X1+125,T,false,true,"6 V",null);wire([[X1+142,T],[X2,T]]);
+  resistor(X2,T,X2,B,"6 Ω","r");resistor(X2,T,X3,T,"2 Ω");resistor(X3,T,X3,B,"4 Ω","r");
+  wire([[XL,B],[X3,B]]);dot(X1,T);dot(X2,T);dot(X3,T);dot(X1,B);dot(X2,B);dot(X3,B);ground(300,B);
+  text(X1-8,T-16,"v₁","nodelbl","0-4","end");text(X2+8,T-16,"v₂","nodelbl","0-4","start");text(X3+8,T-16,"v₃","nodelbl","0-4","start");
+  // 1 : problème
+  chip(X1+125,T-62,"courant dans la source = ???","chip","1",210);
+  // 2-5 : cadre
+  add(mk("rect",{x:X1-44,y:T-52,width:X2-X1+88,height:100,rx:16,class:"box"}),"2-4");
+  text((X1+X2)/2,T-62,"supernœud","cur","2-4");
+  // 3 : KVL
+  chip((X1+X2)/2,T+78,"v₁ − v₂ = 6","chipg","3",120);
+  // 4 : KCL du bloc
+  chip(104,T-26,"6 A entre","chipg","4",90);chip(X1+52,215,"v₁/3 ↓","chip","4",80);chip(X2-52,215,"v₂/6 ↓","chip","4",80);chip(X2+110,T+32,"(v₂−v₃)/2 →","chip","4",126);
+  // 5 : valeurs
+  text(X1-8,T-16,"v₁ = 12 V","nodelbl","5-6","end");text(X2+8,T-16,"v₂ = 6 V","nodelbl","5-6","start");text(X3+8,T-16,"v₃ = 4 V","nodelbl","5-6","start");
+  // 6 : courants animés
+  flow([[XL,B],[XL,T],[X1,T]],6,"#D35400","6");flow([[X1,T],[X1,B]],4,"#D35400","6");flow([[X1,T],[X2,T]],2,"#D35400","6");
+  flow([[X2,T],[X2,B]],1,"#D35400","6");flow([[X2,T],[X3,T]],1,"#D35400","6");flow([[X3,T],[X3,B]],1,"#D35400","6");
+  flow([[X3,B],[X2,B]],1,"#D35400","6");flow([[X2,B],[X1,B]],2,"#D35400","6");flow([[X1,B],[XL,B]],6,"#D35400","6");
+  text(X1+60,T-14,"2 A","cur","6");text(X1+30,185,"4 A","cur","6","start");
+  },
+ steps:[
+ {t:"Le circuit",h:`<p>Une source de <b>tension</b> de 6 V relie directement les nœuds 1 et 2. Aucun des deux n'est la masse. On ne connaît ni v₁ ni v₂, seulement leur <b>différence</b>.</p>`},
+ {t:"Le problème",h:`<p>Une source de tension impose sa <b>tension</b> (6 V) mais son <b class="r">courant est inconnu</b>. Je ne peux pas écrire « courant = (v₁ − v₂)/R » : il n'y a pas de résistance.</p><div class="warn">Si j'écris la KCL au nœud 1 seul, j'ai une inconnue de plus (le courant de la source).</div>`},
+ {t:"J'entoure un supernœud",h:`<p>J'entoure la source <b>et</b> ses deux nœuds : c'est un <b class="o">supernœud</b>, un « gros nœud ».</p><p>Le courant inconnu de la source reste <b>à l'intérieur</b> de la bulle : il ne traverse pas le pointillé.</p><div class="tip"><b>Pourquoi c'est légal :</b> la KCL est vraie pour toute surface fermée.</div>`},
+ {t:"Équation 1 : la tension (KVL)",h:`<p>Le + de la source est côté nœud 1 :</p><div class="eq"><b>v₁ − v₂ = 6</b></div><div class="tip"><b>Règle :</b> v(côté +) − v(côté −) = valeur de la source.</div>`},
+ {t:"Équation 2 : KCL du supernœud",h:`<p>Je compte les courants qui traversent le pointillé (on ignore la source, elle est dedans) :</p><ul><li>entre : <b class="g">6 A</b></li><li>sort : ${F("v₁","3")} + ${F("v₂","6")} + ${F("v₂ − v₃","2")}</li></ul><div class="eq"><b>2v₁ + 4v₂ − 3v₃ = 36</b> <small>(×6)</small></div><p>Et au nœud 3 (normal) : ${F("v₃ − v₂","2")} + ${F("v₃","4")} = 0, soit <b>−2v₂ + 3v₃ = 0</b>.</p>`},
+ {t:"Résolution",h:`<p>v₁ = v₂ + 6 ; v₃ = (2/3)v₂ ; on remplace : 2v₂ − (2/3)v₂ = 8 → (4/3)v₂ = 8.</p><div class="good"><b>v₂ = 6 V, v₃ = 4 V, v₁ = 12 V</b></div><p>Contrôle du supernœud : 12/3 + 6/6 + (6−4)/2 = 4 + 1 + 1 = 6 A ✔</p>`},
+ {t:"Les courants réels",h:`<ul><li>résistance de 3 Ω : 12/3 = <b>4 A</b></li><li>la source de tension laisse passer <b>2 A</b> (6 − 4) : on l'a trouvé <em>à la fin</em>, sans jamais en avoir besoin avant</li><li>nœud 2 : entre 2 A, sort 1 + 1 ✔</li></ul>`}
+ ]});
+
+/* 5 : supermaille */
+SCENES.push({id:"supermesh",name:"Supermaille",title:"Supermaille — source de courant partagée (20 V, 2 Ω, 2 A, 2 Ω, 1 Ω, 3 Ω)",vb:"0 0 780 340",
+ build(){const T=90,B=270,XL=130,XM=360,XR=600;
+  wire([[XL,B],[XL,B-65]]);wire([[XL,T+65],[XL,T]]);vsrc(XL,180,true,true,"20 V","l");
+  resistor(XL,T,XM,T,"2 Ω");resistor(XM,T,XR,T,"2 Ω");
+  // R3 vertical à droite
+  resistor(XR,T,XR,B,"1 Ω","r");
+  wire([[XL,B],[XM,B]]);resistor(XM,B,XR,B,"3 Ω");
+  wire([[XM,B],[XM,B-60]]);wire([[XM,T+60],[XM,T]]);isrc(XM,180,"up","2 A","r");dot(XM,T);dot(XM,B);
+  const loop=[[XL+34,B-40],[XL+34,T+30],[XR-34,T+30],[XR-34,B-40],[XL+34,B-40]];
+  const l1=[[XL+34,B-30],[XL+34,T+30],[XM-30,T+30],[XM-30,B-30],[XL+34,B-30]];
+  const l2=[[XM+30,B-30],[XM+30,T+30],[XR-34,T+30],[XR-34,B-30],[XM+30,B-30]];
+  text((XL+XM)/2,185,"i₁","nodelbl","2-6");text((XM+XR)/2,185,"i₂","nodelbl","2-6");
+  chip(XM,B+42,"tension aux bornes = ???","chip","1",190);
+  // 2 : KCL
+  arrow(XM+24,T+78,XM+24,T+36,"#D35400","2");arrow(XM-24,T+36,XM-24,T+78,"#1F4E79","2");
+  text(XM+32,T+62,"i₂","nodelbl","2","start");text(XM-32,T+62,"i₁","nodelbl","2","end");
+  chip(XM+150,T+122,"dans la source : i₂ − i₁","chipg","2",190);
+  // 3-4 : contour
+  add(mk("path",{class:"box",d:"M"+loop.map(p=>p.join(",")).join(" L")+" Z"}),"3-4");
+  flow(loop,2.5,"#D35400","3-4",6);
+  text((XL+XR)/2,T-48,"supermaille","cur","3-4");
+  chip(XM+118,T+62,"on saute cette branche","chip","3",200);
+  // 6 : réel
+  text(XM-14,T+58,"2 A ↑","cur","6","end");text(XR+62,186,"3 A ↓","cur","6","start");text((XL+XM)/2,T-36,"1 A →","cur","6");
+  text(XM,B+56,"v = 18 V (+ en haut)","nodelbl","6");
+  flow([[XL,B],[XL,T],[XM,T]],1,"#D35400","6");flow([[XM,T],[XR,T],[XR,B],[XM,B]],3,"#D35400","6");flow([[XM,B],[XL,B]],1,"#D35400","6");
+  flow([[XM,B],[XM,T]],2,"#D35400","6");
+  },
+ steps:[
+ {t:"Le circuit",h:`<p>Une source de <b>courant</b> de 2 A est dans la branche <b>partagée</b> par les deux mailles. Sa tension est inconnue.</p>`},
+ {t:"Le problème",h:`<p>Une source de courant impose son <b>courant</b> (2 A) mais sa <b class="r">tension est inconnue</b>. Si j'écris la KVL de la maille 1 (ou de la maille 2), cette tension inconnue apparaît.</p>`},
+ {t:"Équation 1 : la KCL",h:`<p>Dans la branche du milieu, la flèche de la source <b>monte</b>. Le courant horaire de la maille 2 y <b class="o">monte</b>, celui de la maille 1 y <b class="a">descend</b>.</p><div class="eq"><b>i₂ − i₁ = 2</b></div><div class="warn"><b>Piège :</b> regarde le sens de la <em>flèche de la source</em>, pas ton envie.</div>`},
+ {t:"La supermaille",h:`<p>Je fusionne les deux mailles et je fais <b>le tour du contour extérieur</b>, en <b>sautant</b> la branche de la source de courant.</p>`},
+ {t:"Équation 2 : KVL du contour",h:`<p>Montée de la source de 20 V (− vers +), puis les chutes : 2 Ω avec <b>i₁</b> (maille 1), puis 2 Ω, 1 Ω et 3 Ω avec <b>i₂</b> (maille 2).</p><div class="eq">2·i₁ + (2 + 1 + 3)·i₂ = 20 &nbsp;⟹&nbsp; <b>2i₁ + 6i₂ = 20</b></div>`},
+ {t:"Résolution",h:`<p>i₁ = i₂ − 2, donc 2(i₂ − 2) + 6i₂ = 20 → 8i₂ = 24.</p><div class="good"><b>i₂ = 3 A, i₁ = 1 A</b></div><p>Contrôle : 3 − 1 = 2 ✔ et 2·1 + 6·3 = 20 ✔</p>`},
+ {t:"La tension de la source de courant (à la fin !)",h:`<p>Maintenant que je connais i₂, je peux calculer la tension inconnue avec la maille 2 : v = (2 + 1 + 3)×3 = <b>18 V</b> (le + en haut).</p><div class="good"><b>Contrôle par la maille 1 :</b> 20 − 2×1 = 18 V ✔</div>`}
+ ]});
+
+/* 6 et 7 : laboratoires */
+SCENES.push({id:"labn",name:"Labo nodal",title:"Laboratoire : change les valeurs et regarde les tensions de nœud",lab:"nodal",vb:"0 0 780 340"});
+SCENES.push({id:"labm",name:"Labo mailles",title:"Laboratoire : change les valeurs et regarde les courants de maille",lab:"mesh",vb:"0 0 780 340"});
+
+/* ---------- laboratoires et scènes interactives ---------- */
+const labbox=document.getElementById("labbox");
+function slider(id,label,min,max,val,unit,stepv){return `<label for="${id}">${label}</label><span><input type="range" id="${id}" min="${min}" max="${max}" step="${stepv||1}" value="${val}"><output id="${id}o">${val} ${unit}</output></span>`}
+function readS(id,unit){const v=+document.getElementById(id).value;document.getElementById(id+"o").textContent=v+" "+unit;return v}
+const f2=x=>{const r=Math.round(x*100)/100;return String(r).replace(".",",")};
+
+function labOhm(){
+  labbox.innerHTML=`<div class="lab">${slider("va","Potentiel v<sub>A</sub> (gauche)",0,12,9,"V")}${slider("vb","Potentiel v<sub>B</sub> (droite)",0,12,3,"V")}${slider("rr","Résistance R",1,10,3,"Ω")}</div><div class="res" id="res"></div>`;
+  const upd=()=>{clear();const va=readS("va","V"),vb=readS("vb","V"),R=readS("rr","Ω"),i=(va-vb)/R;
+    const y=150,x1=140,x2=640;wire([[60,y],[x1,y]]);resistor(x1,y,x2,y,R+" Ω");wire([[x2,y],[720,y]]);
+    text(30,y-26,"A : "+va+" V","nodelbl",null,"start");text(750,y-26,"B : "+vb+" V","nodelbl",null,"end");
+    // niveaux d'eau
+    add(mk("rect",{x:35,y:260-va*10,width:30,height:va*10,fill:"#4aa3df",opacity:.7}));add(mk("rect",{x:715,y:260-vb*10,width:30,height:vb*10,fill:"#4aa3df",opacity:.7}));
+    text(50,282,"altitude A","lbl");text(730,282,"altitude B","lbl");
+    if(Math.abs(i)>1e-9){const pts=i>0?[[60,y],[720,y]]:[[720,y],[60,y]];flow(pts,Math.abs(i),"#D35400");}
+    text(390,y-50,i>0?"le courant va de A vers B":(i<0?"le courant va de B vers A":"pas de courant (même potentiel)"),"cur");
+    document.getElementById("res").innerHTML=`<div>i = (A − B)/R = <b>${f2(i)} A</b></div><div>Puissance dans R : R·i² = <b>${f2(R*i*i)} W</b></div>`;};
+  ["va","vb","rr"].forEach(id=>document.getElementById(id).oninput=upd);upd();
+  document.getElementById("stepbody").innerHTML=`<h3>Joue avec les curseurs</h3><p>Le courant va toujours du potentiel <b class="r">haut</b> vers le potentiel <b class="a">bas</b>. Mets v<sub>B</sub> plus grand que v<sub>A</sub> : le sens s'inverse et le résultat devient négatif.</p><div class="eq">i = ${F("v<sub>haut</sub> − v<sub>bas</sub>","R")}</div><div class="tip"><b>Image :</b> la tension, c'est une altitude ; le courant, c'est de l'eau qui descend ; la résistance, c'est un tuyau étroit.</div>`;
+}
+function labKcl(){
+  labbox.innerHTML=`<div class="lab">${slider("k1","Courant i₁ (entre)",0,8,3,"A")}${slider("k2","Courant i₂ (entre)",0,8,2,"A")}${slider("k3","Courant i₃ (sort)",0,8,1,"A")}</div><div class="res" id="res"></div>`;
+  const upd=()=>{clear();const i1=readS("k1","A"),i2=readS("k2","A"),i3=readS("k3","A"),i4=i1+i2-i3,cx=390,cy=170;
+    wire([[130,70],[cx,cy]]);wire([[130,270],[cx,cy]]);wire([[cx,cy],[650,70]]);wire([[cx,cy],[650,270]]);dot(cx,cy);
+    text(100,72,"i₁ = "+i1+" A","cur",null,"end");text(100,272,"i₂ = "+i2+" A","cur",null,"end");text(680,72,"i₃ = "+i3+" A","cur",null,"start");
+    text(680,272,"i₄ = "+f2(i4)+" A","cur",null,"start");
+    if(i1>0)flow([[130,70],[cx,cy]],i1,"#2E7D32");if(i2>0)flow([[130,270],[cx,cy]],i2,"#2E7D32");
+    if(i3>0)flow([[cx,cy],[650,70]],i3,"#B71C1C");
+    if(i4>0)flow([[cx,cy],[650,270]],i4,"#B71C1C");else if(i4<0)flow([[650,270],[cx,cy]],-i4,"#2E7D32");
+    text(cx,cy-24,"entre = sort","nodelbl");
+    document.getElementById("res").innerHTML=`<div>Entre : i₁ + i₂ = <b>${i1+i2} A</b></div><div>Sort : i₃ + i₄ = <b>${f2(i3+i4)} A</b></div><div>${i4<0?"i₄ négatif : en réalité il <b>entre</b> dans le nœud.":"Le courant manquant : i₄ = i₁ + i₂ − i₃"}</div>`;};
+  ["k1","k2","k3"].forEach(id=>document.getElementById(id).oninput=upd);upd();
+  document.getElementById("stepbody").innerHTML=`<h3>La loi des nœuds</h3><p>Les courants <b class="g">verts</b> entrent dans le nœud, les <b class="r">rouges</b> en sortent. Quoi que tu fasses avec les curseurs, ce qui entre est <b>toujours égal</b> à ce qui sort : la charge ne s'accumule pas.</p><div class="eq">Σ entrants = Σ sortants</div><div class="tip">Si un courant trouvé est négatif, il circule dans le sens contraire de celui que tu avais dessiné. Ce n'est pas une erreur.</div>`;
+}
+function labNodal(){
+  labbox.innerHTML=`<div class="lab">${slider("a","Source I₁ (gauche)",1,10,4,"A")}${slider("b","Source I₂ (droite)",0,6,1,"A")}${slider("r1","R₁ (haut-bas gauche)",1,10,4,"Ω")}${slider("r12","R₁₂ (milieu)",1,10,2,"Ω")}${slider("r2","R₂ (haut-bas droite)",1,10,4,"Ω")}</div><div class="res" id="res"></div>`;
+  const upd=()=>{clear();const I1=readS("a","A"),I2=readS("b","A"),R1=readS("r1","Ω"),R12=readS("r12","Ω"),R2=readS("r2","Ω");
+    // nœud 1 : (1/R1+1/R12) v1 − (1/R12) v2 = I1 ; nœud 2 : −(1/R12) v1 + (1/R12+1/R2) v2 = −I2
+    const a11=1/R1+1/R12,a12=-1/R12,a22=1/R12+1/R2,D=a11*a22-a12*a12,v1=(I1*a22-a12*(-I2))/D,v2=(a11*(-I2)-a12*I1)/D;
+    const T=90,B=270,X1=250,X2=520,XL=90,XR=690;
+    wire([[XL,B],[XL,B-65]]);wire([[XL,T+65],[XL,T],[X1,T]]);isrc(XL,180,"up",I1+" A","l");
+    resistor(X1,T,X2,T,R12+" Ω");wire([[X2,T],[XR,T],[XR,T+65]]);isrc(XR,180,"down",I2+" A","r");wire([[XR,B-65],[XR,B],[XL,B]]);
+    resistor(X1,T,X1,B,R1+" Ω","l");resistor(X2,T,X2,B,R2+" Ω","r");dot(X1,T);dot(X2,T);dot(X1,B);dot(X2,B);ground(385,B);
+    text(X1-8,T-14,"v₁ = "+f2(v1)+" V","nodelbl",null,"end");text(X2+8,T-14,"v₂ = "+f2(v2)+" V","nodelbl",null,"start");
+    const i1=v1/R1,i12=(v1-v2)/R12,i2=v2/R2;
+    flow([[XL,B],[XL,T],[X1,T]],I1,"#D35400");flow([[X1,T],[X1,B]],i1,"#D35400");
+    if(i12>=0)flow([[X1,T],[X2,T]],i12,"#D35400");else flow([[X2,T],[X1,T]],-i12,"#D35400");
+    if(i2>=0)flow([[X2,T],[X2,B]],i2,"#D35400");if(I2>0)flow([[X2,T],[XR,T],[XR,B]],I2,"#D35400");
+    document.getElementById("res").innerHTML=`<div>Nœud 1 : ${f2(I1)} = ${f2(i1)} + ${f2(i12)} (A)</div><div>Nœud 2 : ${f2(i12)} = ${f2(i2)} + ${f2(I2)} (A)</div>`;
+    document.getElementById("stepbody").innerHTML=`<h3>Les équations se mettent à jour</h3><div class="eq">${f2(a11)}·v₁ − ${f2(-a12)}·v₂ = ${I1}<br>−${f2(-a12)}·v₁ + ${f2(a22)}·v₂ = −${I2}</div><div class="good"><b>v₁ = ${f2(v1)} V</b><br><b>v₂ = ${f2(v2)} V</b></div><div class="tip">Augmente R₁₂ : le nœud 1 monte, le nœud 2 descend (le courant passe moins bien du 1 vers le 2). Augmente I₁ : tout monte. Le contrôle « entre = sort » reste toujours vrai.</div>`;};
+  ["a","b","r1","r12","r2"].forEach(id=>document.getElementById(id).oninput=upd);upd();
+}
+function labMesh(){
+  labbox.innerHTML=`<div class="lab">${slider("e1","Source V₁ (gauche)",0,20,10,"V")}${slider("e2","Source V₂ (droite)",0,20,2,"V")}${slider("q1","R₁ (haut gauche)",1,10,2,"Ω")}${slider("q2","R₂ (milieu, partagée)",1,10,4,"Ω")}${slider("q3","R₃ (haut droite)",1,10,1,"Ω")}</div><div class="res" id="res"></div>`;
+  const upd=()=>{clear();const V1=readS("e1","V"),V2=readS("e2","V"),R1=readS("q1","Ω"),R2=readS("q2","Ω"),R3=readS("q3","Ω");
+    // maille 1 : (R1+R2) i1 − R2 i2 = V1 ; maille 2 : −R2 i1 + (R2+R3) i2 = −V2
+    const a=R1+R2,b=-R2,d=R2+R3,D=a*d-b*b,i1=(V1*d-b*(-V2))/D,i2=(a*(-V2)-b*V1)/D;
+    const T=90,B=270,XL=110,XM=380,XR=650;
+    wire([[XL,B],[XL,B-65]]);wire([[XL,T+65],[XL,T]]);vsrc(XL,180,true,true,V1+" V","l");
+    resistor(XL,T,XM,T,R1+" Ω");resistor(XM,T,XR,T,R3+" Ω");wire([[XR,T],[XR,T+65]]);vsrc(XR,180,true,true,V2+" V","r");wire([[XR,B-65],[XR,B],[XL,B]]);
+    resistor(XM,T,XM,B,R2+" Ω","r");dot(XM,T);dot(XM,B);
+    const dir=(x)=>x>=0;
+    const l1=[[XL+30,B-30],[XL+30,T+30],[XM-58,T+30],[XM-58,B-30],[XL+30,B-30]],l2=[[XM+58,B-30],[XM+58,T+30],[XR-30,T+30],[XR-30,B-30],[XM+58,B-30]];
+    flow(dir(i1)?l1:l1.slice().reverse(),Math.abs(i1)+.01,"#1F4E79",null,6);flow(dir(i2)?l2:l2.slice().reverse(),Math.abs(i2)+.01,"#D35400",null,6);
+    text((XL+XM)/2,185,"i₁ = "+f2(i1)+" A","nodelbl");text((XM+XR)/2,185,"i₂ = "+f2(i2)+" A","nodelbl");
+    document.getElementById("res").innerHTML=`<div>Courant dans R₂ (vers le bas) : i₁ − i₂ = <b>${f2(i1-i2)} A</b></div><div>${i2<0?"i₂ < 0 : la maille 2 tourne en réalité dans le sens antihoraire.":"Les deux mailles tournent dans le sens choisi."}</div>`;
+    document.getElementById("stepbody").innerHTML=`<h3>Les équations se mettent à jour</h3><div class="eq">${a}·i₁ − ${R2}·i₂ = ${V1}<br>−${R2}·i₁ + ${d}·i₂ = −${V2}</div><div class="good"><b>i₁ = ${f2(i1)} A</b><br><b>i₂ = ${f2(i2)} A</b></div><div class="tip">Mets V₂ plus grand que V₁ : i₂ devient négatif, ce n'est pas une erreur, la maille tourne simplement dans l'autre sens. Les tourbillons bleu et orange changent de sens.</div>`;};
+  ["e1","e2","q1","q2","q3"].forEach(id=>document.getElementById(id).oninput=upd);upd();
+}
+
+
+
+/* =====================================================================
+   Moteur de circuits « échelle » : dessin + solveur (analyse nodale modifiée)
+   Un circuit = n colonnes ; rail du haut (top), rail du bas (bot), verticales (vert).
+   Chaque élément : {t:'R'|'V'|'I'|'cV'|'cI', v, ...}  — null = fil (top/bot) ou rien (vert).
+   ===================================================================== */
+const R_=(v,o)=>Object.assign({t:'R',v,l:v+' Ω'},o||{});
+const V_=(v,plus,o)=>Object.assign({t:'V',v,plus,l:v+' V'},o||{});
+const I_=(v,dir,o)=>Object.assign({t:'I',v,dir,l:v+' A'},o||{});
+const cI_=(k,dir,ctl,o)=>Object.assign({t:'cI',v:k,dir,ctl,l:k+'·iₓ'},o||{});
+const cV_=(k,plus,ctl,o)=>Object.assign({t:'cV',v:k,plus,ctl,l:k+'·iₓ'},o||{});
+
+function gauss(A,b){const n=b.length;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];const d=A[c][c];if(Math.abs(d)<1e-12)throw new Error("système singulier");for(let r=0;r<n;r++){if(r===c)continue;const f=A[r][c]/d;if(f===0)continue;for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}return b.map((x,i)=>x/A[i][i])}
+
+function Ladder(spec){
+  const n=spec.vert.length,T=spec.T||90,B=spec.B||270,X0=spec.x0===undefined?90:spec.x0,X1=spec.x1===undefined?690:spec.x1;
+  const xs=[];for(let k=0;k<n;k++)xs.push(n===1?X0:X0+(X1-X0)*k/(n-1));
+  const els=[];
+  const mk_=(kind,k,e)=>{e=Object.assign({t:'W'},e||{});e.kind=kind;e.k=k;
+    if(kind==='top'){e.n1='t'+k;e.n2='t'+(k+1);e.p1=[xs[k],T];e.p2=[xs[k+1],T]}
+    else if(kind==='bot'){e.n1='b'+k;e.n2='b'+(k+1);e.p1=[xs[k],B];e.p2=[xs[k+1],B]}
+    else{e.n1='b'+k;e.n2='t'+k;e.p1=[xs[k],B];e.p2=[xs[k],T]}
+    e.name=kind+k;els.push(e);return e};
+  for(let k=0;k<n-1;k++)mk_('top',k,spec.top[k]);
+  for(let k=0;k<n-1;k++)mk_('bot',k,spec.bot?spec.bot[k]:null);
+  spec.vert.forEach((e,k)=>{if(e)mk_('vert',k,e)});
+  const get=nm=>els.find(e=>e.name===nm||e.id===nm);
+  const toward2=e=>e.dir==='up'||e.dir==='right';
+  const plus2=e=>e.plus==='t'||e.plus==='r';
+
+  /* ---------- solveur ---------- */
+  const idx={};let N=0;for(let k=0;k<n;k++)for(const nm of['t'+k,'b'+k])if(nm!=='b0')idx[nm]=N++;
+  let M=N;els.forEach(e=>{if(e.t==='W'||e.t==='V'||e.t==='cV')e.jx=M++});
+  const A=Array.from({length:M},()=>new Array(M).fill(0)),bb=new Array(M).fill(0);
+  const ad=(r,c,x)=>{if(r!==undefined&&c!==undefined)A[r][c]+=x};
+  els.forEach(e=>{const r1=idx[e.n1],r2=idx[e.n2];
+    if(e.t==='R'){const g=1/e.v;ad(r1,r1,g);ad(r1,r2,-g);ad(r2,r2,g);ad(r2,r1,-g)}
+    else if(e.t==='I'){const i=toward2(e)?e.v:-e.v;if(r1!==undefined)bb[r1]-=i;if(r2!==undefined)bb[r2]+=i}
+    else if(e.t==='cI'){const c=get(e.ctl),k=(toward2(e)?1:-1)*e.v/c.v,c1=idx[c.n1],c2=idx[c.n2];ad(r1,c1,k);ad(r1,c2,-k);ad(r2,c1,-k);ad(r2,c2,k)}
+    else{const j=e.jx;ad(r1,j,1);ad(r2,j,-1);
+      if(e.t==='W'){ad(j,r1,1);ad(j,r2,-1)}
+      else{const s=plus2(e)?-1:1;ad(j,r1,s);ad(j,r2,-s);
+        if(e.t==='V')bb[j]=e.v;else{const c=get(e.ctl),kk=e.v/c.v;ad(j,idx[c.n1],-kk);ad(j,idx[c.n2],kk)}}}});
+  const sol=gauss(A,bb);
+  const volt=nm=>nm==='b0'?0:sol[idx[nm]];
+  els.forEach(e=>{const v1=volt(e.n1),v2=volt(e.n2);e.v12=v1-v2;
+    if(e.t==='R')e.i=(v1-v2)/e.v;
+    else if(e.t==='I')e.i=toward2(e)?e.v:-e.v;
+    else if(e.t==='cI'){const c=get(e.ctl);e.i=(toward2(e)?1:-1)*e.v*(volt(c.n1)-volt(c.n2))/c.v}
+    else e.i=sol[e.jx];
+    e.pabs=e.v12*e.i});               // puissance absorbée (convention récepteur dans le sens P1→P2)
+  const meshI=k=>get('top'+k).i;       // courant de maille horaire k = courant du rail haut (gauche→droite)
+
+  /* ---------- ancres ---------- */
+  const P=(name,dx,dy)=>{const c=name[0],k=+name.slice(1);let x,y;
+    if(c==='t'){x=xs[k];y=T}else if(c==='b'){x=xs[k];y=B}else if(c==='m'){x=xs[k];y=(T+B)/2}
+    else if(c==='h'){x=(xs[k]+xs[k+1])/2;y=T}else if(c==='g'){x=(xs[k]+xs[k+1])/2;y=B}else{x=(xs[k]+xs[k+1])/2;y=(T+B)/2}
+    return[x+(dx||0),y+(dy||0)]};
+
+  /* ---------- dessin ---------- */
+  function drawEl(e){
+    const[x1,y1]=e.p1,[x2,y2]=e.p2,mx=(x1+x2)/2,my=(y1+y2)/2,L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,hor=e.kind!=='vert';
+    if(e.t==='W'){wire([[x1,y1],[x2,y2]]);return}
+    if(e.t==='R')wire(zig(x1,y1,x2,y2));
+    else{const dep=(e.t==='cV'||e.t==='cI'),r=dep?21:17;
+      wire([[x1,y1],[mx-ux*r,my-uy*r]]);wire([[mx+ux*r,my+uy*r],[x2,y2]]);
+      if(dep)add(mk('path',{class:'sym',d:`M${mx},${my-r} L${mx+r},${my} L${mx},${my+r} L${mx-r},${my} Z`}));
+      else add(mk('circle',{class:'sym',cx:mx,cy:my,r}));
+      if(e.t==='V'||e.t==='cV'){const o=8,sp=plus2(e)?1:-1;text(mx+ux*o*sp,my+uy*o*sp+5,'+','lbl');text(mx-ux*o*sp,my-uy*o*sp+5,'−','lbl')}
+      else{const s=toward2(e)?1:-1,nx=-uy,ny=ux,a=[mx-ux*11*s,my-uy*11*s],b=[mx+ux*11*s,my+uy*11*s];
+        add(mk('path',{d:`M${a[0]},${a[1]} L${b[0]},${b[1]} M${b[0]-ux*s*7+nx*6},${b[1]-uy*s*7+ny*6} L${b[0]},${b[1]} L${b[0]-ux*s*7-nx*6},${b[1]-uy*s*7-ny*6}`,stroke:'#222','stroke-width':2.4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}))}}
+    if(e.l){if(hor){text(mx,my-(e.t==='R'?18:28),e.l,'lbl')}
+      else{const side=e.s||(e.k===0?'l':'r'),off=e.t==='R'?18:(e.t==='cV'||e.t==='cI'?32:28);text(mx+(side==='l'?-off:off),my+5,e.l,'lbl',null,side==='l'?'end':'start')}}
+    if(e.ix&&hor){arrow(mx-22,my+30,mx+22,my+30,'#B71C1C');text(mx,my+50,'iₓ','cur')}
+  }
+  const sideOf=e=>e.s||(e.k===0?'l':'r');
+
+  function loopPts(m){const x1=xs[m]+(m===0?30:56),x2=xs[m+1]-(m+1===n-1?30:56),y1=T+30,y2=B-36;return[[x1,y2],[x1,y1],[x2,y1],[x2,y2],[x1,y2]]}
+
+  const OV={
+    halo:(o,r)=>{const[x,y]=P(o.at,o.dx,o.dy);add(mk('circle',{cx:x,cy:y,r:o.r||15,class:'halo'}),r)},
+    chip:(o,r)=>{const[x,y]=P(o.at,o.dx,o.dy);chip(x,y,o.txt,o.c==='g'?'chipg':(o.c==='b'?'chipb':'chip'),r,o.w)},
+    lbl:(o,r)=>{const[x,y]=P(o.at,o.dx,o.dy);text(x,y,o.txt,o.cls||'cur',r,o.a)},
+    hl:(o,r)=>{const e=get(o.e);const q=mk('path',{d:`M${e.p1[0]},${e.p1[1]} L${e.p2[0]},${e.p2[1]}`,class:'hlp'});if(o.col)q.style.stroke=o.col;add(q,r)},
+    loop:(o,r)=>{flow(loopPts(o.m),o.amp||3,o.col||'#1F4E79',r,6)},
+    mlbl:(o,r)=>{const[x,y]=P('c'+o.m,o.dx,o.dy);text(x,y,o.txt,o.cls||'nodelbl',r)},
+    box:(o,r)=>{add(mk('rect',{x:xs[o.a]-44,y:T-52,width:xs[o.b]-xs[o.a]+88,height:100,rx:16,class:'box'}),r);text((xs[o.a]+xs[o.b])/2,T-62,o.txt||'supernœud','cur',r)},
+    sbox:(o,r)=>{const x1=xs[o.a]+34,x2=xs[o.b]-34,y1=T+30,y2=B-40;
+      add(mk('path',{class:'box',d:`M${x1},${y1} L${x2},${y1} L${x2},${y2} L${x1},${y2} Z`}),r);
+      if(o.flow!==false)flow([[x1,y2],[x1,y1],[x2,y1],[x2,y2],[x1,y2]],o.amp||2.5,'#D35400',r,6);
+      text((x1+x2)/2,T-48,o.txt||'supermaille','cur',r)},
+    nv:(o,r)=>{(o.nodes||Object.keys(spec.nl||{})).forEach(nm=>{const d=(spec.nl||{})[nm];if(!d)return;const[x,y]=P(nm),a=d[1]==='l'?'end':(d[1]==='r'?'start':'middle'),dx=d[1]==='l'?-8:(d[1]==='r'?8:0);
+        text(x+dx,y-(o.dy||14),d[0]+' = '+f2(volt(nm))+' V','nodelbl',r,a)})},
+    arr:(o,r)=>{arrow(o.x1,o.y1,o.x2,o.y2,o.col||'#D35400',r)},
+    txt:(o,r)=>{text(o.x,o.y,o.txt,o.cls||'cur',r,o.a)},
+    flows:(o,r)=>{els.forEach(e=>{if(Math.abs(e.i)<1e-9)return;
+      if(e.t==='R'||e.t==='W')flow(e.i>0?[e.p1,e.p2]:[e.p2,e.p1],Math.abs(e.i),'#D35400',r);
+      else{const[x1,y1]=e.p1,[x2,y2]=e.p2,L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,mx=(x1+x2)/2,my=(y1+y2)/2,q=(e.t==='cV'||e.t==='cI')?22:18;
+        const a=[[x1,y1],[mx-ux*q,my-uy*q]],b=[[mx+ux*q,my+uy*q],[x2,y2]];
+        if(e.i>0){flow(a,e.i,'#D35400',r);flow(b,e.i,'#D35400',r)}else{flow([a[1],a[0]],-e.i,'#D35400',r);flow([b[1],b[0]],-e.i,'#D35400',r)}}
+      if(o.labels===false||e.t==='W')return;
+      const[mx,my]=[(e.p1[0]+e.p2[0])/2,(e.p1[1]+e.p2[1])/2],val=f2(Math.abs(e.i))+' A ';
+      if(e.kind==='top')text(mx,my-((e.t==='R')?40:56),val+(e.i>0?'→':'←'),'cur',r);
+      else if(e.kind==='bot')text(mx,my+36,val+(e.i>0?'→':'←'),'cur',r);
+      else{const cs=sideOf(e)==='l'?'r':'l',off=e.t==='R'?18:(e.t==='cV'||e.t==='cI'?32:28);text(mx+(cs==='l'?-off:off),my+5,val+(e.i>0?'↑':'↓'),'cur',r,cs==='l'?'end':'start')}})},
+    pw:(o,r)=>{els.forEach(e=>{if(e.t==='W'||Math.abs(e.i)<1e-9&&Math.abs(e.v12)<1e-9)return;const[mx,my]=[(e.p1[0]+e.p2[0])/2,(e.p1[1]+e.p2[1])/2],p=e.pabs,c=p>0.0001?'chip':'chipg',s=(p>0?'+':'')+f2(p)+' W';
+      if(e.kind==='top')chip(mx,my+36,s,c,r);else if(e.kind==='bot')chip(mx,my-40,s,c,r);
+      else{const sd=sideOf(e),off=e.t==='R'?78:88;chip(mx+(sd==='l'?off:-off),my+5,s,c,r)}})}
+  };
+  const H=(at,o)=>Object.assign({k:'halo',at},o||{}),C=(at,dx,dy,txt,c,w)=>({k:'chip',at,dx,dy,txt,c,w}),Lb=(at,dx,dy,txt,cls,a)=>({k:'lbl',at,dx,dy,txt,cls,a});
+  function build(def){
+    // circuit
+    els.forEach(drawEl);
+    for(let k=1;k<n-1;k++)if(get('vert'+k)){dot(xs[k],T);dot(xs[k],B)}
+    if(spec.dots)spec.dots.forEach(nm=>{const[x,y]=P(nm);dot(x,y)});
+    if(!spec.noGnd){const gk=spec.gk||0;ground((xs[gk]+xs[gk+1])/2,B)}
+    const hasNV=i=>{const o=def.steps[i].ov;return Array.isArray(o)&&o.some(q=>q&&(q.k==='nv'||(Array.isArray(q)&&q.some(z=>z.k==='nv'))))};
+    const lastNl=def.nlTo===undefined?(def.steps.length-1):def.nlTo,nlRanges=[];
+    for(let i=0;i<=lastNl;i++){if(hasNV(i))continue;const l=nlRanges[nlRanges.length-1];if(l&&l[1]===i-1)l[1]=i;else nlRanges.push([i,i])}
+    Object.keys(spec.nl||{}).forEach(nm=>{const d=spec.nl[nm],[x,y]=P(nm),a=d[1]==='l'?'end':(d[1]==='r'?'start':'middle'),dx=d[1]==='l'?-8:(d[1]==='r'?8:0);nlRanges.forEach(r=>text(x+dx,y-14,d[0],'nodelbl',r[0]===r[1]?String(r[0]):r[0]+'-'+r[1],a))});
+    // surcouches
+    const put=(o,from,to)=>{const r=to>from?from+'-'+to:String(from);OV[o.k](o,r)};
+    (def.ov||[]).forEach(o=>put(o,o.from||0,o.to===undefined?def.steps.length-1:o.to));
+    def.steps.forEach((st,i)=>{let ov=typeof st.ov==='function'?st.ov(api):(st.ov||[]);ov.forEach(o=>{if(Array.isArray(o))o.forEach(q=>put(q,i,q.to===undefined?i:q.to));else put(o,i,o.to===undefined?i:o.to)})});
+  }
+  const api={els,get,xs,T,B,n,P,volt,meshI,build,sol,idx};
+  return api;
+}
+/* raccourcis pour écrire les surcouches */
+const Hh=(at,o)=>Object.assign({k:'halo',at},o||{});
+const Cc=(at,dx,dy,txt,c,w,to)=>({k:'chip',at,dx,dy,txt,c,w,to});
+const Lc=(at,dx,dy,txt,cls,a,to)=>({k:'lbl',at,dx,dy,txt,cls,a,to});
+const HLs=(...es)=>es.map(e=>({k:'hl',e}));
+const HLc=(col,...es)=>es.map(e=>({k:'hl',e,col}));
+const LPs=(m,col,amp,to)=>({k:'loop',m,col,amp,to});
+const MLs=(m,txt,to,dx,dy)=>({k:'mlbl',m,txt,to,dx,dy});
+const BXs=(a,b,to,txt)=>({k:'box',a,b,to,txt});
+const SBXs=(a,b,to,txt)=>({k:'sbox',a,b,to,txt});
+const FLs=(labels,to)=>({k:'flows',labels,to});
+const NVs=(nodes,to,dy)=>({k:'nv',nodes,to,dy});
+const PWs=to=>({k:'pw',to});
+const ARs=(x1,y1,x2,y2,col,to)=>({k:'arr',x1,y1,x2,y2,col,to});
+const TXs=(x,y,txt,cls,a,to)=>({k:'txt',x,y,txt,cls,a,to});
+function mat(rows,opts){opts=opts||{};const c=rows[0].length;return `<span class="mat" style="grid-template-columns:repeat(${c},auto)">${rows.map(r=>r.map(x=>`<span>${x}</span>`).join('')).join('')}</span>`}
+const fmtN=x=>f2(x);
+/* fabrique d'une scène « échelle » */
+function LS(def){const L=Ladder(def.spec);def.L=L;
+  const sc={id:def.id,title:def.title,vb:def.vb||'0 0 780 340',steps:def.steps,build(){L.build(def)},L};
+  SCENES.push(sc);return sc}
+
+
+/* =====================  SCÈNES « ÉCHELLE » : COURS  ===================== */
+const tipH=(t,x)=>`<div class="tip"><b>${t}</b> ${x}</div>`,warnH=(t,x)=>`<div class="warn"><b>${t}</b> ${x}</div>`,goodH=x=>`<div class="good">${x}</div>`,eqH=x=>`<div class="eq">${x}</div>`;
+
+/* ---------- 1.1 Vocabulaire et comptage ---------- */
+LS({id:'voc',title:'Le vocabulaire : branche, nœud, maille, masse — et savoir compter',
+ spec:{vert:[V_(10,'t',{l:'V₁'}),R_(4,{l:'R₂'}),R_(2,{l:'R₄'})],top:[R_(2,{l:'R₁'}),R_(1,{l:'R₃'})]},
+ steps:[
+ {t:'Le circuit',h:`<p>Avant de calculer, on apprend à <b>lire</b> un circuit. Quatre mots suffisent. Ils reviennent dans toutes les questions.</p>${tipH('Ce que tu vas savoir faire :','compter les nœuds, les branches et les mailles, donc savoir <b>combien d’équations</b> il faut écrire.')}`},
+ {t:'① La branche',ov:[...HLc('#1F4E79','top0','vert0'),...HLc('#D35400','vert1'),...HLc('#2E7D32','top1','vert2'),Cc('m0',100,-22,'branche ①','chipb',96),Cc('m1',100,40,'branche ②','chip',96),Cc('m2',-92,-22,'branche ③','g',96)],h:`<p>Une <b class="g">branche</b> = un élément (ou plusieurs <b>en série</b>) entre deux nœuds. Le courant est le <b>même</b> tout le long d’une branche.</p><p>Ici il y a <b>3 branches</b> : {V₁ avec R₁}, {R₂} et {R₃ avec R₄}.</p>${tipH('Aide-mémoire :','branche = « un seul courant ». Si le courant change, ce n’est plus la même branche.')}`},
+ {t:'② Le nœud',ov:[Hh('t1',{r:9}),Hh('b1',{r:9}),Cc('t1',62,-34,'nœud A','chip',90),Cc('b1',62,34,'nœud B','chip',90)],h:`<p>Un <b class="r">nœud</b> = un point où <b>au moins 3 branches</b> se rejoignent (avec seulement 2, c’est juste un fil).</p><p>Ici : le point du haut (<b>A</b>) et le fil du bas (<b>B</b>). Tout le fil du bas est <b>un seul</b> nœud, car un fil ne change pas la tension.</p><div class="eq">n = 2 nœuds</div>`},
+ {t:'③ La maille',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.2),MLs(0,'M₁'),MLs(1,'M₂')],h:`<p>Une <b class="a">maille</b> = une « fenêtre » du circuit : une boucle <b>sans autre boucle à l’intérieur</b>.</p><p>Ici : <b>M₁</b> (à gauche) et <b>M₂</b> (à droite). La grande boucle autour des deux n’est <em>pas</em> une maille.</p><div class="eq">m = 2 mailles</div>`},
+ {t:'④ La masse (nœud de référence)',ov:[Hh('g0',{dy:12,r:24}),Cc('g0',0,50,'masse = 0 V','g',120)],h:`<p>La <b class="o">masse</b> est le nœud qu’on <b>choisit</b> comme « zéro volt ». Toutes les autres tensions de nœud sont mesurées <b>par rapport à elle</b>.</p>${tipH('Comment choisir ?','prends le nœud qui touche le plus de branches (souvent le fil du bas), ou le côté d’une source de tension : ça simplifie les calculs.')}`},
+ {t:'⑤ Compter : b, n, m',ov:[Cc('c0',0,-28,'b = 3 branches','b',130),Cc('c0',0,12,'n = 2 nœuds','b',120),Cc('c1',0,-8,'m = b − n + 1 = 2','g',172)],h:`<div class="eq"><b>m = b − n + 1</b> = 3 − 2 + 1 = <b>2</b> ✔ (on voit bien 2 fenêtres)</div><ul><li><b>Nodale :</b> n − 1 = <b>1</b> équation (on retire la masse)</li><li><b>Mailles :</b> m = <b>2</b> équations</li></ul>${goodH('<b>Règle d’or :</b> on choisit la méthode qui donne <b>le moins d’équations</b>.')}`}
+ ]});
+
+/* ---------- 1.4 La loi des mailles : le tour du circuit ---------- */
+LS({id:'kvl',title:'KVL : en faisant le tour d’une boucle, ce qu’on monte = ce qu’on descend',
+ spec:{x0:200,x1:580,vert:[V_(12,'t'),R_(4)],top:[R_(2)],noGnd:true},
+ ov:[LPs(0,'#1F4E79',2,4)],
+ steps:[
+ {t:'Un circuit à une seule boucle',h:`<p>Une pile de <b>12 V</b> et deux résistances (2 Ω et 4 Ω) en série. Le courant vaut <b>i = 2 A</b> (on le calculera à la fin).</p><p>La <b>loi des mailles (KVL)</b> dit : si je fais <b>le tour complet</b> d’une boucle et que je reviens au point de départ, <b>je suis revenu à la même altitude</b>. Donc le total des tensions vaut 0.</p>`},
+ {t:'Je pars du bas à gauche et je monte',ov:[...HLs('vert0'),Cc('m0',-112,0,'+ 12 V','g',74),Cc('c0',0,0,'total : +12 V','b',130)],h:`<p>Je traverse la source <b>du − vers le +</b> : je <b class="g">monte</b> de 12 V.</p><div class="eq">total = <b>+12 V</b></div>`},
+ {t:'Je passe dans la résistance de 2 Ω',ov:[...HLs('top0'),Cc('h0',0,-46,'− 2×2 = − 4 V','chip',120),Cc('c0',0,0,'total : 12 − 4 = 8 V','b',160)],h:`<p>Le courant (2 A) traverse la résistance : la tension <b class="r">descend</b> de R·i = 2 × 2 = <b>4 V</b>.</p><div class="eq">total = 12 − 4 = <b>8 V</b></div>`},
+ {t:'Je descends dans la résistance de 4 Ω',ov:[...HLs('vert1'),Cc('m1',112,0,'− 4×2 = − 8 V','chip',120),Cc('c0',0,0,'total : 8 − 8 = 0 V','b',150)],h:`<p>Même chose : je descends de 4 × 2 = <b>8 V</b>.</p><div class="eq">total = 8 − 8 = <b>0 V</b></div>`},
+ {t:'Retour au départ : le compte est bon',ov:[Cc('c0',0,0,'12 = 4 + 8  ✔','g',130)],h:`<p>Je suis revenu à mon point de départ avec un total de <b>0 V</b>. Autrement dit :</p><div class="eq"><b>Σ montées = Σ descentes</b> &nbsp;⟹&nbsp; 12 = 2·i + 4·i</div><p>D’où <b>i = 12/6 = 2 A</b>.</p>${tipH('Aide-mémoire :','KVL = « je monte autant que je descends ». Dans la suite, une <b>source</b> qu’on traverse du − vers le + est une <b>montée</b> ; une <b>résistance</b> traversée dans le sens du courant est une <b>descente</b>.')}`}
+ ]});
+
+/* ---------- 1.9 Théorie : nodale = KVL gratuite, mailles = KCL gratuite ---------- */
+LS({id:'free',title:'Pourquoi ça marche : nodale = KVL gratuite · mailles = KCL gratuite',
+ spec:{vert:[V_(10,'t'),R_(4),V_(2,'t')],top:[R_(2),R_(1)],nl:{t1:['v','c']}},
+ steps:[
+ {t:'Trois ingrédients pour décrire un circuit',h:`<p>Pour résoudre un circuit il faut <b>trois lois</b> : Ohm, KCL (les nœuds) et KVL (les mailles). Les écrire toutes serait long.</p><p>Les deux méthodes du chapitre sont deux <b>astuces</b> pour ne pas avoir à écrire <b>une</b> des deux lois. Regardons laquelle, sur ce circuit.</p>`},
+ {t:'Analyse nodale : on choisit des « altitudes »',ov:[Lc('t0',-8,-14,'10 V','nodelbl','end'),Lc('t2',8,-14,'2 V','nodelbl','start'),Cc('m0',70,0,'10 − 0','chipg',70),Cc('h0',0,38,'10 − v','chip',74),Cc('m1',74,36,'v − 0','chip',70)],h:`<p>Les inconnues sont des <b class="a">tensions de nœud</b> (des altitudes : 10 V, <b>v</b>, 2 V). Une tension entre deux points est <b>toujours une différence</b> d’altitudes.</p><p>Faisons le tour de la maille 1 :</p><div class="eq">(10 − 0) − (10 − v) − (v − 0) = 0</div>${goodH('<b>Ça fait 0, quelle que soit la valeur de v !</b> La KVL est vraie <b>automatiquement</b>. Il ne reste à écrire que la <b>KCL</b>.')}`},
+ {t:'Analyse des mailles : on choisit des « courants qui tournent »',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.2),MLs(0,'i₁'),MLs(1,'i₂'),Hh('t1',{r:9}),Cc('t1',-100,-58,'i₁ entre ↘','g',92),Cc('t1',100,-58,'i₂ sort ↗','chip',92)],h:`<p>Un courant qui <b>fait le tour</b> d’une maille <b>entre et ressort</b> de chaque nœud qu’il traverse.</p><p>Au nœud du haut : i₁ entre et ressort (dans la branche du milieu), i₂ fait de même. Rien ne s’accumule : <b>la KCL est vraie automatiquement</b>. Il ne reste à écrire que la <b>KVL</b>.</p>`},
+ {t:'À retenir en une ligne',h:`${goodH('<b>Nodale = KVL gratuite</b> → on écrit la <b>KCL</b> (n − 1 équations).<br><b>Mailles = KCL gratuite</b> → on écrit la <b>KVL</b> (m équations).')}${tipH('Pourquoi n − 1 et pas n ?','si on écrit la KCL aux n nœuds, chaque courant apparaît 2 fois (il sort d’un nœud et entre dans l’autre) : en additionnant tout, ça s’annule. Une équation est donc <b>inutile</b> (c’est celle de la masse).')}`}
+ ]});
+
+/* ---------- 1.10 Puissance : vérifier un résultat ---------- */
+LS({id:'power',title:'Bilan de puissance : puissance fournie = puissance consommée',
+ spec:{vert:[V_(10,'t'),R_(4),V_(2,'t')],top:[R_(2),R_(1)],noGnd:true},
+ steps:[
+ {t:'Le circuit (déjà résolu : i₁ = 3 A, i₂ = 2 A)',h:`<p>On reprend l’exemple 2 du cours. Le calcul des courants a donné <b>i₁ = 3 A</b> et <b>i₂ = 2 A</b>.</p><p>Comment être <b>sûr</b> qu’on ne s’est pas trompé ? Avec le <b>bilan de puissance</b> : une vérification en plus.</p>`},
+ {t:'Les courants réels',ov:[FLs(true,1)],h:`<p>Regarde le courant dans chaque élément :</p><ul><li>V₁ et R₁ : <b>3 A</b></li><li>R₂ (4 Ω) : i₁ − i₂ = <b>1 A</b> vers le bas</li><li>R₃ et V₂ : <b>2 A</b></li></ul>`},
+ {t:'La règle des signes',ov:[FLs(true,2)],h:`<p><b>Convention récepteur :</b> si le courant <b>entre par le +</b> d’un élément, sa puissance absorbée est <b>p = v·i</b>.</p><ul><li><b class="r">p &gt; 0</b> : l’élément <b>consomme</b></li><li><b class="g">p &lt; 0</b> : l’élément <b>fournit</b></li></ul><p>Une résistance consomme toujours : p = R·i² ≥ 0.</p>`},
+ {t:'La puissance de chaque élément',ov:[FLs(false,3),PWs(3)],h:`<ul><li>V₁ : le courant <b>sort</b> par son + → elle fournit <b class="g">30 W</b> (10 × 3)</li><li>R₁ : 2 × 3² = <b>18 W</b></li><li>R₂ : 4 × 1² = <b>4 W</b></li><li>R₃ : 1 × 2² = <b>4 W</b></li><li>V₂ : le courant <b>entre</b> par son + → elle absorbe <b>4 W</b> (2 × 2)</li></ul>`},
+ {t:'Le total fait zéro',ov:[FLs(false,4),PWs(4),Cc('m1',0,128,'fournie 30 W = consommée 18 + 4 + 4 + 4','g',330,4)],h:`<div class="eq">−30 + 18 + 4 + 4 + 4 = <b>0</b> ✔</div>${goodH('<b>La somme des puissances absorbées est toujours nulle.</b> Si tu ne trouves pas 0, il y a une erreur de signe ou de calcul quelque part.')}${tipH('En interro :','ce bilan prend 1 minute et rapporte des points de « vérification ».')}`}
+ ]});
+
+/* ---------- 2.2 Pièges de l’analyse nodale ---------- */
+LS({id:'ntrap',title:'Analyse nodale : les 4 pièges qui coûtent des points',
+ spec:{vert:[I_(4,'up'),R_(4),R_(4),I_(1,'down')],top:[null,R_(2),null],nl:{t1:['v₁','l'],t2:['v₂','r']}},
+ steps:[
+ {t:'4 erreurs classiques',h:`<p>On les voit à presque chaque interro. Les connaître, c’est déjà les éviter. Même circuit que l’exemple 1 : 4 A, 4 Ω, 2 Ω, 4 Ω, 1 A.</p>`},
+ {t:'Piège 1 : mélanger les signes',ov:[Hh('t1',{r:9}),Cc('h1',0,38,'nœud 1 : (v₁ − v₂)/2','g',170),Cc('h1',0,68,'nœud 2 : (v₂ − v₁)/2','chip',170)],h:`<p>Pour la résistance de 2 Ω entre les deux nœuds, le courant qui <b>sort</b> du nœud 1 s’écrit ${F("v₁ − v₂","2")} ; celui qui sort du nœud 2 s’écrit ${F("v₂ − v₁","2")}.</p>${warnH('Piège :','changer de convention au milieu d’une équation.')}${tipH('Phrase magique :','« <b>mon nœud moins le voisin</b>, divisé par R ». Toujours dans cet ordre.')}`},
+ {t:'Piège 2 : « entre » ou « sort » ?',ov:[Cc('m0',92,-42,'flèche → nœud : ENTRE','g',150),Cc('m3',-92,-42,'flèche qui part : SORT','chip',150)],h:`<p>Pour une source de courant, regarde <b>la flèche</b> :</p><ul><li>elle <b>pointe vers</b> le nœud → le courant <b class="g">entre</b> (on le met côté « entrants »)</li><li>elle <b>s’éloigne</b> du nœud → le courant <b class="r">sort</b></li></ul>${warnH('Piège :','dessiner la flèche dans ta tête au lieu de regarder le schéma.')}`},
+ {t:'Piège 3 : une équation pour la masse',ov:[Hh('g0',{dy:12,r:24}),Cc('g0',0,50,'masse : PAS d’équation','chip',170),Hh('t1',{r:9}),Hh('t2',{r:9})],h:`<p>Il y a <b>3 nœuds</b> (la masse, le nœud 1, le nœud 2) mais seulement <b>2 équations</b>. Pour la masse : v = 0, c’est tout.</p>${warnH('Piège :','écrire 3 équations (la 3ᵉ est inutile, elle est la somme des 2 autres) — ou oublier de mettre la masse à 0.')}`},
+ {t:'Piège 4 : un résultat négatif',h:`<p>Si tu trouves <b>v négatif</b> ou un courant négatif, ce n’est <b>pas une erreur</b> : cela veut dire que le sens réel est <b>l’inverse</b> de celui que tu avais supposé.</p>${tipH('Ce qui compte :','vérifier avec la KCL (entrant = sortant). Un signe « − » ne se corrige pas, il s’interprète.')}`}
+ ]});
+
+/* ---------- 4.2 Pièges des mailles ---------- */
+LS({id:'mtrap',title:'Analyse des mailles : les 4 pièges qui coûtent des points',
+ spec:{vert:[V_(10,'t'),R_(4),V_(2,'t')],top:[R_(2),R_(1)],noGnd:true},
+ steps:[
+ {t:'4 erreurs classiques',h:`<p>Même circuit que l’exemple 2 : 10 V, 2 Ω, 4 Ω, 1 Ω, 2 V.</p>`},
+ {t:'Piège 1 : mélanger les sens',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.2),MLs(0,'i₁ ↻'),MLs(1,'i₂ ↻')],h:`<p>On choisit <b>tous les courants de maille dans le même sens</b> : horaire (comme les aiguilles d’une montre).</p>${warnH('Piège :','faire tourner une maille dans un sens et l’autre dans l’autre sens : tous les signes de la résistance partagée changent, et on s’embrouille.')}`},
+ {t:'Piège 2 : la résistance partagée',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.2),...HLs('vert1'),Cc('t1',0,-58,'i₁ ↓ et i₂ ↑','chip',110)],h:`<p>Dans la résistance du milieu, i₁ descend et i₂ monte : le courant réel est la <b>différence</b>.</p><div class="eq">maille 1 : (2 + 4)·i₁ <b>−</b> 4·i₂ = 10</div>${warnH('Piège :','oublier la résistance partagée dans l’équation de l’<b>autre</b> maille, ou mettre « + » au lieu de « − » devant le courant voisin.')}${tipH('Aide-mémoire :','le courant de la maille voisine est <b>toujours précédé d’un −</b> (si tout tourne dans le même sens).')}`},
+ {t:'Piège 3 : montée ou descente ?',ov:[Hh('m0',{r:24}),Hh('m2',{r:24}),Cc('m0',92,-42,'− → + : MONTÉE (+10)','g',170),Cc('m2',-92,-42,'+ → − : DESCENTE (−2)','chip',185)],h:`<p>On tourne en sens horaire :</p><ul><li>V₁ : on entre par le <b>−</b> et on sort par le <b>+</b> → <b class="g">montée</b> : +10 à droite de l’équation</li><li>V₂ : on entre par le <b>+</b> et on sort par le <b>−</b> → <b class="r">descente</b> : −2</li></ul>${warnH('Piège :','regarder le signe + dessiné sur la source, <b>pas</b> le sens du courant.')}`},
+ {t:'Piège 4 : un courant de maille négatif',h:`<p>Un courant de maille <b>négatif</b> n’est pas faux : la maille tourne en réalité dans le sens <b>antihoraire</b>.</p>${tipH('Exemple :','dans l’exercice E2, i₂ = −1 A : le courant réel va dans l’autre sens, et on le vérifie par le bilan de puissance.')}`}
+ ]});
+
+/* ---------- 3.1 Source de tension à la masse (cas facile) ---------- */
+LS({id:'n2',title:'Nodale avec une source de tension reliée à la masse',
+ spec:{vert:[V_(12,'t'),R_(4),R_(2),I_(2,'up')],top:[R_(3),R_(2),null],nl:{t0:['v₁','l'],t1:['v₂','c'],t2:['v₃','c']}},
+ steps:[
+ {t:'Le circuit',h:`<p>Une source de <b>12 V</b> relie le nœud 1 à la masse. Question : trouver v₂ et v₃.</p><p>Une source de tension <b>impose la tension</b>, mais son courant est inconnu. Ici la situation est <b>facile</b> : un côté de la source est la masse.</p>`},
+ {t:'Cas 1 : c’est un cadeau !',ov:[Hh('t0',{r:9}),Cc('t0',100,-58,'v₁ = + 12 V (connu)','g',150)],h:`<p>La source relie le nœud 1 à la masse avec le <b>+ en haut</b> : donc <div class="eq"><b>v₁ = +12 V</b></div></p><p>Le nœud 1 n’est plus une inconnue : on n’écrit <b>pas</b> de KCL pour lui. Il reste 2 inconnues (v₂ et v₃) → <b>2 équations</b>.</p>${tipH('Règle :','v = +V si le + est côté nœud ; v = −V si le − est côté nœud.')}`},
+ {t:'KCL au nœud 2',ov:[Hh('t1',{r:9}),Cc('h0',0,42,'(v₂ − 12)/3','chip',104),Cc('m1',-76,10,'v₂/4','chip',66),Cc('h1',0,42,'(v₂ − v₃)/2','chip',104)],h:`<p>Trois résistances sortent du nœud 2 :</p>${eqH(`${F("v₂ − 12","3")} + ${F("v₂","4")} + ${F("v₂ − v₃","2")} = 0`)}<p>Multiplie par 12 :</p>${eqH('4(v₂ − 12) + 3v₂ + 6(v₂ − v₃) = 0 ⟹ <b>13v₂ − 6v₃ = 48</b>')}`},
+ {t:'KCL au nœud 3',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₃ − v₂)/2','chip',104),Cc('m2',-76,10,'v₃/2','chip',66),Cc('m3',-98,10,'entre : 2 A','chipg',104)],h:`<p>La flèche de la source de 2 A <b>pointe vers</b> le nœud 3 : elle <b class="g">injecte</b> 2 A.</p>${eqH(`${F("v₃ − v₂","2")} + ${F("v₃","2")} = 2 ⟹ <b>−v₂ + 2v₃ = 4</b>`)}`},
+ {t:'Je résous',h:`<p>De l’équation du nœud 3 : <b>v₂ = 2v₃ − 4</b>. Je remplace dans celle du nœud 2 :</p>${eqH('13(2v₃ − 4) − 6v₃ = 48 ⟹ 20v₃ = 100')}${goodH('<b>v₃ = 5 V</b> et <b>v₂ = 2×5 − 4 = 6 V</b>')}`},
+ {t:'Vérification et bonus',ov:[FLs(true,5)],h:`<p>Regarde les courants :</p><ul><li>nœud 2 : entre 2 A (venant du nœud 1), sort 1,5 A + 0,5 A ✔</li><li>nœud 3 : entre 0,5 A + 2 A, sort 2,5 A ✔</li></ul>${goodH('<b>Bonus :</b> le courant dans la source de 12 V se calcule <b>à la fin</b> : c’est celui de la résistance de 3 Ω, (12 − 6)/3 = <b>2 A</b>.')}`}
+ ]});
+
+/* ---------- 5.1 Source de courant dans une seule maille ---------- */
+LS({id:'m2',title:'Mailles avec une source de courant dans une seule maille',
+ spec:{vert:[I_(5,'up'),R_(2),V_(5,'t')],top:[R_(4),R_(3)],noGnd:true},
+ steps:[
+ {t:'Le circuit',h:`<p>Une source de <b>courant</b> de 5 A est dans la maille de gauche, et <b>seulement</b> dans celle-là. Elle impose son courant, mais sa tension est inconnue.</p><p>Bonne nouvelle : ici, c’est un <b>cadeau</b>.</p>`},
+ {t:'Cas 1 : le courant de maille est connu',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),Cc('c0',0,34,'i₁ = + 5 A','chipg',100)],h:`<p>La flèche de la source <b>monte</b> sur le côté gauche : c’est le sens <b>horaire</b>. Donc</p>${eqH('<b>i₁ = +5 A</b>')}<p>La résistance de 4 Ω est <b>en série</b> avec la source de courant : elle ne change rien à i₁.</p>${tipH('Règle :','i<sub>k</sub> = +I si la flèche va dans le sens horaire de la maille, i<sub>k</sub> = −I sinon. <b>Aucune KVL</b> pour cette maille.')}`},
+ {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.2),MLs(1,'i₂'),...HLs('vert1'),Cc('t2',-60,-58,'descente : −5','chip',116)],h:`<p>La maille 2 n’a pas de source de courant : on écrit sa KVL. Résistances : 2 Ω (partagée) et 3 Ω. Source de 5 V : on la traverse du + vers le − → <b class="r">descente</b> : −5.</p>${eqH('(2 + 3)·i₂ − 2·i₁ = −5')}`},
+ {t:'Je résous',h:`<p>Avec i₁ = 5 :</p>${eqH('5·i₂ − 10 = −5 ⟹ 5·i₂ = 5')}${goodH('<b>i₂ = 1 A</b> (et i₁ = 5 A)')}`},
+ {t:'Bonus : la tension de la source de courant',ov:[FLs(true,4),Cc('m0',135,0,'v = 28 V','chip',90)],h:`<p>La tension aux bornes de la source de courant était inconnue. On la calcule <b>à la fin</b>, avec la maille 1 :</p>${eqH('v = 4·5 + 2·(5 − 1) = 20 + 8 = <b>28 V</b> (+ en haut)')}`}
+ ]});
+
+/* ---------- 6.1 Sources dépendantes : nodale ---------- */
+LS({id:'n4',title:'Nodale avec une source de courant dépendante',
+ spec:{vert:[I_(4,'up'),R_(3),R_(2),cI_(2,'up','rx')],top:[null,R_(3,{id:'rx',ix:true}),null],nl:{t1:['v₁','l'],t2:['v₂','c']}},
+ steps:[
+ {t:'Le circuit (le losange = source dépendante)',h:`<p>La source en <b>losange</b> injecte <b>2·iₓ</b>, où <b>iₓ</b> est le courant dans la résistance de 3 Ω du milieu (de gauche à droite).</p>${tipH('Règle :','on traite la source dépendante <b>comme une source ordinaire</b> dans la KCL, puis on <b>ajoute une équation</b> qui exprime iₓ avec les inconnues.')}`},
+ {t:'KCL au nœud 1',ov:[Hh('t1',{r:9}),Cc('m0',100,-40,'entre : 4 A','chipg',120)],h:`${eqH(`4 = ${F("v₁","3")} + ${F("v₁ − v₂","3")}`)}<p>Multiplie par 3 :</p>${eqH('<b>2v₁ − v₂ = 12</b> &nbsp;(E1)')}`},
+ {t:'Équation de contrôle',ov:[...HLs('rx')],h:`<p>Il faut exprimer <b>iₓ</b> avec les inconnues (v₁, v₂) :</p>${eqH(`i<sub>x</sub> = ${F("v₁ − v₂","3")}`)}${warnH('Piège :','oublier cette équation → une inconnue de trop, le système est impossible à résoudre.')}`},
+ {t:'KCL au nœud 2 (avec la source dépendante)',ov:[Hh('t2',{r:9}),Cc('m3',-100,-40,'entre : 2·iₓ','chipg',130)],h:`<p>La source dépendante <b>injecte</b> 2·iₓ dans le nœud 2 :</p>${eqH(`${F("v₂ − v₁","3")} + ${F("v₂","2")} = 2·i<sub>x</sub> = 2·${F("v₁ − v₂","3")}`)}<p>Multiplie par 6 :</p>${eqH('2(v₂ − v₁) + 3v₂ = 4(v₁ − v₂) ⟹ 9v₂ = 6v₁ ⟹ <b>v₂ = ⅔·v₁</b> &nbsp;(E2)')}`},
+ {t:'Je résous',h:`<p>E2 dans E1 : 2v₁ − ⅔v₁ = 12, donc ⁴⁄₃·v₁ = 12.</p>${goodH('<b>v₁ = 9 V</b>, <b>v₂ = 6 V</b>, <b>iₓ = (9 − 6)/3 = 1 A</b>')}`},
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>nœud 1 : 9/3 + 3/3 = 3 + 1 = <b>4 ✔</b></li><li>nœud 2 : (6 − 9)/3 + 6/2 = −1 + 3 = <b>2 = 2·iₓ ✔</b></li></ul>`}
+ ]});
+
+/* ---------- 6.2 Sources dépendantes : mailles ---------- */
+LS({id:'m4',title:'Mailles avec une source de tension dépendante',
+ spec:{vert:[V_(10,'t'),R_(6),cV_(2,'t','rx')],top:[R_(2,{id:'rx',ix:true}),R_(2)],noGnd:true},
+ steps:[
+ {t:'Le circuit',h:`<p>La source de droite est <b>dépendante</b> (losange) : elle vaut <b>2·iₓ</b>, où <b>iₓ</b> est le courant dans la résistance de 2 Ω de gauche.</p><p>iₓ est exactement le courant de la maille 1 : <b>iₓ = i₁</b> (équation de contrôle).</p>`},
+ {t:'KVL de la maille 1',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),Cc('t0',60,-58,'montée : +10','chipg',100)],h:`<p>Montée de 10 V (− vers +). Résistances : 2 Ω et 6 Ω (partagée).</p>${eqH('(2 + 6)·i₁ − 6·i₂ = 10 &nbsp;(E1)')}`},
+ {t:'Équation de contrôle',ov:[...HLs('top0'),LPs(0,'#1F4E79',3),Cc('h0',0,-46,'iₓ = i₁','chipb',90)],h:`${eqH('i<sub>x</sub> = i₁')}<p>Le courant de la branche de 2 Ω de gauche est le courant de la maille 1, car elle n’appartient qu’à cette maille.</p>`},
+ {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.2),MLs(1,'i₂'),Cc('t2',-60,-58,'descente : −2·iₓ','chip',136)],h:`<p>Sur le côté droit on <b>descend</b> du + vers le − dans la source dépendante : c’est une <b class="r">descente de 2·iₓ</b>.</p>${eqH('(6 + 2)·i₂ − 6·i₁ = −2·i<sub>x</sub> = −2·i₁ ⟹ −4i₁ + 8i₂ = 0 ⟹ <b>i₁ = 2·i₂</b> &nbsp;(E2)')}`},
+ {t:'Je résous',h:`<p>E2 dans E1 : 8·(2i₂) − 6i₂ = 10, donc 10·i₂ = 10.</p>${goodH('<b>i₂ = 1 A</b>, <b>i₁ = 2 A</b>, et la source dépendante vaut 2·iₓ = <b>4 V</b>')}`},
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>E1 : 8×2 − 6×1 = <b>10 ✔</b></li><li>maille 2 : 6(1 − 2) + 2×1 + 4 = <b>0 ✔</b></li></ul>`}
+ ]});
+
+/* ---------- 7.1 Inspection nodale ---------- */
+const GM=[['2','−1','0'],['−1','4','−1'],['0','−1','2']];
+LS({id:'inspn',title:'Inspection nodale : on écrit G·v = i directement',
+ spec:{vert:[I_(2,'up'),R_(4),R_(2),R_(4),I_(1,'up')],top:[null,R_(4),R_(4),null],nl:{t1:['v₁','c'],t2:['v₂','c'],t3:['v₃','c']}},
+ steps:[
+ {t:'Un raccourci quand le circuit est « simple »',h:`<p>Si le circuit n’a que des <b>résistances</b> et des <b>sources de courant indépendantes</b>, on peut écrire le système <b>directement</b>, sans faire les KCL une par une :</p>${eqH('<b>G · v = i</b>')}<p>G = matrice des conductances, v = tensions de nœud, i = courants injectés.</p>${tipH('Rappel :','la conductance G = 1/R (en siemens). 4 Ω → ¼ S ; 2 Ω → ½ S.')}`},
+ {t:'La diagonale : on ADDITIONNE',ov:[Hh('t1',{r:9}),...HLs('vert1','top1'),Cc('t1',-80,58,'G₁₁ = ¼ + ¼ = ½','g',150)],h:`<p><b>G₁₁</b> = somme des conductances <b>reliées au nœud 1</b> : la résistance de 4 Ω vers la masse et celle de 4 Ω vers le nœud 2.</p>${eqH('G₁₁ = ¼ + ¼ = ½')}<p>De même <b>G₂₂</b> = ¼ + ½ + ¼ = <b>1</b> et <b>G₃₃</b> = ¼ + ¼ = <b>½</b>.</p>${tipH('Diagonale :','« tout ce qui touche mon nœud, en <b>+</b> ».')}`},
+ {t:'Hors diagonale : MOINS la conductance partagée',ov:[...HLs('top1'),...HLs('top2'),Cc('h1',0,-46,'G₁₂ = − ¼','chip',100),Cc('h2',0,-46,'G₂₃ = − ¼','chip',100)],h:`<p><b>G₁₂</b> = − (conductance entre les nœuds 1 et 2) = <b>− ¼</b>. De même <b>G₂₃ = − ¼</b>.</p><p>Pas de résistance directe entre 1 et 3 : <b>G₁₃ = 0</b>.</p>${tipH('Contrôle gratuit :','la matrice est <b>symétrique</b> : G₁₂ = G₂₁.')}`},
+ {t:'Le vecteur des courants injectés',ov:[Cc('m0',100,-42,'injecte 2 A dans 1','chipg',150),Cc('m4',-100,-42,'injecte 1 A dans 3','chipg',150)],h:`<p><b>i<sub>k</sub></b> = somme des courants des sources qui <b>entrent</b> dans le nœud k (« − » s’ils sortent) : nœud 1 : <b>+2</b> ; nœud 2 : <b>0</b> ; nœud 3 : <b>+1</b>.</p>${eqH(`${mat([['½','−¼','0'],['−¼','1','−¼'],['0','−¼','½']])} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['2'],['0'],['1']])}`)}<p>On multiplie par 4 pour enlever les fractions :</p>${eqH(`${mat(GM)} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['8'],['0'],['4']])}`)}`},
+ {t:'Je résous (Cramer)',h:`<p>Δ = 2·4·2 − 2·1 − 2·1 = 16 − 2 − 2 = <b>12</b> (voir « Cramer et Sarrus »).</p>${eqH('Δ₁ = 60 ; Δ₂ = 24 ; Δ₃ = 36')}${goodH('<b>v₁ = 60/12 = 5 V</b> ; <b>v₂ = 24/12 = 2 V</b> ; <b>v₃ = 36/12 = 3 V</b>')}<p>Vérification (3ᵉ ligne) : −v₂ + 2v₃ = −2 + 6 = 4 ✔</p>`},
+ {t:'Les courants réels',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<p>Regarde les courants circuler : v₁ = 5 V, v₂ = 2 V, v₃ = 3 V. Du nœud 1 vers le nœud 2 : (5 − 2)/4 = <b>0,75 A</b>. Du nœud 3 vers le nœud 2 : (3 − 2)/4 = 0,25 A.</p>`}
+ ]});
+
+/* ---------- 7.2 Inspection mailles ---------- */
+LS({id:'inspm',title:'Inspection des mailles : on écrit R·i = v directement',
+ spec:{vert:[V_(12,'t'),R_(2),R_(2),V_(8,'b')],top:[R_(2),R_(3),R_(2)],noGnd:true},
+ steps:[
+ {t:'Même idée, pour les mailles',h:`<p>Si le circuit n’a que des <b>résistances</b> et des <b>sources de tension indépendantes</b>, tous les courants de maille <b>horaires</b> :</p>${eqH('<b>R · i = v</b>')}<p>R = matrice des résistances, i = courants de maille, v = sources de tension.</p>`},
+ {t:'La diagonale : on ADDITIONNE',ov:[LPs(0,'#1F4E79',3),...HLs('top0','vert1'),MLs(0,'M₁'),Cc('t0',100,-58,'R₁₁ = 2 + 2 = 4','g',150)],h:`<p><b>R₁₁</b> = somme des résistances <b>de la maille 1</b> : 2 Ω (haut) + 2 Ω (partagée) = <b>4</b>.</p><p><b>R₂₂</b> = 3 + 2 + 2 = <b>7</b> ; <b>R₃₃</b> = 2 + 2 = <b>4</b>.</p>${tipH('Diagonale :','« toutes les résistances autour de ma maille, en <b>+</b> ».')}`},
+ {t:'Hors diagonale : MOINS la résistance partagée',ov:[...HLs('vert1'),...HLs('vert2'),Cc('m1',70,40,'R₁₂ = − 2','chip',100),Cc('m2',70,40,'R₂₃ = − 2','chip',100)],h:`<p><b>R₁₂</b> = − (résistance partagée entre les mailles 1 et 2) = <b>− 2</b>. <b>R₂₃ = − 2</b>. <b>R₁₃ = 0</b> (aucune résistance commune).</p>${tipH('Contrôle :','la matrice est symétrique : R₁₂ = R₂₁.')}`},
+ {t:'Le vecteur des tensions (attention aux polarités !)',ov:[Cc('m0',92,-42,'montée : +12','chipg',112),Cc('m3',-92,-42,'montée : +8','chipg',104)],h:`<p><b>v<sub>k</sub></b> = somme des <b>montées</b> − somme des <b>descentes</b> en tournant en sens horaire.</p><ul><li>maille 1 : la source de 12 V (− vers +) → <b class="g">+12</b></li><li>maille 2 : aucune source → <b>0</b></li><li>maille 3 : la source de 8 V a son <b>+ en bas</b> ; en descendant côté droit, on entre par le − → <b class="g">montée : +8</b></li></ul>`},
+ {t:'La matrice et sa résolution',h:`${eqH(`${mat([['4','−2','0'],['−2','7','−2'],['0','−2','4']])} ${mat([['i₁'],['i₂'],['i₃']])} = ${mat([['12'],['0'],['8']])}`)}<p>Δ = 4·7·4 − 4·(−2)² − 4·(−2)² = 112 − 16 − 16 = <b>80</b> ; Δ₁ = 320 ; Δ₂ = 160 ; Δ₃ = 240.</p>${goodH('<b>i₁ = 4 A</b> ; <b>i₂ = 2 A</b> ; <b>i₃ = 3 A</b>')}<p>Vérification (1ʳᵉ ligne) : 4·4 − 2·2 = 12 ✔</p>`},
+ {t:'Les courants réels',ov:[FLs(true,5)],h:`<p>Courant dans les résistances partagées : i₁ − i₂ = <b>2 A</b> (↓) et i₂ − i₃ = <b>−1 A</b> (donc 1 A vers le bas pour la maille 3 qui domine).</p>`}
+ ]});
+
+/* ---------- 8 Nodale ou mailles ? ---------- */
+LS({id:'choix',title:'Nodale ou mailles : laquelle choisir ?',
+ spec:{vert:[V_(10,'t'),R_(4),V_(2,'t')],top:[R_(2),R_(1)],nl:{t1:['v','c']},noGnd:false},
+ steps:[
+ {t:'Même circuit, deux méthodes, mêmes résultats',h:`<p>Les deux méthodes donnent <b>exactement les mêmes courants</b>. La différence, c’est le <b>nombre d’équations</b> : moins d’équations = moins de calculs = moins d’erreurs.</p><p>Reprenons l’exemple 2 (10 V, 2 Ω, 4 Ω, 1 Ω, 2 V).</p>`},
+ {t:'Par les mailles : 2 équations',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.2),MLs(0,'i₁'),MLs(1,'i₂')],h:`<p>Il y a <b>2 mailles</b>, donc <b>2 équations</b> (et un système 2×2 à résoudre).</p>`},
+ {t:'Par les nœuds : 1 seule équation !',ov:[Hh('t0',{r:9}),Hh('t2',{r:9}),Hh('t1',{r:9}),Cc('t0',60,-34,'v = 10 V (connu)','chipg',130),Cc('t2',-60,-34,'v = 2 V (connu)','chipg',130)],h:`<p>Les deux sources de tension sont reliées à la masse : les nœuds de gauche et de droite sont <b>connus</b> (10 V et 2 V). Il ne reste <b>qu’une inconnue</b> : le nœud du milieu.</p>`},
+ {t:'La KCL du nœud du milieu',ov:[Hh('t1',{r:9}),Cc('h0',0,42,'(v − 10)/2','chip',100),Cc('m1',-76,10,'v/4','chip',66),Cc('h1',0,42,'(v − 2)/1','chip',100)],h:`${eqH(`${F("v − 10","2")} + ${F("v","4")} + ${F("v − 2","1")} = 0`)}<p>Multiplie par 4 : 2(v − 10) + v + 4(v − 2) = 0, soit 7v = 28.</p>${goodH('<b>v = 4 V</b>')}`},
+ {t:'On retrouve les courants',ov:[NVs(['t1'],4,14),FLs(true,4)],h:`${eqH('i₁ = (10 − 4)/2 = <b>3 A</b> &nbsp; ; &nbsp; i₂ = (4 − 2)/1 = <b>2 A</b>')}${goodH('<b>Exactement les résultats des mailles</b> (i₁ = 3 A, i₂ = 2 A). Ici la nodale a demandé <b>deux fois moins d’équations</b>.')}`},
+ {t:'Comment choisir en 10 secondes',h:`<p>Compte les équations pour chaque méthode :</p><ul><li><b>Nodale :</b> nœuds sans la masse, <b>moins</b> ceux imposés par une source de tension reliée à la masse</li><li><b>Mailles :</b> nombre de mailles, <b>moins</b> celles qui contiennent seule une source de courant</li></ul>${goodH('<b>Prends la méthode avec le plus petit nombre d’équations.</b>')}${tipH('Attention :','si l’énoncé t’impose une méthode (« utilise l’analyse nodale »), tu dois utiliser celle-là, même si l’autre est plus courte.')}`}
+ ]});
+
+
+/* =====================  SCÈNES SUR MESURE  ===================== */
+function showAll(){svg.querySelectorAll('[data-s]').forEach(e=>e.classList.add('show'))}
+function diamond(cx,cy,r,range){return add(mk('path',{class:'sym',d:`M${cx},${cy-r} L${cx+r},${cy} L${cx},${cy+r} L${cx-r},${cy} Z`}),range)}
+
+/* ---------- 1.5 Les sources ---------- */
+SCENES.push({id:'src',title:'Les sources : ce qu’elles imposent, ce qu’elles laissent inconnu',vb:'0 0 780 340',
+ build(){const X=[125,295,475,655],Y=130;
+  [0,1,2,3].forEach(k=>{wire([[X[k],62],[X[k],Y-(k>1?21:17)]]);wire([[X[k],Y+(k>1?21:17)],[X[k],198]])});
+  vsrc(X[0],Y,true,true,'',null);text(X[0]+30,Y+5,'v','lbl',null,'start');
+  isrc(X[1],Y,'up','',null);text(X[1]+30,Y+5,'i','lbl',null,'start');
+  diamond(X[2],Y,21);text(X[2]-6,Y-2,'+','lbl');text(X[2]-6,Y+17,'−','lbl');text(X[2]+30,Y+5,'3·iₓ','lbl',null,'start');
+  diamond(X[3],Y,21);add(mk('path',{d:`M${X[3]},${Y+10} L${X[3]},${Y-10} M${X[3]-6},${Y-4} L${X[3]},${Y-10} L${X[3]+6},${Y-4}`,stroke:'#222','stroke-width':2.4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}));text(X[3]+30,Y+5,'2·iₓ','lbl',null,'start');
+  [['Source de TENSION','impose v, i inconnu'],['Source de COURANT','impose i, v inconnue'],['Tension DÉPENDANTE','v = r·iₓ  ou  μ·vₓ'],['Courant DÉPENDANT','i = β·iₓ  ou  g·vₓ']].forEach((c,k)=>{
+    text(X[k],236,c[0],'nodelbl').style.fontSize='13.5px';text(X[k],258,c[1],'cap')});
+  text(210,300,'cercle = indépendante (valeur donnée)','cap');text(565,300,'losange = dépendante (dépend d’autre chose)','cap');
+  add(mk('rect',{x:X[0]-82,y:46,width:164,height:232,rx:14,class:'box'}),'1');
+  add(mk('rect',{x:X[1]-82,y:46,width:164,height:232,rx:14,class:'box'}),'2');
+  add(mk('rect',{x:X[2]-82,y:46,width:X[3]-X[2]+164,height:232,rx:14,class:'box'}),'3');
+ },
+ steps:[
+ {t:'Quatre sortes de sources',h:`<p>Dans un circuit on rencontre des <b>sources</b> : elles apportent l’énergie. Il y en a de deux grandes familles : <b>indépendantes</b> (en cercle) et <b>dépendantes</b> (en losange).</p><p>Retiens bien ce que chacune <b>impose</b> et ce qu’elle <b>laisse inconnu</b> : c’est la clé de tout le chapitre.</p>`},
+ {t:'Source de TENSION (cercle avec + et −)',h:`<p>Elle <b>impose la tension</b> entre ses bornes (par exemple 12 V). Son <b class="r">courant est INCONNU</b> : il dépend du reste du circuit.</p>${tipH('Conséquence :','c’est ce qui pose problème en analyse <b>nodale</b> (pas de résistance pour écrire « courant = ΔV/R »). D’où le <b>supernœud</b>.')}`},
+ {t:'Source de COURANT (cercle avec une flèche)',h:`<p>Elle <b>impose le courant</b> dans sa branche, dans le sens de la flèche (par exemple 4 A). Sa <b class="r">tension est INCONNUE</b>.</p>${tipH('Conséquence :','c’est ce qui pose problème en analyse des <b>mailles</b> (on ne connaît pas sa chute de tension). D’où la <b>supermaille</b>.')}`},
+ {t:'Sources DÉPENDANTES (losange)',h:`<p>Leur valeur <b>dépend d’une autre tension ou d’un autre courant</b> du circuit (la « variable de contrôle », notée vₓ ou iₓ).</p><table class="plan"><tr><th>Nom</th><th>Dépend de…</th><th>Donne…</th></tr><tr><td>VCVS</td><td>une tension</td><td>une tension : v = μ·vₓ</td></tr><tr><td>CCVS</td><td>un courant</td><td>une tension : v = r·iₓ</td></tr><tr><td>VCCS</td><td>une tension</td><td>un courant : i = g·vₓ</td></tr><tr><td>CCCS</td><td>un courant</td><td>un courant : i = β·iₓ</td></tr></table>${tipH('Aide-mémoire :','cercle = valeur <b>donnée</b> ; losange = « dépend d’autre chose » → il faudra <b>une équation en plus</b>.')}`}
+ ]});
+
+/* ---------- 1.6 Série et parallèle (labo) ---------- */
+SCENES.push({id:'rs',title:'Laboratoire : résistances en série et en parallèle',lab:'rs',vb:'0 0 780 340',
+ run(){
+  labbox.innerHTML=`<div class="lab">${slider('s1','Résistance R₁',1,12,6,'Ω')}${slider('s2','Résistance R₂',1,12,3,'Ω')}</div><div class="res" id="res"></div>`;
+  const upd=()=>{clear();const R1=readS('s1','Ω'),R2=readS('s2','Ω');
+   const S=Ladder({x0:70,x1:330,T:90,B:200,noGnd:true,vert:[V_(12,'t'),null,{t:'W'}],top:[R_(R1,{l:'R₁ = '+R1+' Ω'}),R_(R2,{l:'R₂ = '+R2+' Ω'})]});
+   const Pp=Ladder({x0:450,x1:670,T:90,B:200,noGnd:true,vert:[V_(12,'t'),R_(R1,{l:'R₁ = '+R1+' Ω',s:'r'}),R_(R2,{l:'R₂ = '+R2+' Ω',s:'r'})],top:[null,null]});
+   const mkd=(L)=>({steps:[{}],ov:[{k:'flows',labels:false,from:0,to:0}]});
+   S.build(mkd());Pp.build(mkd());
+   text(200,40,'SÉRIE','nodelbl');text(600,40,'PARALLÈLE','nodelbl');
+   const Rs=R1+R2,Rp=R1*R2/(R1+R2),is=12/Rs,ip=12/Rp;
+   text(200,250,'même courant partout','cap');text(600,250,'même tension aux bornes de chacune','cap');
+   text(200,282,'R éq = R₁ + R₂ = '+f2(Rs)+' Ω','nodelbl');text(600,282,'R éq = R₁R₂/(R₁+R₂) = '+f2(Rp)+' Ω','nodelbl');
+   text(200,310,'courant total = '+f2(is)+' A','cur');text(600,310,'courant total = '+f2(ip)+' A  ('+f2(12/R1)+' + '+f2(12/R2)+')','cur');
+   showAll();
+   document.getElementById('res').innerHTML=`<div>Série : R éq <b>${f2(Rs)} Ω</b> (toujours plus grande)</div><div>Parallèle : R éq <b>${f2(Rp)} Ω</b> (toujours plus petite que la plus petite)</div>`};
+  ['s1','s2'].forEach(id=>document.getElementById(id).oninput=upd);upd();
+  document.getElementById('stepbody').innerHTML=`<h3>Joue avec les curseurs</h3><div class="eq"><b>Série</b> (même courant) : R éq = R₁ + R₂<br><b>Parallèle</b> (même tension) : ${F('1','R éq')} = ${F('1','R₁')} + ${F('1','R₂')} &nbsp;ou &nbsp; R éq = ${F('R₁·R₂','R₁ + R₂')}</div>${tipH('Remarque :','en parallèle, <b>le courant se partage</b> : la branche qui a la plus petite résistance prend le plus de courant. En conductances, c’est plus simple : G éq = G₁ + G₂.')}${tipH('Pour la nodale :','la conductance G = 1/R. Elle s’additionne en parallèle !')}`;
+ }});
+
+/* ---------- 1.7 Cramer 2×2 ---------- */
+function Mtx(cx,cy,rows,rg,cols,cw,ch){cw=cw||70;ch=ch||54;const R=rows.length,C=rows[0].length,w=C*cw,h=R*ch,x0=cx-w/2,y0=cy-h/2;
+ add(mk('path',{class:'wire',d:`M${x0+9},${y0-4} L${x0},${y0-4} L${x0},${y0+h+4} L${x0+9},${y0+h+4} M${x0+w-9},${y0-4} L${x0+w},${y0-4} L${x0+w},${y0+h+4} L${x0+w-9},${y0+h+4}`}),rg);
+ rows.forEach((row,r)=>row.forEach((v,c)=>{const col=cols&&cols[c]?' '+cols[c]:'';text(x0+c*cw+cw/2,y0+r*ch+ch/2+9,v,'cell'+col,rg)}));
+ return{x0,y0,w,h,cw,ch,c:(r,c)=>[x0+c*cw+cw/2,y0+r*ch+ch/2]}}
+function lineThru(a,b,col,rg,ext){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),e=ext||0;
+ return add(mk('path',{d:`M${a[0]-dx/L*e},${a[1]-dy/L*e} L${b[0]+dx/L*e},${b[1]+dy/L*e}`,stroke:col,'stroke-width':4,opacity:.32,'stroke-linecap':'round',fill:'none'}),rg)}
+SCENES.push({id:'cramer',title:'Résoudre un système 2×2 : la règle de Cramer',vb:'0 0 780 340',
+ build(){
+  text(390,34,'3·v₁ − 2·v₂ = 16','term','0-3');text(390,64,'2·v₁ − 3·v₂ = 4','term','0-3');
+  const a=Mtx(390,170,[['3','−2'],['2','−3']],'0-1');
+  text(390,254,'la matrice des coefficients','cap','0');
+  lineThru(a.c(0,0),a.c(1,1),'#1F4E79','1',16);lineThru(a.c(0,1),a.c(1,0),'#B71C1C','1',16);
+  text(390,292,'Δ = 3×(−3) − (−2)×2 = −9 + 4 = −5','term','1');
+  text(120,170,'diagonale ↘ (+)','term g','1');text(660,170,'diagonale ↙ (−)','term r','1');
+  Mtx(390,170,[['16','−2'],['4','−3']],'2',['o','']);text(390,254,'1ʳᵉ colonne remplacée par le second membre (16 ; 4)','cap','2');text(390,292,'Δ₁ = 16×(−3) − (−2)×4 = −48 + 8 = −40','term','2');
+  Mtx(390,170,[['3','16'],['2','4']],'3',['','o']);text(390,254,'2ᵉ colonne remplacée par le second membre (16 ; 4)','cap','3');text(390,292,'Δ₂ = 3×4 − 16×2 = 12 − 32 = −20','term','3');
+  text(390,100,'v₁ = Δ₁ / Δ = −40 / −5 = 8','term big','4');text(390,160,'v₂ = Δ₂ / Δ = −20 / −5 = 4','term big','4');text(390,240,'Vérification : 3×8 − 2×4 = 16 ✔','term g','4');
+ },
+ steps:[
+ {t:'Le système (issu de l’exemple 1)',h:`<p>Les deux méthodes mènent toujours à un petit système. Par exemple :</p>${eqH('3v₁ − 2v₂ = 16<br>2v₁ − 3v₂ = 4')}${tipH('D’abord :','si une équation a des fractions, <b>multiplie toute l’équation</b> par le dénominateur commun, puis range les inconnues dans le même ordre, nombres à droite.')}`},
+ {t:'Le déterminant Δ du système',h:`<p>On prend la matrice des coefficients et on fait : <b>diagonale ↘ moins diagonale ↙</b>.</p>${eqH('Δ = (3)(−3) − (−2)(2) = <b>−5</b>')}${warnH('Piège :','si Δ = 0, relis tes équations : c’est presque toujours une erreur de signe.')}`},
+ {t:'Δ₁ : on remplace la colonne de v₁',h:`<p>Pour trouver v₁, on remplace la <b class="o">1ʳᵉ colonne</b> par le second membre (16 ; 4), puis on refait diagonale ↘ − diagonale ↙.</p>${eqH('Δ₁ = (16)(−3) − (−2)(4) = <b>−40</b>')}`},
+ {t:'Δ₂ : on remplace la colonne de v₂',h:`<p>Pour v₂, on remplace la <b class="o">2ᵉ colonne</b> par le second membre.</p>${eqH('Δ₂ = (3)(4) − (16)(2) = <b>−20</b>')}`},
+ {t:'La solution',h:`${eqH('v₁ = Δ₁/Δ = <b>8</b> &nbsp; ; &nbsp; v₂ = Δ₂/Δ = <b>4</b>')}${goodH('<b>Toujours vérifier</b> en remplaçant dans une équation : 3×8 − 2×4 = 24 − 8 = 16 ✔')}${tipH('Aide-mémoire :','« <b>Δ en bas, Δₖ en haut</b> » : vₖ = Δₖ/Δ. Et le numéro de la colonne remplacée = le numéro de l’inconnue.')}`}
+ ]});
+
+/* ---------- 1.7 bis Sarrus 3×3 ---------- */
+SCENES.push({id:'sarrus',title:'Résoudre un système 3×3 : la règle de Sarrus',vb:'0 0 780 340',
+ build(){
+  const M=[['2','−1','0'],['−1','4','−1'],['0','−1','2']];
+  const cw=72,ch=52,cx=300,cy=150;
+  const a=Mtx(cx-cw,cy,M,'0-5',null,cw,ch); // 3 colonnes à gauche (centrée pour laisser 2 colonnes à droite)
+  const x0=a.x0,y0=a.y0;const cell=(r,c)=>[x0+c*cw+cw/2,y0+r*ch+ch/2];
+  const rep=[['2','−1'],['−1','4'],['0','−1']];
+  rep.forEach((row,r)=>row.forEach((v,c)=>text(x0+(3+c)*cw+cw/2,y0+r*ch+ch/2+9,v,'cell g','1-5')));
+  add(mk('path',{class:'wire',d:`M${x0+3*cw-4},${y0-4} L${x0+3*cw-4},${y0+3*ch+4}`,'stroke-dasharray':'5 5'}),'1-5');
+  text(x0+4*cw,y0-14,'on recopie les 2 premières colonnes','cap','1');
+  for(let c=0;c<3;c++)lineThru(cell(0,c),cell(2,c+2),'#1F4E79','2-3',14);
+  for(let c=0;c<3;c++)lineThru(cell(2,c),cell(0,c+2),'#B71C1C','3',14);
+  // les lignes bleues restent visibles à l’étape 3
+  text(590,y0+16,'+ 2·4·2 = 16','term g','2-4','start');text(590,y0+46,'+ (−1)(−1)(0) = 0','term g','2-4','start');text(590,y0+76,'+ 0·(−1)(−1) = 0','term g','2-4','start');
+  text(590,y0+116,'− 0·4·0 = 0','term r','3-4','start');text(590,y0+146,'− 2·(−1)(−1) = −2','term r','3-4','start');text(590,y0+176,'− (−1)(−1)(2) = −2','term r','3-4','start');
+  text(300,300,'Δ = 16 + 0 + 0 − 0 − 2 − 2 = 12','term big','4');
+ },
+ steps:[
+ {t:'Une matrice 3×3 (nodal à 3 nœuds)',h:`<p>Avec 3 inconnues, on a un déterminant 3×3. La règle de <b>Sarrus</b> le calcule sans se tromper.</p>${eqH(`${mat([['2','−1','0'],['−1','4','−1'],['0','−1','2']])} &nbsp; → &nbsp; Δ = ?`)}`},
+ {t:'① On recopie 2 colonnes',h:`<p>On <b>recopie les deux premières colonnes à droite</b> de la matrice (en gris).</p>`},
+ {t:'② Les 3 diagonales descendantes : on ADDITIONNE',h:`<p>On multiplie les 3 nombres de chaque diagonale <b class="a">↘</b> et on <b>additionne</b> :</p>${eqH('2·4·2 + (−1)(−1)(0) + 0·(−1)(−1) = <b>16</b>')}`},
+ {t:'③ Les 3 diagonales montantes : on SOUSTRAIT',h:`<p>Même chose avec les diagonales <b class="r">↗</b> (en partant du bas), et on <b>soustrait</b> :</p>${eqH('0·4·0 + 2·(−1)(−1) + (−1)(−1)(2) = <b>4</b>')}`},
+ {t:'④ Le résultat',h:`${eqH('Δ = 16 − 4 = <b>12</b>')}<p>Pour trouver v₁, v₂, v₃ : on remplace la colonne k par le second membre pour obtenir Δₖ, puis <b>vₖ = Δₖ/Δ</b> (exactement comme en 2×2).</p>${tipH('Astuce calculatrice :','la plupart des calculatrices résolvent directement un système 3×3 (mode « équations »). Utilise-la pour <b>vérifier</b>, mais sache faire Sarrus à la main.')}`}
+ ]});
+
+
+/* =====================  LES 10 EXERCICES  ===================== */
+const enonce=(q,m)=>`<div class="ex"><b>Énoncé.</b> ${q}</div>${m?tipH('Méthode choisie :',m):''}`;
+const SOL=(x)=>goodH(x);
+
+/* ---- E1 : nodale, deux sources de courant ---- */
+LS({id:'e1',title:'Exercice 1 · Nodale · sources de courant',
+ spec:{vert:[I_(3,'up'),R_(6),R_(6),I_(1,'down')],top:[null,R_(4),null],nl:{t1:['v₁','c'],t2:['v₂','c']}},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve les tensions de nœud <b>v₁</b> et <b>v₂</b>, puis le courant dans la résistance de <b>4 Ω</b>.','nodale : seulement <b>2 nœuds</b> inconnus (contre 3 mailles).')},
+ {t:'La masse et les nœuds',ov:[Hh('g0',{dy:12,r:24}),Cc('g0',0,50,'masse = 0 V','g',120),Hh('t1',{r:9}),Hh('t2',{r:9})],h:`<p>Je prends le <b>fil du bas</b> comme masse. Les deux nœuds du haut s’appellent <b>v₁</b> (à gauche) et <b>v₂</b> (à droite).</p>${tipH('Rappel :','n − 1 = 3 − 1 = <b>2 équations</b>.')}`},
+ {t:'KCL au nœud 1',ov:[Hh('t1',{r:9}),Cc('m0',100,-42,'entre : 3 A','chipg',112),Cc('m1',-76,10,'v₁/6','chip',66),Cc('h1',0,42,'(v₁ − v₂)/4','chip',104)],h:`<p>3 A <b>entrent</b> dans le nœud 1. Ça <b>sort</b> par la 6 Ω (vers la masse) et la 4 Ω (vers v₂).</p>${eqH(`3 = ${F("v₁","6")} + ${F("v₁ − v₂","4")}`)}<p>× 12 : <b>5v₁ − 3v₂ = 36</b> &nbsp;(E1)</p>`},
+ {t:'KCL au nœud 2',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₂ − v₁)/4','chip',104),Cc('m2',-76,10,'v₂/6','chip',66),Cc('m3',-100,-42,'sort : 1 A','chip',104)],h:`<p>Le courant venant du nœud 1 entre par la 4 Ω ; il sort par la 6 Ω et par la source de 1 A (flèche vers le bas, donc <b>qui sort</b>).</p>${eqH(`${F("v₂ − v₁","4")} + ${F("v₂","6")} + 1 = 0`)}<p>× 12 : 3(v₂ − v₁) + 2v₂ + 12 = 0 ⟹ <b>3v₁ − 5v₂ = 12</b> &nbsp;(E2)</p>`},
+ {t:'Je résous',h:`<p>E1 × 5 : 25v₁ − 15v₂ = 180. E2 × 3 : 9v₁ − 15v₂ = 36. On soustrait : 16v₁ = 144.</p>${SOL('<b>v₁ = 9 V</b> &nbsp; ; &nbsp; <b>v₂ = 3 V</b>')}${eqH('i<sub>4Ω</sub> = (v₁ − v₂)/4 = 6/4 = <b>1,5 A</b> (de gauche à droite)')}`},
+ {t:'Vérification',ov:[NVs(['t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 9/6 + 1,5 = 1,5 + 1,5 = <b>3 ✔</b></li><li>nœud 2 : 1,5 = 3/6 + 1 = 0,5 + 1 = <b>1,5 ✔</b></li></ul>`}
+ ]});
+
+/* ---- E2 : mailles, deux sources de tension ---- */
+LS({id:'e2',title:'Exercice 2 · Mailles · deux sources de tension',
+ spec:{vert:[V_(10,'t'),R_(2),V_(10,'t')],top:[R_(2),R_(4)],noGnd:true},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve les courants de maille <b>i₁</b> et <b>i₂</b>.','mailles : seulement <b>2 équations</b>, et il y a des sources de tension.')},
+ {t:'Les mailles, toutes dans le même sens',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.2),MLs(0,'i₁ ↻'),MLs(1,'i₂ ↻')],h:`<p>Deux mailles, courants <b>horaires</b> i₁ et i₂ (on ne change jamais de sens).</p>`},
+ {t:'KVL de la maille 1',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),Cc('t0',60,-58,'montée : +10','chipg',112)],h:`<p>Source de gauche : on entre par le − et on sort par le + → <b class="g">montée +10</b>. Résistances : 2 Ω (haut) + 2 Ω (partagée).</p>${eqH('(2 + 2)·i₁ − 2·i₂ = 10 ⟹ <b>4i₁ − 2i₂ = 10</b>')}`},
+ {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.2),MLs(1,'i₂'),...HLs('vert1'),Cc('t2',-60,-58,'descente : −10','chip',116)],h:`<p>Source de droite : on <b>descend</b> du + vers le − → <b class="r">descente −10</b>. Résistances : 4 Ω (haut) + 2 Ω (partagée).</p>${eqH('(4 + 2)·i₂ − 2·i₁ = −10 ⟹ <b>−2i₁ + 6i₂ = −10</b>')}`},
+ {t:'Je résous',h:`<p>E1 × 3 : 12i₁ − 6i₂ = 30. On ajoute à E2 × 1 (−2i₁ + 6i₂ = −10) : 10i₁ = 20.</p>${SOL('<b>i₁ = 2 A</b> &nbsp; ; &nbsp; <b>i₂ = −1 A</b>')}<p>i₂ négatif = la maille 2 tourne en réalité dans le sens <b>antihoraire</b>.</p>`},
+ {t:'Vérification',ov:[FLs(true,4)],h:`<p>Courant dans la résistance partagée : i₁ − i₂ = 2 − (−1) = <b>3 A</b>.</p><ul><li>maille 1 : 10 = 2·2 + 2·3 = <b>10 ✔</b></li><li>maille 2 : 10 = 4·1 + 2·3 = <b>10 ✔</b></li></ul>`}
+ ]});
+
+/* ---- E3 : nodale, source de tension à la masse ---- */
+LS({id:'e3',title:'Exercice 3 · Nodale · source de tension reliée à la masse',
+ spec:{vert:[V_(12,'t'),R_(6),R_(2),I_(2,'up')],top:[R_(3),R_(4),null],nl:{t0:['v₁','l'],t1:['v₂','c'],t2:['v₃','c']}},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve <b>v₂</b> et <b>v₃</b>, puis le courant dans la résistance de <b>3 Ω</b>.','nodale : la source de 12 V touche la masse, donc <b>v₁ = 12 V est connu</b> → seulement 2 équations.')},
+ {t:'Le cadeau : v₁ est connu',ov:[Hh('t0',{r:9}),Cc('t0',70,-58,'v₁ = + 12 V','g',130),Hh('g0',{dy:12,r:24})],h:`<p>Le + de la source est du côté du nœud 1 : <b>v₁ = +12 V</b>. Pas de KCL pour lui.</p>`},
+ {t:'KCL au nœud 2',ov:[Hh('t1',{r:9}),Cc('h0',0,42,'(v₂ − 12)/3','chip',104),Cc('m1',-76,10,'v₂/6','chip',66),Cc('h1',0,42,'(v₂ − v₃)/4','chip',104)],h:`${eqH(`${F("v₂ − 12","3")} + ${F("v₂","6")} + ${F("v₂ − v₃","4")} = 0`)}<p>× 12 : 4(v₂ − 12) + 2v₂ + 3(v₂ − v₃) = 0 ⟹ <b>9v₂ − 3v₃ = 48</b>, soit <b>3v₂ − v₃ = 16</b> &nbsp;(E1)</p>`},
+ {t:'KCL au nœud 3',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₃ − v₂)/4','chip',104),Cc('m2',-76,10,'v₃/2','chip',66),Cc('m3',-100,-42,'entre : 2 A','chipg',104)],h:`<p>La source de 2 A <b>entre</b> dans le nœud 3 (la flèche pointe vers lui).</p>${eqH(`${F("v₃ − v₂","4")} + ${F("v₃","2")} = 2`)}<p>× 4 : v₃ − v₂ + 2v₃ = 8 ⟹ <b>−v₂ + 3v₃ = 8</b> &nbsp;(E2)</p>`},
+ {t:'Je résous',h:`<p>De E1 : v₃ = 3v₂ − 16. Dans E2 : −v₂ + 9v₂ − 48 = 8, donc 8v₂ = 56.</p>${SOL('<b>v₂ = 7 V</b> &nbsp; ; &nbsp; <b>v₃ = 5 V</b>')}${eqH('i<sub>3Ω</sub> = (12 − 7)/3 = <b>5/3 ≈ 1,67 A</b> (de gauche à droite)')}`},
+ {t:'Vérification',ov:[NVs(['t0','t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 2 : entre 5/3 ≈ 1,67 A ; sort 7/6 + 2/4 = 1,17 + 0,5 = 1,67 ✔</li><li>nœud 3 : entre 0,5 + 2 = 2,5 ; sort 5/2 = 2,5 ✔</li></ul>`}
+ ]});
+
+/* ---- E4 : supernœud ---- */
+LS({id:'e4',title:'Exercice 4 · Supernœud · source de tension flottante',
+ spec:{vert:[I_(4,'up'),R_(4),R_(4),R_(3)],top:[null,V_(2,'l'),R_(2)],nl:{t1:['v₁','c'],t2:['v₂','c'],t3:['v₃','c']}},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve <b>v₁</b>, <b>v₂</b> et <b>v₃</b>.','nodale avec <b>supernœud</b> : la source de 2 V n’est reliée à aucune masse (elle « flotte »).')},
+ {t:'Le problème de la source flottante',ov:[Hh('t1',{r:9}),Hh('t2',{r:9}),...HLs('top1')],h:`<p>Entre les nœuds 1 et 2 il y a une <b>source de tension</b>. Son courant est <b>inconnu</b> : impossible d’écrire « (v₁ − v₂)/R ».</p>${tipH('Astuce :','on <b>enferme</b> la source et ses deux nœuds dans une boîte : le <b>supernœud</b>.')}`},
+ {t:'Équation 1 : la KVL de la source',ov:[BXs(1,2,undefined,'supernœud'),Cc('h1',0,42,'v₁ − v₂ = 2','chipg',120)],h:`<p>Le + de la source est du côté du nœud 1 : <b>v₁ est plus haut que v₂ de 2 V</b>.</p>${eqH('<b>v₁ − v₂ = 2</b> &nbsp;(E1)')}`},
+ {t:'Équation 2 : la KCL de la boîte',ov:[BXs(1,2,undefined,'supernœud'),Cc('m0',100,-42,'entre : 4 A','chipg',112),Cc('m1',-76,10,'v₁/4','chip',66),Cc('m2',76,10,'v₂/4','chip',66),Cc('h2',0,42,'(v₂ − v₃)/2','chip',104)],h:`<p>Je compte ce qui entre et sort de <b>toute la boîte</b> (la source est à l’intérieur, on l’ignore) :</p>${eqH(`4 = ${F("v₁","4")} + ${F("v₂","4")} + ${F("v₂ − v₃","2")}`)}<p>× 4 : 16 = v₁ + v₂ + 2v₂ − 2v₃ ⟹ <b>v₁ + 3v₂ − 2v₃ = 16</b> &nbsp;(E2)</p>`},
+ {t:'Équation 3 : le nœud 3 (normal)',ov:[Hh('t3',{r:9}),Cc('h2',0,42,'(v₃ − v₂)/2','chip',104),Cc('m3',-76,10,'v₃/3','chip',66)],h:`${eqH(`${F("v₃ − v₂","2")} + ${F("v₃","3")} = 0`)}<p>× 6 : 3v₃ − 3v₂ + 2v₃ = 0 ⟹ <b>−3v₂ + 5v₃ = 0</b>, soit <b>v₃ = 0,6·v₂</b> &nbsp;(E3)</p>${warnH('Piège :','3 inconnues ⟹ 3 équations (la masse seule est exclue).')}`},
+ {t:'Je résous',h:`<p>E1 : v₁ = v₂ + 2. Dans E2 : v₂ + 2 + 3v₂ − 2(0,6v₂) = 16, soit 2,8v₂ = 14.</p>${SOL('<b>v₂ = 5 V</b>, &nbsp; <b>v₁ = 7 V</b>, &nbsp; <b>v₃ = 3 V</b>')}`},
+ {t:'Vérification',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<ul><li>E1 : 7 − 5 = <b>2 ✔</b></li><li>E2 : 7/4 + 5/4 + 2/2 = 1,75 + 1,25 + 1 = <b>4 ✔</b></li><li>E3 : (3 − 5)/2 + 3/3 = −1 + 1 = <b>0 ✔</b></li></ul>`}
+ ]});
+
+/* ---- E5 : mailles, source de courant sur le bord ---- */
+LS({id:'e5',title:'Exercice 5 · Mailles · source de courant sur le bord',
+ spec:{vert:[I_(2,'up'),R_(1),R_(1),V_(8,'b')],top:[R_(2),R_(3),R_(2)],noGnd:true},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve <b>i₁</b>, <b>i₂</b>, <b>i₃</b>, puis la tension aux bornes de la source de courant.','mailles : <b>3 mailles</b>, mais la source de courant de 2 A est sur le bord de la maille 1 → i₁ est connu !')},
+ {t:'Maille 1 : cadeau',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),Cc('c0',0,34,'i₁ = + 2 A','chipg',100)],h:`<p>La flèche monte à gauche : c’est le sens horaire. Donc <b>i₁ = +2 A</b>. Pas de KVL pour cette maille : <b>il reste 2 équations</b>.</p>`},
+ {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.4),MLs(1,'i₂')],h:`<p>Résistances : 3 Ω (haut) + 1 Ω (partagée avec M₁) + 1 Ω (partagée avec M₃) = 5. Pas de source dans la maille 2.</p>${eqH('5·i₂ − 1·i₁ − 1·i₃ = 0 ⟹ <b>5i₂ − i₃ = 2</b> &nbsp;(E1)')}`},
+ {t:'KVL de la maille 3',ov:[LPs(2,'#2E7D32',2.4),MLs(2,'i₃'),Cc('t3',-60,-58,'montée : +8','chipg',100)],h:`<p>La source de 8 V a son + en <b>bas</b> : en descendant à droite, on entre par le − et on sort par le + → <b class="g">montée +8</b>. Résistances : 2 Ω (haut) + 1 Ω (partagée).</p>${eqH('(2 + 1)·i₃ − 1·i₂ = 8 ⟹ <b>−i₂ + 3i₃ = 8</b> &nbsp;(E2)')}`},
+ {t:'Je résous',h:`<p>E1 : i₃ = 5i₂ − 2. Dans E2 : −i₂ + 15i₂ − 6 = 8, donc 14i₂ = 14.</p>${SOL('<b>i₂ = 1 A</b> &nbsp; ; &nbsp; <b>i₃ = 3 A</b> &nbsp; ; &nbsp; i₁ = 2 A')}`},
+ {t:'La tension de la source de courant',ov:[FLs(true,5),Cc('m0',100,40,'v = 5 V','chip',90,5)],h:`<p>On la calcule avec la maille 1 :</p>${eqH('v = 2×2 + 1×(2 − 1) = 4 + 1 = <b>5 V</b> (+ en haut)')}${tipH('Vérification :','maille 2 : 5×1 − 2 − 3 = 0 ✔ ; maille 3 : 3×3 − 1 = 8 ✔.')}`}
+ ]});
+
+/* ---- E6 : supermaille ---- */
+LS({id:'e6',title:'Exercice 6 · Supermaille · source de courant partagée',
+ spec:{vert:[V_(12,'t'),I_(4,'up'),R_(2)],top:[R_(3),R_(1)],bot:[null,R_(2)],noGnd:true},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve <b>i₁</b> et <b>i₂</b>, puis la tension aux bornes de la source de courant.','mailles avec <b>supermaille</b> : la source de 4 A est <b>partagée</b> entre les deux mailles.')},
+ {t:'Le problème de la source partagée',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.4),MLs(0,'i₁'),MLs(1,'i₂'),...HLs('vert1')],h:`<p>La source de 4 A est dans la branche commune aux deux mailles. Sa <b>tension est inconnue</b> : impossible d’écrire la KVL d’une seule maille.</p>${tipH('Astuce :','on enlève la source en <b>contournant</b> la branche et on trace une grande boucle : la <b>supermaille</b>.')}`},
+ {t:'Équation 1 : la flèche de la source',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.4),MLs(0,'i₁'),MLs(1,'i₂'),Cc('t1',0,-58,'i₂ − i₁ = 4 A ↑','chipg',130)],h:`<p>Dans la branche du milieu, i₂ monte, i₁ descend. La source impose 4 A vers le <b>haut</b> :</p>${eqH('i₂ − i₁ = 4 &nbsp;(E1)')}`},
+ {t:'Équation 2 : la KVL du contour extérieur',ov:[SBXs(0,2,undefined,'supermaille'),Cc('t0',60,-58,'montée : +12','chipg',112)],h:`<p>On fait le tour du grand contour (en évitant la branche de la source). Montée de 12 V. Sur ce contour, <b>i₁</b> traverse la 3 Ω, et <b>i₂</b> traverse la 1 Ω, la 2 Ω de droite et la 2 Ω du bas.</p>${eqH('12 = 3·i₁ + (1 + 2 + 2)·i₂ ⟹ <b>3i₁ + 5i₂ = 12</b> &nbsp;(E2)')}`},
+ {t:'Je résous',h:`<p>E1 : i₂ = i₁ + 4. Dans E2 : 3i₁ + 5i₁ + 20 = 12, donc 8i₁ = −8.</p>${SOL('<b>i₁ = −1 A</b> &nbsp; ; &nbsp; <b>i₂ = 3 A</b>')}`},
+ {t:'La tension de la source de courant',ov:[FLs(true,5),Cc('m1',100,38,'v = 15 V','chip',90,5)],h:`<p>Avec la KVL de la maille 1 seule : 12 − 3·i₁ − v = 0.</p>${eqH('v = 12 − 3×(−1) = <b>15 V</b>')}${tipH('Vérification :','maille 2 : 15 = 1×3 + 2×3 + 2×3 = 15 ✔.')}`}
+ ]});
+
+/* ---- E7 : nodale + CCCS ---- */
+LS({id:'e7',title:'Exercice 7 · Nodale · source de courant dépendante',
+ spec:{vert:[I_(4,'up'),R_(4),R_(2),cI_(3,'up','rx')],top:[null,R_(4,{id:'rx',ix:true}),null],nl:{t1:['v₁','c'],t2:['v₂','c']}},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve <b>v₁</b>, <b>v₂</b> et <b>iₓ</b> (courant dans la 4 Ω du milieu, de gauche à droite).','nodale avec source <b>dépendante</b> : 2 KCL + 1 équation de contrôle.')},
+ {t:'KCL au nœud 1',ov:[Hh('t1',{r:9}),Cc('m0',100,-42,'entre : 4 A','chipg',112),Cc('m1',-76,10,'v₁/4','chip',66),Cc('h1',0,42,'(v₁ − v₂)/4','chip',104)],h:`${eqH(`4 = ${F("v₁","4")} + ${F("v₁ − v₂","4")}`)}<p>× 4 : <b>2v₁ − v₂ = 16</b> &nbsp;(E1)</p>`},
+ {t:'Équation de contrôle',ov:[...HLs('rx')],h:`${eqH(`i<sub>x</sub> = ${F("v₁ − v₂","4")}`)}${warnH('Piège :','ne pas oublier cette équation : elle relie la source dépendante aux inconnues.')}`},
+ {t:'KCL au nœud 2',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₂ − v₁)/4','chip',104),Cc('m2',-76,10,'v₂/2','chip',66),Cc('m3',-100,-42,'entre : 3·iₓ','chipg',120)],h:`<p>La source dépendante <b>injecte</b> 3·iₓ dans le nœud 2.</p>${eqH(`${F("v₂ − v₁","4")} + ${F("v₂","2")} = 3·${F("v₁ − v₂","4")}`)}<p>× 4 : v₂ − v₁ + 2v₂ = 3v₁ − 3v₂ ⟹ 6v₂ = 4v₁ ⟹ <b>v₂ = ⅔·v₁</b> &nbsp;(E2)</p>`},
+ {t:'Je résous',h:`<p>E2 dans E1 : 2v₁ − ⅔v₁ = 16, donc ⁴⁄₃·v₁ = 16.</p>${SOL('<b>v₁ = 12 V</b> &nbsp; ; &nbsp; <b>v₂ = 8 V</b> &nbsp; ; &nbsp; <b>iₓ = (12 − 8)/4 = 1 A</b>')}`},
+ {t:'Vérification',ov:[NVs(['t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 12/4 + 1 = 3 + 1 = <b>4 ✔</b></li><li>nœud 2 : −1 + 8/2 = 3 = 3·iₓ <b>✔</b></li></ul>`}
+ ]});
+
+/* ---- E8 : mailles + CCVS ---- */
+LS({id:'e8',title:'Exercice 8 · Mailles · source de tension dépendante',
+ spec:{vert:[V_(24,'t'),R_(6),cV_(3,'t','rx')],top:[R_(4,{id:'rx',ix:true}),R_(3)],noGnd:true},
+ steps:[
+ {t:'Énoncé',h:enonce('Trouve <b>i₁</b>, <b>i₂</b> et la valeur de la source dépendante. Ici <b>iₓ</b> est le courant dans la résistance de 4 Ω.','mailles avec source <b>dépendante</b> : 2 KVL + 1 équation de contrôle.')},
+ {t:'Équation de contrôle',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),...HLs('rx'),Cc('h0',0,-46,'iₓ = i₁','chipb',90)],h:`${eqH('i<sub>x</sub> = i₁')}<p>La 4 Ω n’est que dans la maille 1 : son courant est celui de la maille.</p>`},
+ {t:'KVL de la maille 1',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),Cc('t0',60,-58,'montée : +24','chipg',112)],h:`${eqH('(4 + 6)·i₁ − 6·i₂ = 24 &nbsp;(E1)')}`},
+ {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.4),MLs(1,'i₂'),Cc('t2',-60,-58,'descente : −3·iₓ','chip',136)],h:`<p>À droite, on descend du + vers le − dans la source dépendante : <b class="r">descente de 3·iₓ</b>.</p>${eqH('(6 + 3)·i₂ − 6·i₁ = −3·i<sub>x</sub> = −3·i₁ ⟹ 9i₂ = 3i₁ ⟹ <b>i₁ = 3·i₂</b> &nbsp;(E2)')}`},
+ {t:'Je résous',h:`<p>E2 dans E1 : 10·(3i₂) − 6i₂ = 24, donc 24i₂ = 24.</p>${SOL('<b>i₂ = 1 A</b> &nbsp; ; &nbsp; <b>i₁ = iₓ = 3 A</b> &nbsp; ; &nbsp; source dépendante = 3·3 = <b>9 V</b>')}`},
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>E1 : 10×3 − 6×1 = <b>24 ✔</b></li><li>maille 2 : 6×(1 − 3) + 3×1 + 9 = −12 + 3 + 9 = <b>0 ✔</b></li></ul>`}
+ ]});
+
+/* ---- E9 : inspection nodale 3×3 ---- */
+LS({id:'e9',title:'Exercice 9 · Inspection nodale 3×3',
+ spec:{vert:[I_(2,'up'),R_(4),R_(5),R_(2),I_(4,'up')],top:[null,R_(2),R_(4),null],nl:{t1:['v₁','c'],t2:['v₂','c'],t3:['v₃','c']}},
+ steps:[
+ {t:'Énoncé',h:enonce('Écris <b>G·v = i</b> par inspection, puis trouve <b>v₁</b>, <b>v₂</b> et <b>v₃</b>.','que des résistances et des sources de courant → inspection nodale, avec 3 nœuds.')},
+ {t:'Les conductances (G = 1/R)',ov:[...HLs('vert1','top1','vert2','top2','vert3')],h:`<table class="plan"><tr><th>R</th><th>2 Ω</th><th>4 Ω</th><th>5 Ω</th></tr><tr><td>G</td><td>0,5 S</td><td>0,25 S</td><td>0,2 S</td></tr></table>${tipH('Pour éviter les fractions :','je multiplie tout par <b>20</b> à la fin (le plus petit multiple commun de 2, 4 et 5).')}`},
+ {t:'La diagonale : on additionne',ov:[Hh('t1',{r:9}),Cc('t1',0,58,'G₁₁ = ¼ + ½ = ¾','g',150,2),Hh('t2',{r:9,to:3}),Hh('t3',{r:9,to:4})],h:`<ul><li><b>G₁₁</b> = 1/4 (vers masse) + 1/2 (vers v₂) = <b>¾</b></li><li><b>G₂₂</b> = 1/2 + 1/5 + 1/4 = <b>19/20</b></li><li><b>G₃₃</b> = 1/4 + 1/2 = <b>¾</b></li></ul>`},
+ {t:'Hors diagonale : moins',ov:[...HLs('top1'),...HLs('top2'),Cc('h1',0,42,'G₁₂ = − ½','chip',100),Cc('h2',0,42,'G₂₃ = − ¼','chip',100)],h:`<p><b>G₁₂ = − 1/2</b>, <b>G₂₃ = − 1/4</b>, <b>G₁₃ = 0</b> (pas de résistance directe).</p>`},
+ {t:'Le second membre',ov:[Cc('m0',100,-42,'entre : 2 A','chipg',112),Cc('m4',-100,-42,'entre : 4 A','chipg',112)],h:`${eqH(`${mat([['¾','−½','0'],['−½','19/20','−¼'],['0','−¼','¾']])} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['2'],['0'],['4']])}`)}<p>Je multiplie par 20 :</p>${eqH(`${mat([['15','−10','0'],['−10','19','−5'],['0','−5','15']])} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['40'],['0'],['80']])}`)}`},
+ {t:'Je résous (Cramer / Sarrus)',h:`${eqH('Δ = 15·(19·15 − 25) − (−10)·(−10·15 − 0) = 15·260 − 1500 = <b>2400</b>')}${eqH('Δ₁ = 14400 ; Δ₂ = 12000 ; Δ₃ = 16800')}${SOL('<b>v₁ = 6 V</b> &nbsp; ; &nbsp; <b>v₂ = 5 V</b> &nbsp; ; &nbsp; <b>v₃ = 7 V</b>')}<p>Vérification, ligne 2 : −60 + 95 − 35 = 0 ✔</p>`},
+ {t:'Vérification par les courants',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 6/4 + (6 − 5)/2 = 1,5 + 0,5 = <b>2 ✔</b></li><li>nœud 3 : 7/2 + (7 − 5)/4 = 3,5 + 0,5 = <b>4 ✔</b></li></ul>`}
+ ]});
+
+/* ---- E10 : inspection mailles 3×3 ---- */
+LS({id:'e10',title:'Exercice 10 · Inspection des mailles 3×3',
+ spec:{vert:[V_(10,'t'),R_(4),R_(2),V_(12,'b')],top:[R_(2),R_(4),R_(2)],noGnd:true},
+ steps:[
+ {t:'Énoncé',h:enonce('Écris <b>R·i = v</b> par inspection, puis trouve <b>i₁</b>, <b>i₂</b>, <b>i₃</b>.','que des résistances et des sources de tension → inspection des mailles.')},
+ {t:'La diagonale : on additionne',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.4),LPs(2,'#2E7D32',2.4),MLs(0,'i₁'),MLs(1,'i₂'),MLs(2,'i₃')],h:`<ul><li><b>R₁₁</b> = 2 + 4 = <b>6</b></li><li><b>R₂₂</b> = 4 + 4 + 2 = <b>10</b></li><li><b>R₃₃</b> = 2 + 2 = <b>4</b></li></ul>`},
+ {t:'Hors diagonale : moins',ov:[...HLs('vert1'),...HLs('vert2')],h:`<p><b>R₁₂ = − 4</b> (résistance partagée M₁/M₂), <b>R₂₃ = − 2</b> (partagée M₂/M₃), <b>R₁₃ = 0</b>.</p>`},
+ {t:'Le second membre',ov:[Cc('t0',60,-58,'montée : +10','chipg',112),Cc('t3',-60,-58,'montée : +12','chipg',112)],h:`<p>Source de 10 V : <b>+10</b>. Source de 12 V (+ en bas) : <b>+12</b> (montée). Maille 2 : rien (0).</p>${eqH(`${mat([['6','−4','0'],['−4','10','−2'],['0','−2','4']])} ${mat([['i₁'],['i₂'],['i₃']])} = ${mat([['10'],['0'],['12']])}`)}`},
+ {t:'Je résous',h:`${eqH('Δ = 6·(40 − 4) − (−4)·(−16 − 0) = 216 − 64 = <b>152</b>')}${eqH('Δ₁ = 456 ; Δ₂ = 304 ; Δ₃ = 608')}${SOL('<b>i₁ = 3 A</b> &nbsp; ; &nbsp; <b>i₂ = 2 A</b> &nbsp; ; &nbsp; <b>i₃ = 4 A</b>')}`},
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>ligne 1 : 6×3 − 4×2 = <b>10 ✔</b></li><li>ligne 2 : −4×3 + 10×2 − 2×4 = <b>0 ✔</b></li><li>ligne 3 : −2×2 + 4×4 = <b>12 ✔</b></li></ul>`}
+ ]});
+
+
+/* =====================  PAGES : PLAN, FICHE MÉMO, QCM  ===================== */
+const LK=(id,t)=>`<a class="lnk" onclick="goto('${id}')">${t}</a>`;
+const PAGES={};
+
+/* ---------- Plan de révision ---------- */
+const PLAN_FULL=[
+ ['Les bases : vocabulaire, Ohm, KCL, KVL, sources, série/parallèle',20,['voc','ohm','kcl','kvl','src','rs']],
+ ['Résoudre un système : Cramer 2×2 et Sarrus 3×3',10,['cramer','sarrus']],
+ ['Analyse nodale : l’exemple, les pièges, le labo, exercice 1',30,['nodal','ntrap','labn','e1']],
+ ['Supernœud : source à la masse, supernœud, exercices 3 et 4',30,['n2','e3','super','e4']],
+ ['Analyse des mailles : l’exemple, les pièges, le labo, exercice 2',30,['mesh','mtrap','labm','e2']],
+ ['Supermaille : cas facile, supermaille, exercices 5 et 6',30,['m2','e5','supermesh','e6']],
+ ['Sources dépendantes : nodale et mailles, exercices 7 et 8',25,['n4','m4','e7','e8']],
+ ['Inspection (G·v = i, R·i = v), exercices 9 et 10',20,['inspn','inspm','e9','e10']],
+ ['Choisir la bonne méthode + fiche mémo + puissance',15,['choix','free','power','memo']],
+ ['QCM d’auto-test (10 questions) et examen blanc',22,['qcm','exam']]
+];
+const PLAN_EXPRESS=[
+ ['Exemple nodal, exemple mailles',20,['nodal','mesh']],
+ ['Supernœud et supermaille',20,['super','supermesh']],
+ ['Exercices 1, 2, 4 et 6 (sans regarder la solution !)',45,['e1','e2','e4','e6']],
+ ['Dépendantes : un exemple de chaque',15,['n4','m4']],
+ ['Fiche mémo + pièges',15,['memo','ntrap','mtrap']],
+ ['QCM et examen blanc',22,['qcm','exam']]
+];
+const planRows=(arr,pre)=>arr.map((r,i)=>`<tr><td style="width:34px"><input type="checkbox" data-k="plan:${pre}${i}" onchange="planCk(this)"></td><td>${r[0]}<br>${r[2].map(id=>LK(id,sceneName(id))).join(' · ')}</td><td style="white-space:nowrap">${r[1]} min</td></tr>`).join('');
+PAGES.plan={title:'Plan de révision : par où commencer et quoi faire',html(){return `
+<h2>📅 Ton plan pour maîtriser le cours</h2>
+<p>Voici <b>trois parcours</b> selon le temps que tu as. Coche chaque étape quand elle est faite (ça reste enregistré sur cet appareil). Pour recommencer à zéro, il y a le bouton en bas du menu.</p><div class="tip"><b>Nouveau :</b> chaque exercice a un <b>défi chrono</b> et un <b>mini-QCM</b>, et tu gagnes des <b>points et des badges</b>. Il y a aussi un <b>examen blanc</b> de 12 minutes.</div>
+<h3>Parcours complet — environ 3 h 30</h3>
+<table class="plan"><tr><th></th><th>Étape (clique pour ouvrir)</th><th>Durée</th></tr>${planRows(PLAN_FULL,'f')}</table>
+<h3>Parcours express — environ 2 h</h3>
+<table class="plan"><tr><th></th><th>Étape</th><th>Durée</th></tr>${planRows(PLAN_EXPRESS,'x')}</table>
+<h3>Juste avant l’interro — 25 minutes</h3>
+<div class="cards"><div class="cd o"><h4>Le dernier tour</h4><ul><li>Relis la ${LK('memo','fiche mémo')} (5 min)</li><li>Revois les ${LK('ntrap','pièges nodale')} et les ${LK('mtrap','pièges mailles')} (5 min)</li><li>Fais l’${LK('exam','examen blanc')} (12 min)</li></ul></div></div>
+<h3>La méthode qui marche : 5 gestes pour chaque exercice</h3>
+<div class="cards">
+<div class="cd a"><h4>① Regarde</h4>Passe l’animation <b>une fois</b>, lentement, en lisant le texte à droite.</div>
+<div class="cd v"><h4>② Cache et refais</h4>Ferme l’animation. Au brouillon, refais <b>les mêmes équations</b> avec les mêmes mots (« mon nœud moins le voisin... »).</div>
+<div class="cd o"><h4>③ Exercice sans regarder</h4>Prends l’exercice suivant. Cherche <b>10 minutes</b> avant d’ouvrir l’animation.</div>
+<div class="cd p"><h4>④ Compare</h4>Note <b>l’erreur exacte</b> : un signe ? une flèche ? une équation oubliée ? C’est ça qui te fait progresser.</div>
+<div class="cd r"><h4>⑤ Vérifie toujours</h4>Remplace dans une équation et fais la <b>KCL de contrôle</b>. Une réponse non vérifiée vaut moins.</div>
+</div>
+<h3>Si tu es perdu(e) : l’ordre de secours</h3>
+<p>1. ${LK('voc','Vocabulaire')} → 2. ${LK('free','Pourquoi ça marche')} → 3. ${LK('nodal','Exemple nodal')} → 4. ${LK('mesh','Exemple mailles')} → 5. ${LK('e1','Exercice 1')}. Avec ça, tu as déjà le cœur du cours.</p>
+<div class="good"><b>Le seul secret :</b> à chaque exercice, répète la même phrase : « <b>Combien d’équations ? Quelle loi j’écris ? Quelle source pose un problème ?</b> » Le reste, c’est de l’algèbre.</div>`},
+ init(){document.querySelectorAll('#page input[data-k]').forEach(c=>{c.checked=!!store('get',c.dataset.k)})}};
+function planCk(c){store('set',c.dataset.k,c.checked?1:0)}
+
+/* ---------- Fiche mémo ---------- */
+PAGES.memo={title:'La fiche mémo : tout le cours sur une page',html(){return `
+<h2>🧠 La fiche mémo</h2>
+<p>Tout le chapitre sur une seule page. À relire <b>juste avant l’interro</b>.</p>
+<div class="cards">
+<div class="cd a"><h4>Les lois de base</h4><ul>
+<li><b>Ohm</b> : v = R·i (le courant va du haut vers le bas)</li>
+<li><b>KCL</b> : Σ entrants = Σ sortants</li>
+<li><b>KVL</b> : Σ montées = Σ descentes</li>
+<li><b>Puissance</b> : p = v·i ; Σ p = 0</li>
+<li><b>Comptage</b> : m = b − n + 1</li></ul></div>
+<div class="cd a"><h4>Analyse NODALE (KCL)</h4><ol>
+<li>Choisis la masse, nomme v₁…v<sub>n−1</sub></li>
+<li>KCL à chaque nœud : <b>mon nœud − voisin, divisé par R</b></li>
+<li>Source de courant : flèche vers le nœud = <b>entre</b></li>
+<li>Source de V à la masse → v connu</li>
+<li>Source de V flottante → <b>supernœud</b></li>
+<li>Résous, vérifie la KCL</li></ol></div>
+<div class="cd v"><h4>Analyse des MAILLES (KVL)</h4><ol>
+<li>m mailles, courants <b>tous horaires</b></li>
+<li>R_tot·iₖ − Σ R_partagée·i_voisin = Σ montées − Σ descentes</li>
+<li>Montée = − vers + ; descente = + vers −</li>
+<li>Source de I sur le bord → iₖ = ±I (cadeau)</li>
+<li>Source de I partagée → <b>supermaille</b></li>
+<li>Résous, vérifie</li></ol></div>
+<div class="cd o"><h4>SUPERNŒUD</h4><ul>
+<li>Une boîte autour de la source de V et de ses 2 nœuds</li>
+<li><b>Équation 1</b> : KVL de la source (v₊ − v₋ = V)</li>
+<li><b>Équation 2</b> : KCL de la boîte entière</li>
+<li>Les 2 nœuds restent 2 inconnues</li></ul></div>
+<div class="cd o"><h4>SUPERMAILLE</h4><ul>
+<li>On contourne la source de I partagée</li>
+<li><b>Équation 1</b> : i₂ − i₁ = ±I (flèche de la source)</li>
+<li><b>Équation 2</b> : KVL du grand contour extérieur</li></ul></div>
+<div class="cd p"><h4>Sources DÉPENDANTES</h4><ul>
+<li>On les traite comme des sources ordinaires</li>
+<li><b>+ une équation de contrôle</b> : exprimer vₓ ou iₓ avec les inconnues</li>
+<li>Losange = dépend d’autre chose</li></ul></div>
+<div class="cd p"><h4>INSPECTION</h4><ul>
+<li><b>G·v = i</b> (nodale) : diagonale = Σ G du nœud ; hors diagonale = − G partagée ; i = courants entrants</li>
+<li><b>R·i = v</b> (mailles) : diagonale = Σ R de la maille ; hors diagonale = − R partagée ; v = montées − descentes</li>
+<li>Matrices <b>symétriques</b> : contrôle gratuit</li></ul></div>
+<div class="cd r"><h4>LES PIÈGES</h4><ul>
+<li>Signe d’une source de courant (flèche) ou de tension (+/−)</li>
+<li>Oublier l’équation de contrôle (dépendantes)</li>
+<li>Écrire une équation pour la masse</li>
+<li>Mélanger les sens de rotation des mailles</li>
+<li>Oublier la résistance partagée dans l’autre maille</li>
+<li>Ne pas vérifier la réponse</li></ul></div>
+<div class="cd v"><h4>Nodale ou mailles ?</h4><ul>
+<li>Compte les équations des deux méthodes</li>
+<li>Source de V à la masse → nodale gagne</li>
+<li>Source de I sur le bord → mailles gagne</li>
+<li>Prends celle qui en demande le moins</li></ul></div>
+</div>
+<h3>Ma checklist avant de rendre ma copie</h3>
+<table class="plan">${['J\'ai choisi la méthode qui donne le moins d\'équations','J\'ai écrit le nombre d\'équations avant de commencer','J\'ai mis un sens (horaire) ou une masse sur le schéma','J\'ai traité chaque source spéciale (flottante, partagée, dépendante)','J\'ai vérifié mon résultat (KCL ou bilan de puissance)','J\'ai écrit les unités (V, A, Ω) et le signe du courant'].map((t,i)=>`<tr><td style="width:34px"><input type="checkbox" data-k="memo:${i}" onchange="planCk(this)"></td><td>${t}</td></tr>`).join('')}</table>`},
+ init(){document.querySelectorAll('#page input[data-k]').forEach(c=>{c.checked=!!store('get',c.dataset.k)})}};
+
+/* ---------- QCM ---------- */
+const QCM=[
+ ['Un circuit a 6 nœuds et aucune source de tension. Combien d’équations en analyse nodale ?',['6','5','7'],1,'On retire la masse : n − 1 = 6 − 1 = 5.'],
+ ['Une source de tension de 9 V (+ côté nœud 2) relie le nœud 2 à la masse. Que vaut v₂ ?',['−9 V','0 V','+9 V'],2,'Le + est côté nœud 2 : v₂ = +9 V (et on n’écrit pas de KCL pour lui).'],
+ ['Un supernœud, c’est…',['deux nœuds reliés par une source de courant','deux nœuds reliés par une source de tension','deux mailles qui partagent une résistance'],1,'C’est la source de tension flottante, avec ses deux nœuds, qu’on met dans une boîte.'],
+ ['Une supermaille, c’est…',['deux mailles qui partagent une source de tension','deux mailles qui partagent une résistance','deux mailles qui partagent une source de courant'],2,'La source de courant partagée a une tension inconnue : on contourne sa branche.'],
+ ['Résistance R partagée entre les mailles 1 et 2 (courants horaires). Dans l’équation de la maille 1, elle donne :',['R(i₁ + i₂)','R(i₁ − i₂)','R·i₂ seulement'],1,'Dans la branche commune, les deux courants vont en sens contraires : on prend la différence.'],
+ ['En tournant dans le sens horaire, on traverse une source de tension du − vers le + :',['c’est une montée, on met +V à droite','c’est une descente, on met −V','la source ne compte pas'],0,'− vers + = on monte, la tension augmente.'],
+ ['Un courant de maille sort négatif. C’est que…',['j’ai fait une erreur de calcul','la maille tourne réellement dans le sens antihoraire','la résistance est négative'],1,'Un signe − n’est pas une erreur : le sens réel est l’inverse de celui choisi.'],
+ ['Entre deux nœuds A (12 V) et B (2 V) il y a une résistance de 5 Ω. Le courant est…',['2 A de A vers B','2 A de B vers A','14 A de A vers B'],0,'i = (12 − 2)/5 = 2 A, du potentiel haut vers le bas.'],
+ ['Dans la matrice G (inspection), G₁₂ vaut…',['la somme des conductances du nœud 1','moins la conductance entre les nœuds 1 et 2','toujours 0'],1,'Hors diagonale = moins la conductance partagée (diagonale = la somme).'],
+ ['Pour une source dépendante, il faut…',['l’ignorer','la traiter comme une source ordinaire et ajouter une équation de contrôle','la remplacer par un fil'],1,'Une inconnue en plus (la variable de contrôle) → une équation en plus.']
+];
+let qScore=0,qDone=0;
+PAGES.qcm={title:'QCM d’auto-test',html(){qScore=0;qDone=0;return `<h2>✅ QCM d’auto-test</h2><p>10 questions. Clique sur ta réponse : la correction s’affiche tout de suite.</p><div class="score" id="score">Score : 0 / 10</div>${QCM.map((q,i)=>`<div class="q" id="q${i}"><p>Q${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button onclick="qAns(${i},${j})">${'abc'[j]}) ${o}</button>`).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="lnk" style="border:0;background:none;font:inherit" onclick="goto('qcm')">↺ Recommencer le QCM</button>`},init(){}};
+function qAns(i,j){const q=document.getElementById('q'+i);if(q.dataset.d)return;q.dataset.d=1;const b=q.querySelectorAll('button');b[QCM[i][2]].classList.add('ok');if(j!==QCM[i][2])b[j].classList.add('ko');else qScore++;q.querySelector('.ex').style.display='block';qDone++;document.getElementById('score').textContent='Score : '+qScore+' / 10'+(qDone===10?(qScore>=9?'  — excellent ! 🎉':qScore>=7?'  — bien, relis les pièges':'  — refais les exemples puis recommence'):'');if(qDone===10)markDone('qcm')}
+
+
+/* =====================  DÉFIS : QCM D'EXERCICE · CHRONO · EXAMEN · POINTS · BADGES  ===================== */
+const EXIDS=['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10'];
+const EXLIM={e1:8,e2:6,e3:8,e4:10,e5:8,e6:10,e7:10,e8:10,e9:12,e10:12};      // minutes
+const EXANS={
+ e1:[['v₁ (V)',9],['v₂ (V)',3]],
+ e2:[['i₁ (A)',2],['i₂ (A)',-1]],
+ e3:[['v₂ (V)',7],['v₃ (V)',5]],
+ e4:[['v₁ (V)',7],['v₂ (V)',5],['v₃ (V)',3]],
+ e5:[['i₂ (A)',1],['i₃ (A)',3],['v source (V)',5]],
+ e6:[['i₁ (A)',-1],['i₂ (A)',3],['v source (V)',15]],
+ e7:[['v₁ (V)',12],['v₂ (V)',8],['iₓ (A)',1]],
+ e8:[['i₁ (A)',3],['i₂ (A)',1]],
+ e9:[['v₁ (V)',6],['v₂ (V)',5],['v₃ (V)',7]],
+ e10:[['i₁ (A)',3],['i₂ (A)',2],['i₃ (A)',4]]
+};
+/* [question, [3 réponses], index de la bonne, explication] */
+const EXQ={
+ e1:[
+  ["Ici, le circuit a 3 nœuds dont la masse. Combien d’équations en analyse nodale ?",["3","2","1"],1,"On retire la masse : n − 1 = 3 − 1 = 2."],
+  ["La KCL du nœud 1 (3 A entrent) s’écrit :",["3 = v₁/6 + (v₁ − v₂)/4","3 = v₁/6 + (v₂ − v₁)/4","3 = v₁/6 − (v₁ − v₂)/4"],0,"« Mon nœud moins le voisin, divisé par R » : (v₁ − v₂)/4, en positif, côté courants sortants."],
+  ["Dans la résistance de 4 Ω, le courant circule…",["du potentiel le plus bas vers le plus haut","du potentiel le plus haut vers le plus bas","toujours de gauche à droite"],1,"Le courant va du potentiel haut vers le bas : i = (v₁ − v₂)/4, soit 1,5 A de gauche à droite ici."]],
+ e2:[
+  ["L’équation de la maille 1 est :",["4i₁ − 2i₂ = 10","4i₁ + 2i₂ = 10","2i₁ − 4i₂ = 10"],0,"(2 + 2)·i₁ − 2·i₂ = +10 : la résistance partagée donne « − R·i voisin »."],
+  ["Un courant de maille sort négatif. Cela veut dire que…",["j’ai fait une erreur","la maille tourne en réalité dans le sens antihoraire","la résistance est négative"],1,"Un signe − se lit : le sens réel est l’inverse de celui choisi (ici i₂ = −1 A)."],
+  ["Le courant dans la résistance partagée (vers le bas) vaut :",["1 A","3 A","2 A"],1,"i₁ − i₂ = 2 − (−1) = 3 A."]],
+ e3:[
+  ["La source de 12 V relie le nœud 1 à la masse (+ côté nœud). Alors :",["v₁ = 0","v₁ = 12 V","v₁ est inconnue"],1,"Le + est côté nœud 1 : v₁ = +12 V, connu."],
+  ["Au nœud 3, la source de 2 A entre. La KCL est :",["(v₃ − v₂)/4 + v₃/2 = 2","(v₃ − v₂)/4 + v₃/2 = −2","(v₃ − v₂)/4 − v₃/2 = 2"],0,"Ce qui sort par les résistances = ce qui entre (2 A)."],
+  ["Combien d’équations à écrire ?",["3","2","1"],1,"v₁ est connue : il reste 2 inconnues (v₂, v₃) donc 2 équations."]],
+ e4:[
+  ["La source de 2 V n’est reliée à aucune masse. On utilise :",["on l’ignore","un supernœud","v₁ = 2 V"],1,"Source de tension flottante = supernœud (KVL + KCL de la boîte)."],
+  ["Combien d’équations au total ?",["2","3","1"],1,"3 inconnues (v₁, v₂, v₃) : KVL de la source + KCL de la boîte + KCL du nœud 3."],
+  ["Le + de la source est côté nœud 1. La relation est :",["v₁ − v₂ = 2","v₂ − v₁ = 2","v₁ + v₂ = 2"],0,"Le côté + est plus haut : v₁ = v₂ + 2."]],
+ e5:[
+  ["La source de 2 A est sur le bord de la maille 1, flèche vers le haut (sens horaire). Alors :",["i₁ = 2 A","i₁ = −2 A","i₁ est inconnu"],0,"Flèche dans le sens horaire : i₁ = +2 A, sans KVL."],
+  ["Combien de KVL à écrire ?",["3","2","1"],1,"3 mailles, mais i₁ est connu : il reste 2 équations."],
+  ["La source de 8 V a son + en bas, on tourne en sens horaire (on descend à droite) :",["descente −8","montée +8","la source est ignorée"],1,"On entre par le − et on sort par le + : montée, +8 à droite."]],
+ e6:[
+  ["La source de 4 A est dans la branche commune, flèche vers le haut. Elle donne :",["i₂ − i₁ = 4","i₁ − i₂ = 4","i₁ + i₂ = 4"],0,"i₂ monte dans la branche, i₁ y descend : i₂ − i₁ = 4."],
+  ["Pour la supermaille, on écrit la KVL…",["de chaque maille séparément","du contour extérieur, en évitant la source","de la source seule"],1,"On contourne la source de courant dont la tension est inconnue."],
+  ["Un courant de maille sort négatif. Cela veut dire que…",["c’est forcément une erreur","la maille tourne en réalité dans le sens antihoraire","la source de 12 V est en court-circuit"],1,"Un courant de maille négatif tourne en réalité dans l’autre sens (ici i₁ = −1 A)."]],
+ e7:[
+  ["L’équation de contrôle est :",["iₓ = (v₁ − v₂)/4","iₓ = v₁/4","iₓ = (v₂ − v₁)/4"],0,"iₓ traverse la 4 Ω du milieu, de gauche à droite."],
+  ["Dans la KCL du nœud 2, la source dépendante 3·iₓ :",["est ignorée","injecte 3·iₓ","vaut 3 A"],1,"On la traite comme une source ordinaire : elle injecte 3·iₓ."],
+  ["Si on oublie l’équation de contrôle…",["il y a une inconnue de plus que d’équations","rien ne change","on trouve la même réponse"],0,"iₓ devient une inconnue sans équation : le système est insoluble."]],
+ e8:[
+  ["Dans ce circuit, iₓ (dans la 4 Ω du haut) vaut :",["i₂","i₁","i₁ − i₂"],1,"Cette résistance n’appartient qu’à la maille 1."],
+  ["Dans la maille 2, la source dépendante (+ en haut) est :",["une montée +3·iₓ","une descente −3·iₓ","ignorée"],1,"On descend du + vers le − : descente de 3·iₓ."],
+  ["Pour connaître la valeur de la source dépendante 3·iₓ, il faut d’abord…",["trouver iₓ (le courant de la 4 Ω)","connaître la tension de la 6 Ω","la remplacer par un fil"],0,"Sa valeur dépend de iₓ : ici iₓ = 3 A, donc 3·iₓ = 9 V."]],
+ e9:[
+  ["Pour le nœud 2, G₂₂ vaut :",["1/2 + 1/5 + 1/4","1/5 seulement","−(1/2 + 1/4)"],0,"Diagonale = somme des conductances reliées au nœud."],
+  ["G₁₃ (pas de résistance directe entre 1 et 3) vaut :",["0","−1/2","3/4"],0,"Pas de résistance partagée : 0."],
+  ["Le second membre (courants injectés) vaut :",["(2 ; 0 ; 4)","(2 ; 0 ; −4)","(−2 ; 0 ; 4)"],0,"Les deux flèches pointent vers les nœuds : courants entrants, donc positifs."]],
+ e10:[
+  ["R₂₂ (maille du milieu) vaut :",["4 + 4 + 2 = 10","4 + 2 = 6","4"],0,"Diagonale = somme des résistances de la maille."],
+  ["R₁₂ vaut :",["+4","−4","0"],1,"Hors diagonale = moins la résistance partagée."],
+  ["Le second membre (tensions) vaut :",["(10 ; 0 ; 12)","(10 ; 0 ; −12)","(10 ; 12 ; 0)"],0,"Deux montées (+10 et +12) et aucune source dans la maille 2."]]
+};
+const POOL=()=>QCM.concat(...EXIDS.map(id=>EXQ[id]));
+
+/* ---------- utilitaires ---------- */
+let LOCK=false,CH=null,chTimer=null,EXM=null,exTimer=null;
+const pad2=n=>String(n).padStart(2,'0');
+const fmtT=s=>pad2(Math.floor(s/60))+':'+pad2(s%60);
+const toNum=v=>parseFloat(String(v).replace(',','.').replace('−','-').trim());
+const chalEl=document.getElementById('chal'),qcmCard=document.getElementById('qcmcard');
+const sel=(id,i)=>{const s=store('get','q:'+id+':'+i);return s?+String(s).slice(1):null};
+const qOK=id=>EXQ[id].filter((q,i)=>sel(id,i)===q[2]).length;
+function chalUsed(id){const u=store('get','chal:'+id);return u===undefined||u===null||u===''?null:+u}
+function chalPts(id){const u=chalUsed(id);if(u===null)return 0;const lim=EXLIM[id]*60;return u<=lim?20+Math.round(10*(lim-u)/lim):10}
+
+/* ---------- points et badges ---------- */
+function points(){let p=0;
+  ORDER.forEach(id=>{if(isDone(id))p+=5});
+  EXIDS.forEach(id=>{p+=10*qOK(id)+chalPts(id)});
+  p+=5*(+(store('get','exam:best')||0));
+  return p}
+const BADGES=[
+ ['🚀','Premier pas','Termine ta première scène',()=>ORDER.some(isDone)],
+ ['📚','Bases solides','Termine les 10 scènes « Les bases »',()=>['voc','ohm','kcl','kvl','src','rs','cramer','sarrus','free','power'].every(isDone)],
+ ['🧮','Nodale maîtrisée','Termine les 5 scènes de nodale et de supernœud',()=>['nodal','ntrap','labn','n2','super'].every(isDone)],
+ ['🔁','Mailles maîtrisées','Termine les 5 scènes de mailles et de supermaille',()=>['mesh','mtrap','labm','m2','supermesh'].every(isDone)],
+ ['⚡','Éclair','Réussis un défi chrono dans le temps',()=>EXIDS.some(id=>{const u=chalUsed(id);return u!==null&&u<=EXLIM[id]*60})],
+ ['🎯','Sans faute','Fais 3/3 au mini-QCM d’un exercice',()=>EXIDS.some(id=>qOK(id)===3)],
+ ['🏁','10 exercices','Termine les 10 exercices',()=>EXIDS.every(isDone)],
+ ['🎓','Examen réussi','Obtiens au moins 7/10 à l’examen blanc',()=>+(store('get','exam:best')||0)>=7]
+];
+const nBadges=()=>BADGES.filter(b=>b[3]()).length;
+const allBadges=()=>nBadges()===BADGES.length;
+
+PAGES.badges={title:'Points et badges',html(){const got=BADGES.map(b=>b[3]());const n=got.filter(Boolean).length;
+ return `<h2>🏆 Mes points et mes badges</h2><div class="score">⭐ ${points()} points · 🏅 ${n} / ${BADGES.length} badges</div>
+<p>Les points se gagnent en <b>terminant des scènes</b> (5), en répondant juste aux <b>mini-QCM</b> (10 chacun), en réussissant les <b>défis chrono</b> (jusqu'à 30) et à l'<b>examen blanc</b> (5 par bonne réponse, ton meilleur score).</p>
+<div class="cards">${BADGES.map((b,i)=>`<div class="cd ${got[i]?'v':'g'}"><div class="bdg">${got[i]?b[0]:'🔒'}</div><h4>${b[1]}</h4>${b[2]}</div>`).join('')}
+<div class="cd ${allBadges()?'o':'g'}"><div class="bdg">${allBadges()?'🏆':'🔒'}</div><h4>Maître du chapitre</h4>Débloque tous les autres badges.</div></div>
+<h3>Mes records au chrono</h3><table class="plan"><tr><th>Exercice</th><th>Limite</th><th>Mon meilleur temps</th></tr>${EXIDS.map(id=>{const u=chalUsed(id);return `<tr><td>${LK(id,sceneName(id))}</td><td>${EXLIM[id]} min</td><td>${u===null?'—':(u<=EXLIM[id]*60?'⚡ ':'')+fmtT(u)}</td></tr>`}).join('')}</table>`},init(){}};
+
+/* ---------- mini-QCM d'un exercice ---------- */
+function renderExQcm(id){
+  const qs=EXQ[id];
+  qcmCard.innerHTML=`<h2>🧠 Mini-QCM : as-tu retenu l’essentiel ?</h2><div class="in"><div class="score" id="exs"></div>${qs.map((q,i)=>`<div class="q" id="eq${i}"><p>Q${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button onclick="exqAns('${id}',${i},${j})">${'abc'[j]}) ${o}</button>`).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="lnk" style="border:0;background:none;font:inherit" onclick="exqReset('${id}')">↺ Refaire ce QCM</button></div>`;
+  qs.forEach((q,i)=>{const s=sel(id,i);if(s!==null)paintQ(id,i,s)});
+  exqScore(id)}
+function paintQ(id,i,j){const q=document.getElementById('eq'+i),b=q.querySelectorAll('button');b.forEach(x=>x.disabled=true);b[EXQ[id][i][2]].classList.add('ok');if(j!==EXQ[id][i][2])b[j].classList.add('ko');q.querySelector('.ex').style.display='block'}
+function exqScore(id){const a=EXQ[id].filter((q,i)=>sel(id,i)!==null).length;document.getElementById('exs').textContent='Score : '+qOK(id)+' / 3'+(a===3?(qOK(id)===3?'  — sans faute ! 🎯':'  — relis la correction'):'');renderMenu()}
+function exqAns(id,i,j){if(sel(id,i)!==null)return;store('set','q:'+id+':'+i,'s'+j);paintQ(id,i,j);exqScore(id)}
+function exqReset(id){EXQ[id].forEach((q,k)=>store('set','q:'+id+':'+k,''));renderExQcm(id)}
+
+/* ---------- défi chrono ---------- */
+function stopChrono(){if(chTimer){clearInterval(chTimer);chTimer=null}}
+function clearExercise(){stopChrono();LOCK=false;CH=null;chalEl.style.display='none';chalEl.innerHTML='';qcmCard.style.display='none';qcmCard.innerHTML='';if(exTimer){clearInterval(exTimer);exTimer=null}}
+function setupExercise(id){CH={id,state:'idle',lim:EXLIM[id]*60,used:0};chalEl.style.display='';qcmCard.style.display='';renderChal();renderExQcm(id)}
+function chalTick(){const left=Math.max(0,CH.lim-Math.floor((Date.now()-CH.t0)/1000));
+  const tm=document.getElementById('tm');if(tm){tm.textContent=fmtT(left);tm.classList.toggle('low',left<=60)}
+  const pb=document.getElementById('pbi');if(pb)pb.style.width=(100*left/CH.lim)+'%';
+  if(left<=0)chalStop(true)}
+function chalStart(){CH.state='run';CH.t0=Date.now();LOCK=true;step=0;stopAuto();renderStep();renderChal();stopChrono();chTimer=setInterval(chalTick,250);chalTick()}
+function chalStop(timeout){if(CH.state!=='run')return;stopChrono();CH.used=Math.min(Math.round((Date.now()-CH.t0)/1000),timeout?CH.lim:99999);if(timeout)CH.used=CH.lim+1;CH.late=!!timeout;CH.state='stopped';renderChal()}
+function chalGiveUp(){stopChrono();CH.state='idle';LOCK=false;renderStep();renderChal()}
+function chalCheck(){const id=CH.id,ans=EXANS[id];let ok=true;
+  ans.forEach((a,i)=>{const inp=document.getElementById('ca'+i),v=toNum(inp.value),good=!isNaN(v)&&Math.abs(v-a[1])<0.011;inp.classList.toggle('ok',good);inp.classList.toggle('ko',!good);if(!good)ok=false});
+  if(ok){const prev=chalUsed(id);if(prev===null||CH.used<prev)store('set','chal:'+id,CH.used);CH.state='won';LOCK=false;renderStep();renderChal();renderMenu()}
+  else{document.getElementById('cmsg').innerHTML='✖ Pas encore : regarde les cases en rouge, refais un calcul (le chrono est arrêté). Tu peux aussi voir la correction.'}}
+function chalReveal(){CH.state='idle';LOCK=false;renderStep();renderChal()}
+function renderChal(){
+  const lim=EXLIM[CH.id];qcmCard.style.display=(CH.state==='run'||CH.state==='stopped')?'none':'';
+  if(CH.state==='idle'){
+    chalEl.innerHTML=`<div class="row"><b>⏱ Défi chrono</b><span>Limite : <b>${lim} min</b></span><button onclick="chalStart()">▶ Lancer le chrono</button></div><div class="note">Résous l’exercice sur papier, sans regarder. La correction est cachée pendant le défi.</div>`}
+  else if(CH.state==='run'){
+    chalEl.innerHTML=`<div class="row"><span class="tm" id="tm">${fmtT(CH.lim)}</span><button onclick="chalStop(false)">✔ J’ai terminé</button><button class="sec" onclick="chalGiveUp()">✖ Abandonner</button></div><div class="pb"><i id="pbi" style="width:100%"></i></div><div class="note">Correction verrouillée. Quand tu as tes résultats, clique « J’ai terminé ».</div>`;chalTick()}
+  else if(CH.state==='stopped'){
+    chalEl.innerHTML=`<div class="row"><b>${CH.late?'⏰ Temps écoulé !':'⏱ Temps : '+fmtT(CH.used)+' / '+fmtT(CH.lim)}</b></div><div class="note">Entre tes résultats pour vérifier${CH.late?' (sans bonus de temps)':''} :</div><div class="ans">${EXANS[CH.id].map((a,i)=>`<label>${a[0]}<input id="ca${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')chalCheck()"></label>`).join('')}</div><div class="row"><button onclick="chalCheck()">Vérifier</button><button class="sec" onclick="chalReveal()">Voir la correction (sans points)</button></div><div class="note" id="cmsg"></div>`}
+  else if(CH.state==='won'){
+    const pts=CH.used<=CH.lim?20+Math.round(10*(CH.lim-CH.used)/CH.lim):10;
+    chalEl.innerHTML=`<div class="row"><b>🎉 Bravo ! Résultats justes en ${fmtT(CH.used)} ${CH.used<=CH.lim?'(⚡ dans le temps)':'(hors temps)'}</b></div><div class="note">+${pts} points. Compare maintenant avec la correction, puis fais le mini-QCM en dessous.</div><div class="row" style="margin-top:6px"><button class="sec" onclick="CH.state='idle';renderChal()">↺ Refaire le défi</button></div>`}
+}
+
+/* ---------- examen blanc ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+PAGES.exam={title:'Examen blanc',html(){EXM=null;return `<h2>🎓 Examen blanc</h2><p>10 questions tirées au hasard dans tout le cours, <b>12 minutes</b> au chrono. Tu vois les corrections à la fin. Ton meilleur score compte pour tes points.</p><div class="score">Meilleur score : ${store('get','exam:best')===undefined?'—':(store('get','exam:best')||0)+' / 10'}</div><button class="lnk" style="border:0;background:var(--orange);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer" onclick="examStart()">▶ Lancer l’examen</button>`},init(){}};
+function examStart(){
+  EXM={qs:shuffle(POOL()).slice(0,10),sel:Array(10).fill(null),t0:Date.now(),lim:720,done:false};
+  pageEl.innerHTML=`<div id="xtimer">12:00</div>${EXM.qs.map((q,i)=>`<div class="q" id="xq${i}"><p>Q${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button onclick="examSel(${i},${j})">${'abc'[j]}) ${o}</button>`).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="lnk" style="border:0;background:var(--azur);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer" onclick="examFinish()">✔ Terminer et corriger</button>`;
+  if(exTimer)clearInterval(exTimer);exTimer=setInterval(()=>{const left=Math.max(0,EXM.lim-Math.floor((Date.now()-EXM.t0)/1000));const t=document.getElementById('xtimer');if(t)t.textContent=fmtT(left);if(left<=0)examFinish()},250);window.scrollTo(0,0)}
+function examSel(i,j){if(!EXM||EXM.done)return;EXM.sel[i]=j;document.querySelectorAll('#xq'+i+' button').forEach((b,k)=>b.classList.toggle('sel',k===j))}
+function examFinish(){if(!EXM||EXM.done)return;EXM.done=true;clearInterval(exTimer);exTimer=null;
+  let sc=0;EXM.qs.forEach((q,i)=>{const b=document.querySelectorAll('#xq'+i+' button');b.forEach(x=>{x.disabled=true;x.classList.remove('sel')});b[q[2]].classList.add('ok');const s=EXM.sel[i];if(s===q[2])sc++;else if(s!==null)b[s].classList.add('ko');document.querySelector('#xq'+i+' .ex').style.display='block'});
+  const best=+(store('get','exam:best')||0);if(sc>best)store('set','exam:best',sc);if(sc>=7)markDone('exam');renderMenu();
+  const msg=sc>=9?'Excellent ! 🎉':sc>=7?'Bien joué, relis les pièges.':'Pas grave : refais les exemples puis retente.';
+  document.getElementById('xtimer').outerHTML=`<div class="score">Score : ${sc} / 10 — ${msg}</div><button class="lnk" style="border:0;background:var(--orange);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer" onclick="goto('exam')">↺ Nouvel examen</button>`;window.scrollTo(0,0)}
+
+
+/* =====================  MENU, PROGRESSION, LECTEUR  ===================== */
+const GROUPS=[
+ {h:'Commencer',items:[['plan','📅 Plan de révision']]},
+ {h:'1 · Les bases',items:[['voc','Vocabulaire et comptage'],['ohm','Loi d’Ohm'],['kcl','Loi des nœuds (KCL)'],['kvl','Loi des mailles (KVL)'],['src','Les 4 sortes de sources'],['rs','Série et parallèle'],['cramer','Cramer (système 2×2)'],['sarrus','Sarrus (système 3×3)'],['free','Pourquoi ça marche'],['power','Bilan de puissance']]},
+ {h:'2 · Analyse nodale',items:[['nodal','Exemple 1 pas à pas'],['ntrap','Les 4 pièges'],['labn','Laboratoire nodal']]},
+ {h:'3 · Supernœud',items:[['n2','Source de V à la masse'],['super','Supernœud (source flottante)']]},
+ {h:'4 · Analyse des mailles',items:[['mesh','Exemple 2 pas à pas'],['mtrap','Les 4 pièges'],['labm','Laboratoire mailles']]},
+ {h:'5 · Supermaille',items:[['m2','Source de I sur le bord'],['supermesh','Supermaille (source partagée)']]},
+ {h:'6 · Sources dépendantes',items:[['n4','En nodale (CCCS)'],['m4','En mailles (CCVS)']]},
+ {h:'7 · Inspection',items:[['inspn','Inspection nodale G·v = i'],['inspm','Inspection mailles R·i = v']]},
+ {h:'8 · Nodale ou mailles ?',items:[['choix','Choisir la bonne méthode']]},
+ {h:'9 · Fiche mémo',items:[['memo','🧠 Tout sur une page']]},
+ {h:'10 · Exercices',items:[['e1','E1 · Nodale, sources de I'],['e2','E2 · Mailles, sources de V'],['e3','E3 · Nodale, V à la masse'],['e4','E4 · Supernœud'],['e5','E5 · Mailles, I sur le bord'],['e6','E6 · Supermaille'],['e7','E7 · Nodale + dépendante'],['e8','E8 · Mailles + dépendante'],['e9','E9 · Inspection nodale 3×3'],['e10','E10 · Inspection mailles 3×3']]},
+ {h:'11 · Auto-test et défis',items:[['qcm','✅ QCM (10 questions)'],['exam','🎓 Examen blanc (chrono)'],['badges','🏆 Points et badges']]}
+];
+const ORDER=[],NAME={},GRP={};
+GROUPS.forEach(g=>g.items.forEach(([id,n])=>{ORDER.push(id);NAME[id]=n;GRP[id]=g.h}));
+const BYID={};SCENES.forEach(s=>BYID[s.id]=s);
+const sceneName=id=>NAME[id]||id;
+
+/* ---------- mémoire locale (avec repli si indisponible) ---------- */
+const MEM={};
+function store(op,k,v){const key='rj:'+k;
+  try{if(op==='set'){localStorage.setItem(key,v);MEM[key]=v;return}
+      const r=localStorage.getItem(key);return r===null?MEM[key]:(r==='0'?0:r)}
+  catch(e){if(op==='set'){MEM[key]=v;return}return MEM[key]}}
+function isDone(id){return !!store('get','done:'+id)}
+function markDone(id){if(isDone(id))return;store('set','done:'+id,1);renderMenu()}
+
+/* ---------- menu ---------- */
+const menu=document.getElementById('menu');
+function renderMenu(){
+  menu.innerHTML='';let n=0;
+  GROUPS.forEach(g=>{const d=document.createElement('div');d.className='grp';d.innerHTML=`<h4>${g.h}</h4>`;
+    g.items.forEach(([id,name])=>{const b=document.createElement('button');b.dataset.id=id;if(id===CUR)b.className='on';if(isDone(id)){b.classList.add('done');n++}
+      b.innerHTML=`<span class="ck">${isDone(id)?'✓':''}</span><span>${name}</span>`;b.onclick=()=>{goto(id);document.getElementById('side').classList.remove('open')};d.appendChild(b)});
+    menu.appendChild(d)});
+  const tot=ORDER.length;
+  document.getElementById('prog').innerHTML=`Progression : <b>${n} / ${tot}</b><div class="bar"><i style="width:${Math.round(100*n/tot)}%"></i></div><div id="pts">⭐ ${points()} points · 🏅 ${nBadges()} / ${BADGES.length} badges</div>`}
+
+/* ---------- lecteur ---------- */
+let CUR=null;
+const mainEl=document.getElementById('main'),pageEl=document.getElementById('page');
+function setVisibility(){svg.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('show',inRange(e.dataset.s,step)))}
+function renderStep(){
+  if(!SC||!SC.steps)return;
+  const st=SC.steps[step];
+  document.getElementById('stepbody').innerHTML=`<h3>${st.t}</h3>${st.h}`;
+  setVisibility();
+  const dots=document.getElementById('dots');dots.innerHTML='';
+  SC.steps.forEach((_,i)=>{const d=document.createElement('i');d.className=i===step?'on':(i<step?'done':'');d.onclick=()=>{if(LOCK)return;step=i;renderStep()};dots.appendChild(d)});
+  document.getElementById('prev').disabled=LOCK||step===0;document.getElementById('next').disabled=LOCK||step===SC.steps.length-1;
+  document.getElementById('ptitle').textContent='Étape '+(step+1)+' / '+SC.steps.length;
+  if(step===SC.steps.length-1)markDone(SC.id);
+}
+const LABS={ohm:()=>labOhm(),kcl:()=>labKcl(),nodal:()=>labNodal(),mesh:()=>labMesh()};
+function goto(id){
+  stopAuto();clearExercise();CUR=id;
+  const i=ORDER.indexOf(id);
+  document.getElementById('crumb').textContent=GRP[id]+' › '+NAME[id];
+  document.getElementById('sprev').style.visibility=i>0?'visible':'hidden';
+  document.getElementById('snext').style.visibility=i<ORDER.length-1?'visible':'hidden';
+  if(PAGES[id]){
+    mainEl.style.display='none';pageEl.style.display='block';pageEl.innerHTML=PAGES[id].html();PAGES[id].init&&PAGES[id].init();
+    if(id!=='qcm'&&id!=='exam')markDone(id);
+  }else{
+    pageEl.style.display='none';mainEl.style.display='';
+    SC=BYID[id];step=0;
+    document.getElementById('stitle').textContent=SC.title;
+    svg.setAttribute('viewBox',SC.vb||'0 0 780 340');labbox.innerHTML='';clear();
+    const lab=!!SC.lab;
+    ['prev','next','replay','auto','dots'].forEach(k=>document.getElementById(k).style.display=lab?'none':'');
+    document.getElementById('ptitle').textContent=lab?'Laboratoire':'Étape 1';
+    if(lab){(SC.run||LABS[SC.lab])();markDone(id)}
+    else{SC.build();renderStep();if(EXIDS.includes(id))setupExercise(id)}
+  }
+  renderMenu();
+  try{history.replaceState(null,'','#s='+id)}catch(e){}
+  window.scrollTo(0,0);
+}
+function go(d){if(LOCK||!SC||!SC.steps||pageEl.style.display==='block')return;step=Math.max(0,Math.min(SC.steps.length-1,step+d));renderStep()}
+function stopAuto(){if(timer){clearInterval(timer);timer=null}document.getElementById('auto').textContent='▶ Lecture auto'}
+document.getElementById('prev').onclick=()=>{stopAuto();go(-1)};
+document.getElementById('next').onclick=()=>{stopAuto();go(1)};
+document.getElementById('replay').onclick=()=>{if(LOCK)return;stopAuto();step=0;renderStep()};
+document.getElementById('auto').onclick=()=>{if(LOCK)return;if(timer){stopAuto();return}
+  document.getElementById('auto').textContent='⏸ Pause';if(step>=SC.steps.length-1)step=0;renderStep();
+  timer=setInterval(()=>{if(step>=SC.steps.length-1){stopAuto();return}go(1)},5000)};
+document.getElementById('sprev').onclick=()=>{const i=ORDER.indexOf(CUR);if(i>0)goto(ORDER[i-1])};
+document.getElementById('snext').onclick=()=>{const i=ORDER.indexOf(CUR);if(i<ORDER.length-1)goto(ORDER[i+1])};
+document.getElementById('burger').onclick=()=>document.getElementById('side').classList.toggle('open');
+document.addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
+  if(e.key==='ArrowRight'){stopAuto();go(1)}else if(e.key==='ArrowLeft'){stopAuto();go(-1)}});
+
+/* ---------- démarrage ---------- */
+(function(){
+  const hm=location.hash.match(/s=([a-z0-9]+)(?:&t=(\d+))?/);
+  const id=hm&&ORDER.includes(hm[1])?hm[1]:'plan';
+  goto(id);
+  if(hm&&hm[2]&&SC&&SC.steps&&!PAGES[id]){step=Math.min(+hm[2],SC.steps.length-1);renderStep()}
+})();
+
+/* ---------- recommencer la progression (double clic de confirmation) ---------- */
+(function(){const b=document.getElementById('rbtn');let t=null;
+  b.onclick=()=>{
+    if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='⚠ Cliquer encore pour tout effacer';t=setTimeout(()=>{b.classList.remove('sure');b.textContent='↺ Recommencer ma progression'},4000);return}
+    clearTimeout(t);b.classList.remove('sure');b.textContent='↺ Recommencer ma progression';
+    try{Object.keys(localStorage).filter(k=>k.indexOf('rj:')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    Object.keys(MEM).forEach(k=>delete MEM[k]);
+    goto('plan')}})();
+
+</script>
+</body>
+</html>
