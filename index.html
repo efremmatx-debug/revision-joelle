@@ -9,257 +9,523 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2315172A'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23FFB020'/%3E%3C/svg%3E">
 <style>
-:root{--azur:#1F4E79;--azurc:#E8F1FA;--vert:#2E7D32;--vertc:#E8F5E9;--orange:#D35400;--orangec:#FFF1E0;--rouge:#B71C1C;--rougec:#FDECEA;--violet:#5B2C83;--violetc:#F1E9F8;--gris:#5F6B7A;--bg:#F4F6F9}
+:root{
+ --ink:#15172A;--ink2:#1F2238;--ink3:#2B2F52;--cream:#F4F3EF;--paper:#FFFFFF;--line:#E4E2DA;--line2:#EDEBE4;--sand:#ECEAE2;
+ --acc:#FFB020;--accd:#8A5200;--accc:#FFF4DC;
+ --azur:#3B3FA8;--azurc:#ECEBFF;--vert:#1F8A55;--vert2:#3BB273;--vertc:#E1F5EA;--rouge:#C0392B;--rougec:#FDECEA;--violet:#6B3FA8;--violetc:#F1EAFB;
+ --orange:#B86E00;--orangec:#FFF4DC;--gris:#55546A;--mut:#55546A;--bg:#F4F3EF;
+ --onink:#E8E7F2;--onink2:#C3C2D8;
+ --side:288px;--top:64px;--tab:72px;--safe:env(safe-area-inset-bottom,0px);
+ --fh:"Bricolage Grotesque",Inter,system-ui,sans-serif;--fb:Inter,"Segoe UI",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+ --r-l:12px;--r-b:8px;--r-f:6px;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Fira Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:#1c2733}
-#app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
-aside{background:#fff;border-right:1px solid #d9e1ea;position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:30px}
-aside .brand{background:linear-gradient(135deg,#1F4E79,#2d6ca8);color:#fff;padding:16px 16px 12px;border-bottom:4px solid var(--orange)}
-aside .brand b{font-size:19px;display:block}
-aside .brand span{font-size:12.5px;opacity:.9}
-#prog{margin:10px 14px 2px;font-size:12.5px;color:var(--gris)}
-#prog .bar{height:7px;background:#e3e9f0;border-radius:6px;margin-top:4px;overflow:hidden}
-#prog .bar i{display:block;height:100%;background:var(--vert);width:0;transition:width .4s}
-.grp{margin:10px 0 0}
-.grp h4{margin:0;padding:6px 16px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--azur);background:var(--azurc)}
-.grp button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:7px 16px;font:inherit;font-size:14px;color:#1c2733;cursor:pointer;border-left:4px solid transparent}
-.grp button:hover{background:#f1f5f9}
-.grp button.on{background:#fff4e8;border-left-color:var(--orange);font-weight:600}
-.grp button .ck{width:16px;height:16px;border-radius:50%;border:2px solid #b9c4d1;flex:none;font-size:11px;line-height:12px;text-align:center;color:#fff}
-.grp button.done .ck{background:var(--vert);border-color:var(--vert)}
-#content{min-width:0;padding:0 22px 40px}
-#topbar{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
-#burger{display:none;border:2px solid var(--azur);background:#fff;color:var(--azur);border-radius:10px;font-weight:700;padding:6px 12px;cursor:pointer;font:inherit}
-#crumb{font-size:13px;color:var(--gris)}
-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
-@media(max-width:1180px){main{grid-template-columns:1fr}}
-@media(max-width:900px){#app{grid-template-columns:1fr}aside{position:fixed;z-index:20;width:290px;left:-300px;transition:left .25s;box-shadow:2px 0 14px rgba(0,0,0,.2)}aside.open{left:0}#burger{display:block}#content{padding:0 12px 40px}}
-.card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,40,70,.12);overflow:hidden}
-.card h2{margin:0;padding:11px 16px;font-size:16px;background:var(--azurc);color:var(--azur);border-bottom:1px solid #cfe0f1}
-svg{display:block;width:100%;height:auto}
-#panel{padding:0 0 12px}
-#stepbody{padding:12px 16px;font-size:15px;line-height:1.5;min-height:230px}
-#stepbody h3{margin:0 0 6px;font-size:17px;color:var(--vert)}
-.ctrl{display:flex;gap:8px;align-items:center;padding:4px 16px 0;flex-wrap:wrap}
-.ctrl button,.nx button{border:0;background:var(--azur);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit;font-size:14px}
-.ctrl button.sec,.nx button.sec{background:#e3e9f0;color:var(--azur)}
-.ctrl button:disabled{opacity:.35;cursor:default}
-.dots{display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap}
-.dots i{width:11px;height:11px;border-radius:50%;background:#cfd8e3;display:block;cursor:pointer}
-.dots i.on{background:var(--orange)}
-.dots i.done{background:var(--vert)}
-.nx{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-.eq{background:var(--azurc);border-left:4px solid var(--azur);padding:6px 10px;margin:7px 0;border-radius:4px;font-size:15px;overflow-x:auto}
-.good{background:var(--vertc);border-left:4px solid var(--vert);padding:6px 10px;margin:7px 0;border-radius:4px}
-.warn{background:var(--rougec);border-left:4px solid var(--rouge);padding:6px 10px;margin:7px 0;border-radius:4px}
-.tip{background:var(--orangec);border-left:4px solid var(--orange);padding:6px 10px;margin:7px 0;border-radius:4px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fb);font-size:16px;line-height:1.6;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.noscroll{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.2;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-b)}
+.skip:focus{left:8px}
+svg.ic{width:20px;height:20px;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+[hidden]{display:none!important}
+
+/* ===== boutons ===== */
+.btn,.ctrl button,.nx button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-b);border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover,.ctrl button:hover,.nx button:hover{background:var(--ink3);border-color:var(--ink3)}
+.btn.sec,.ctrl button.sec,.nx button.sec{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.sec:hover,.ctrl button.sec:hover,.nx button.sec:hover{border-color:var(--ink);background:var(--paper)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.btn.acc:hover{background:#FFC04D;border-color:#FFC04D}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--azur);padding:0 8px}
+.btn.ghost:hover{background:var(--azurc)}
+.btn.lg{min-height:52px;padding:0 24px;font-size:17px}
+.btn:disabled,.ctrl button:disabled,.nx button:disabled{background:var(--line);border-color:var(--line);color:#6E6D80;cursor:default}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;border-radius:var(--r-b);border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;padding:0 10px}
+.ib:hover{border-color:var(--ink)}
+
+/* ===== structure ===== */
+#app{min-height:100vh}
+aside#side{position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--side);background:var(--ink);color:var(--onink);display:flex;flex-direction:column;overflow:hidden}
+.brand{display:flex;align-items:center;gap:12px;padding:20px 20px 16px}
+.brand .logo{width:40px;height:40px;border-radius:10px;background:var(--ink3);display:grid;place-items:center;color:var(--acc);flex:none}
+.brand .logo svg.ic{width:22px;height:22px}
+.brand b{display:block;font-family:var(--fh);font-size:20px;font-weight:800;color:#fff;line-height:1.15}
+.brand small{display:block;font-size:14px;color:var(--onink2);line-height:1.35;margin-top:2px}
+.brand #sclose{margin-left:auto;background:transparent;border-color:#3A3E62;color:var(--onink);display:none}
+.sscroll{flex:1;overflow-y:auto;padding:0 12px 16px;scrollbar-width:thin;scrollbar-color:#3A3E62 transparent}
+.dest{display:flex;flex-direction:column;gap:2px;padding:0 0 12px}
+.dbtn{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border:0;border-radius:var(--r-b);background:transparent;color:var(--onink);font-size:16px;font-weight:500;cursor:pointer;text-align:left}
+.dbtn:hover{background:var(--ink2)}
+.dbtn.on{background:var(--ink3);color:#fff;font-weight:600}
+.dbtn.on svg.ic{color:var(--acc)}
+#prog{background:var(--ink2);border-radius:var(--r-l);padding:16px;color:var(--onink2);font-size:15px;margin:4px 0 8px}
+#prog .pl{display:flex;justify-content:space-between;align-items:baseline}
+#prog .pl b{color:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+#prog .bar{height:8px;background:var(--ink3);border-radius:99px;margin-top:10px;overflow:hidden}
+#prog .bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+#pts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;color:var(--onink);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+#pts span{display:inline-flex;align-items:center;gap:6px}
+#pts svg.ic{width:18px;height:18px;color:var(--acc)}
+#menu{margin-top:8px}
+.grp{border-top:1px solid #2A2D4A}
+.grp:first-child{border-top:0}
+.gh{display:flex;width:100%;align-items:center;gap:8px;min-height:48px;padding:0 10px;border:0;background:none;color:var(--onink2);cursor:pointer;text-align:left;font-size:15px;font-weight:600}
+.gh:hover{color:#fff}
+.gh .t{flex:1}
+.gh .c{font-variant-numeric:tabular-nums;font-weight:500;color:#9C9BB8}
+.gh svg.ic{width:18px;height:18px;transition:transform .2s}
+.grp.open .gh svg.ic{transform:rotate(180deg)}
+.grp .items{display:none;padding:0 0 8px}
+.grp.open .items{display:block}
+.grp .items button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:10px 10px;min-height:44px;font-size:15.5px;line-height:1.35;color:var(--onink);cursor:pointer;border-radius:var(--r-b)}
+.grp .items button:hover{background:var(--ink2)}
+.grp .items button.on{background:var(--ink3);color:#fff;font-weight:600}
+.st{width:20px;height:20px;border-radius:50%;border:2px solid #5A5E85;flex:none;display:grid;place-items:center;color:#fff}
+.st svg.ic{width:13px;height:13px;stroke-width:3}
+.done>.st,.st.done{background:var(--vert2);border-color:var(--vert2)}
+.grp .items button.on .st{border-color:var(--acc)}
+.grp .items button.on.done .st{border-color:var(--vert2)}
+#reset{padding:12px;border-top:1px solid #2A2D4A}
+#reset button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:transparent;border:1px solid #3A3E62;color:var(--onink2);border-radius:var(--r-b);font-size:15px;cursor:pointer;padding:8px 12px;line-height:1.3}
+#reset button:hover{color:#fff;border-color:#5A5E85}
+#reset button.sure{background:#3A1E22;border-color:#E57373;color:#FFC9C9;font-weight:700}
+#scrim{position:fixed;inset:0;background:rgba(21,23,42,.55);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+
+#content{margin-left:var(--side);min-width:0;container-type:inline-size;padding-bottom:48px}
+#topbar{position:sticky;top:0;z-index:30;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 24px;background:rgba(244,243,239,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#burger{display:none}
+#burger span{font-weight:600}
+#crumb{font-size:16px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#crumb b{color:var(--ink);font-weight:600}
+#wrap{padding:24px;max-width:1240px}
+#tabbar{display:none}
+
+/* ===== lecteur ===== */
+main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "panel" "player";gap:16px;align-items:start}
+@container (min-width:860px){main{grid-template-columns:minmax(0,600fr) minmax(0,480fr);grid-template-areas:"fig panel" "player panel";grid-template-rows:auto 1fr;gap:16px 24px}}
+.card{background:var(--paper);border-radius:var(--r-l);border:1px solid var(--line);overflow:hidden}
+.card h2{margin:0;padding:18px 20px;font-size:22px;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line2)}
+#figcard{grid-area:fig}
+#stitle{font-size:24px}
+.figwrap{position:relative}
+#svg{display:block;width:100%;height:auto}
+#zoombtn{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.92)}
+#panel{grid-area:panel}
+#ptitle{display:flex;align-items:center;gap:12px;border-bottom:0;padding:20px 20px 0;font-size:18px;font-weight:700}
+#ptitle .stp{color:var(--mut);font-family:var(--fb);font-weight:600;font-size:16px}
+.frac{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--fh);font-weight:800;font-variant-numeric:tabular-nums}
+.frac.sm{background:var(--ink);color:#fff;border-radius:var(--r-b);padding:4px 12px;font-size:20px;line-height:1.3}
+.frac.sm b:first-child{color:var(--acc)}
+.frac.sm i{font-style:normal;color:var(--onink2);font-weight:500}
+#stepbody{padding:12px 20px 24px;font-size:17px;line-height:1.65}
+#stepbody h3{margin:0 0 10px;font-size:22px;font-weight:800;color:var(--ink)}
+#stepbody p{margin:0 0 12px}
+#stepbody ul{padding-left:22px;margin:8px 0 12px}
+#player{grid-area:player;display:flex;flex-direction:column;gap:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepnav{display:flex;gap:8px}
+.dots{display:flex;flex-wrap:wrap;gap:0;margin:0 -4px}
+.dots i{display:grid;place-items:center;width:28px;height:44px;cursor:pointer}
+.dots i::before{content:"";width:10px;height:10px;border-radius:99px;background:#CFCCC1;transition:width .2s,background .2s}
+.dots i.done::before{background:var(--vert2)}
+.dots i.on::before{width:24px;background:var(--acc)}
+.dots i:hover::before{background:var(--ink3)}
+.nx{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ===== onglets d'exercice et chrono ===== */
+#extabs:empty{display:none}
+#extabs{display:flex;gap:4px;background:var(--sand);border-radius:10px;padding:4px;margin:0 0 16px;max-width:560px}
+#extabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:var(--r-b);background:transparent;color:var(--mut);font-weight:600;font-size:16px;cursor:pointer}
+#extabs button:hover:not(:disabled){color:var(--ink)}
+#extabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(21,23,42,.12)}
+#extabs button:disabled{cursor:not-allowed;color:#8B8A9C}
+#chal{margin:0 0 16px;padding:20px;border-radius:var(--r-l);background:var(--ink);color:var(--onink);font-size:16px}
+#chal[data-state=run],#chal[data-state=stopped]{position:sticky;top:calc(var(--top) + 8px);z-index:20;box-shadow:0 8px 24px rgba(21,23,42,.25)}
+#chal b{color:#fff}
+#chal .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#chal .row+.row{margin-top:12px}
+#chal .ch-t{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-size:20px;font-weight:800;color:#fff}
+#chal .ch-t svg.ic{color:var(--acc)}
+#chal .ch-lim{color:var(--onink2)}
+#chal .row .btn.acc:first-of-type{margin-left:auto}
+#chal .row.act .btn.acc{margin-left:0}
+#chal .tm{font-family:var(--fm);font-weight:700;font-size:40px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;min-width:140px}
+#chal .tm.low{color:#FF8A80;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.5}}
+#chal .pb,.xbar .pb{flex:1;min-width:120px;height:8px;background:var(--ink3);border-radius:99px;overflow:hidden}
+#chal .pb i,.xbar .pb i{display:block;height:100%;background:var(--acc);border-radius:99px}
+#chal .note{margin-top:10px;color:var(--onink2);display:flex;gap:8px;align-items:flex-start}
+#chal .note svg.ic{width:18px;height:18px;margin-top:3px}
+#chal .note:empty{display:none}
+#chal .btn.sec{background:transparent;color:var(--onink);border-color:#4A4E75}
+#chal .btn.sec:hover{border-color:var(--onink)}
+#chal .ans{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+#chal .ans label{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--onink);font-weight:600}
+#chal .ans input{width:140px;min-height:48px;padding:8px 12px;border:1px solid #4A4E75;background:var(--ink2);color:#fff;border-radius:var(--r-f);font:inherit;font-size:18px;font-variant-numeric:tabular-nums}
+#chal .ans input:focus{outline:3px solid var(--acc);outline-offset:1px}
+#chal .ans input.ok{border:2px solid var(--vert2);background:#173B2A}
+#chal .ans input.ko{border:2px solid #E57373;background:#3A1E22}
+#chal .won{display:inline-flex;align-items:center;gap:8px}
+#chal .won svg.ic{color:var(--vert2)}
+#qcmcard{margin-top:24px}
+#qcmcard .in{padding:8px 20px 20px}
+/* visibilité selon la vue */
+body[data-view=ex]:not([data-tab=defi]) #chal:not([data-state=run]):not([data-state=stopped]){display:none}
+body[data-view=ex]:not([data-tab=corr]) #player,body[data-view=ex]:not([data-tab=corr]) #ptitle{display:none}
+body[data-view=ex]:not([data-tab=corr]) #stepbody{padding-top:20px}
+body[data-view=ex][data-tab=enonce] #qcmcard{display:none}
+body[data-view=ex] .nx{margin-top:24px}
+body[data-view=home] .nx,body[data-view=hub] .nx{display:none}
+
+/* ===== laboratoires ===== */
+#labbox:empty{display:none}
+.lab{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:4px 16px;padding:16px 20px 8px;align-items:center;font-size:16px;border-top:1px solid var(--line2)}
+.lab span{display:flex;gap:12px;align-items:center}
+.lab input[type=range]{width:100%;height:44px;accent-color:var(--ink);cursor:pointer}
+.lab output{min-width:64px;text-align:right;font-weight:700;color:var(--azur);font-variant-numeric:tabular-nums}
+.res{display:flex;gap:8px;flex-wrap:wrap;padding:8px 20px 20px}
+.res div{background:var(--azurc);color:var(--ink);border-radius:var(--r-f);padding:10px 14px;font-size:16px}
+.res b{color:var(--azur)}
+
+/* ===== contenu pédagogique ===== */
+.eq{background:var(--azurc);color:var(--ink);padding:12px 16px;margin:10px 0;border-radius:var(--r-b);font-size:18px;overflow-x:auto}
+.good{background:var(--vertc);padding:12px 16px;margin:10px 0;border-radius:var(--r-b)}
+.warn{background:var(--rougec);padding:12px 16px;margin:10px 0;border-radius:var(--r-b)}
+.tip{background:var(--accc);color:#3A2600;padding:12px 16px;margin:10px 0;border-radius:var(--r-b)}
+.ex{background:var(--sand);padding:12px 16px;border-radius:var(--r-b);margin:8px 0}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.9em}
 .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
 b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:var(--orange)}
-.mat{display:inline-grid;gap:2px 10px;padding:4px 10px;border-left:2px solid #333;border-right:2px solid #333;border-radius:6px;text-align:center;vertical-align:middle;font-size:15px}
+.mat{display:inline-grid;gap:2px 10px;padding:4px 10px;border-left:2px solid #333;border-right:2px solid #333;border-radius:6px;text-align:center;vertical-align:middle;font-size:17px}
 .mat span{padding:0 2px}
-/* SVG */
+/* SVG des circuits (inchangé) */
 .wire{stroke:#222;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .sym{stroke:#222;stroke-width:2.4;fill:#fff}
 .lbl{font-size:15px;fill:#222}
 .cell{font-size:26px;fill:#1c2733;font-weight:600;text-anchor:middle}
-.cell.o{fill:#D35400}.cell.g{fill:#9aa5b1}.cell.b{fill:#1F4E79}.cell.r{fill:#B71C1C}
+.cell.o{fill:#B86E00}.cell.g{fill:#9aa5b1}.cell.b{fill:#3B3FA8}.cell.r{fill:#B71C1C}
 .term{font-size:18px;fill:#1c2733;font-weight:600}.term.big{font-size:23px}.term.g{fill:#2E7D32}.term.r{fill:#B71C1C}
 .cap{font-size:14px;fill:#5F6B7A;text-anchor:middle}
 .big{font-size:19px;fill:#1c2733}
-.nodelbl{font-size:17px;font-weight:700;fill:var(--azur)}
+.nodelbl{font-size:17px;font-weight:700;fill:#3B3FA8}
 .cur{font-size:15px;font-weight:700;fill:var(--rouge)}
 .grn{font-size:15px;font-weight:700;fill:var(--vert)}
 [data-s]{opacity:0;transition:opacity .6s;pointer-events:none}
 [data-s].show{opacity:1}
 .flow{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:0.1 15.9;animation:mv linear infinite}
 @keyframes mv{to{stroke-dashoffset:-16}}
-.halo{fill:none;stroke:var(--orange);stroke-width:3;stroke-dasharray:8 6;animation:hl 1.2s linear infinite}
+.halo{fill:none;stroke:#E59A00;stroke-width:3;stroke-dasharray:8 6;animation:hl 1.2s linear infinite}
 @keyframes hl{to{stroke-dashoffset:-28}}
-.box{fill:rgba(211,84,0,.06);stroke:var(--orange);stroke-width:3;stroke-dasharray:9 6;animation:hl 1.4s linear infinite}
-.hlp{fill:none;stroke:var(--orange);stroke-width:9;stroke-linecap:round;stroke-opacity:.45}
+.box{fill:rgba(255,176,32,.08);stroke:#E59A00;stroke-width:3;stroke-dasharray:9 6;animation:hl 1.4s linear infinite}
+.hlp{fill:none;stroke:#E59A00;stroke-width:9;stroke-linecap:round;stroke-opacity:.45}
 .chip{fill:#fff;stroke:var(--rouge);stroke-width:1.5}
 .chipg{fill:#fff;stroke:var(--vert);stroke-width:1.5}
 .chipb{fill:#fff;stroke:var(--azur);stroke-width:1.5}
-.lab{display:grid;grid-template-columns:210px 1fr;gap:6px 12px;padding:12px 18px 6px;align-items:center;font-size:14px}
-.lab span{display:flex;gap:12px;align-items:center}
-.lab input[type=range]{width:100%}
-.lab output{min-width:52px;text-align:right;font-weight:700;color:var(--azur)}
-.res{display:flex;gap:10px;flex-wrap:wrap;padding:6px 16px 8px}
-.res div{background:var(--azurc);border-radius:8px;padding:8px 12px;font-size:15px}
-.res b{color:var(--azur)}
-/* pages */
-#page{padding:20px 24px;font-size:15.5px;line-height:1.55}
-#page h2{margin:0 0 6px;padding:0;background:none;border:0;font-size:24px;color:var(--azur)}
-#page h3{margin:18px 0 6px;color:var(--vert);font-size:18px}
-.plan{border-collapse:collapse;width:100%;margin:8px 0}
-.plan td,.plan th{border-bottom:1px solid #e1e8ef;padding:8px 8px;text-align:left;vertical-align:top;font-size:14.5px}
-.plan th{background:var(--azurc);color:var(--azur)}
-.plan a,.lnk{color:var(--azur);font-weight:600;cursor:pointer;text-decoration:underline}
-.plan input{width:18px;height:18px;accent-color:var(--vert)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:12px 0}
-.cd{border-radius:12px;padding:12px 14px;border:2px solid;font-size:14.5px}
-.cd h4{margin:0 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
-.cd.a{background:var(--azurc);border-color:var(--azur)} .cd.a h4{color:var(--azur)}
-.cd.v{background:var(--vertc);border-color:var(--vert)} .cd.v h4{color:var(--vert)}
-.cd.o{background:var(--orangec);border-color:var(--orange)} .cd.o h4{color:var(--orange)}
-.cd.r{background:var(--rougec);border-color:var(--rouge)} .cd.r h4{color:var(--rouge)}
-.cd.p{background:var(--violetc);border-color:var(--violet)} .cd.p h4{color:var(--violet)}
-.cd ul{margin:4px 0 0;padding-left:18px}
-.q{border:1px solid #d9e1ea;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
-.q p{margin:0 0 8px;font-weight:600}
-.q button{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 12px;border:2px solid #cfd8e3;border-radius:10px;background:#fff;font:inherit;font-size:14.5px;cursor:pointer}
-.q button:hover{border-color:var(--azur)}
-.q button.ok{background:var(--vertc);border-color:var(--vert)}
-.q button.ko{background:var(--rougec);border-color:var(--rouge)}
-.ex{background:#EEF3F9;border-left:4px solid var(--azur);padding:8px 12px;border-radius:4px;margin:6px 0}
-.q .ex{display:none;margin-top:6px;font-size:14px;background:var(--orangec);border-left:4px solid var(--orange);padding:6px 10px;border-radius:4px}
-.score{font-size:20px;font-weight:700;color:var(--azur);margin:10px 0}
-.pill{display:inline-block;background:var(--azurc);color:var(--azur);border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-left:6px}
 
-/* ---- défis : chrono, QCM d'exercice, examen, badges ---- */
-#chal{margin:10px 14px 0;padding:10px 12px;border-radius:10px;background:var(--orangec);border-left:5px solid var(--orange);font-size:14.5px}
-#chal .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#chal button{border:0;background:var(--orange);color:#fff;padding:7px 13px;border-radius:8px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-#chal button.sec{background:#fff;color:var(--orange);border:2px solid var(--orange)}
-#chal .tm{font-size:30px;font-weight:800;color:var(--azur);font-variant-numeric:tabular-nums;min-width:86px}
-#chal .tm.low{color:var(--rouge);animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.45}}
-#chal .pb{height:7px;background:#fff;border-radius:6px;margin-top:8px;overflow:hidden}
-#chal .pb i{display:block;height:100%;background:var(--orange)}
-#chal .note{margin-top:6px;font-size:13px;color:var(--gris)}
-#chal .ans{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
-#chal .ans label{display:flex;flex-direction:column;font-size:13px;color:var(--gris);font-weight:600}
-#chal .ans input{width:110px;padding:7px 8px;border:2px solid #cfd8e3;border-radius:8px;font:inherit;font-size:16px}
-#chal .ans input.ok{border-color:var(--vert);background:var(--vertc)}
-#chal .ans input.ko{border-color:var(--rouge);background:var(--rougec)}
-#qcmcard{margin-top:18px;padding:0 0 12px}
-#qcmcard .in{padding:4px 16px}
-.q button.sel{border-color:var(--azur);background:var(--azurc)}
-.q button:disabled{cursor:default}
-.cd.g{background:#f1f3f6;border-color:#cfd6df;color:#8a95a3}.cd.g h4{color:#8a95a3}
-.bdg{font-size:34px;line-height:1}
-#reset{padding:14px 14px 0}
-#reset button{width:100%;border:2px dashed #c9d3df;background:#fff;color:var(--gris);border-radius:10px;padding:8px;font:inherit;font-size:13px;cursor:pointer}
-#reset button.sure{border-color:var(--rouge);color:var(--rouge);background:var(--rougec);font-weight:700}
-#pts{margin-top:6px;font-weight:700;color:var(--orange)}
-#xtimer{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--orange);padding:8px 0;font-size:26px;font-weight:800;color:var(--azur);font-variant-numeric:tabular-nums}
+/* ===== pages ===== */
+#page{font-size:17px;line-height:1.65}
+#page>h2{margin:0 0 12px;font-size:32px;font-weight:800;color:var(--ink)}
+#page h3{margin:32px 0 12px;font-size:22px;font-weight:800;color:var(--ink)}
+#page p{max-width:72ch}
+#page .lead{color:var(--mut);margin-top:0}
+.plan{border-collapse:collapse;width:100%;margin:8px 0;background:var(--paper);border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line)}
+.plan td,.plan th{border-bottom:1px solid var(--line2);padding:12px 14px;text-align:left;vertical-align:top;font-size:16px}
+.plan tr:last-child td{border-bottom:0}
+.plan th{background:var(--sand);color:var(--ink);font-weight:600}
+.plan a,.lnk{color:var(--azur);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.plan a:hover,.lnk:hover{text-decoration-thickness:2px}
+.plan input{width:24px;height:24px;accent-color:var(--vert);cursor:pointer;margin:0}
+.plan .intime{display:inline-flex;align-items:center;gap:6px;color:var(--vert);font-weight:700}
+.plan .intime svg.ic{width:18px;height:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:12px 0}
+.cd{border-radius:var(--r-l);padding:20px;font-size:16px;background:var(--paper);border:1px solid var(--line)}
+.cd h4{margin:0 0 8px;font-size:19px;font-weight:800}
+.cd.a{background:var(--azurc);border-color:transparent} .cd.a h4{color:var(--azur)}
+.cd.v{background:var(--vertc);border-color:transparent} .cd.v h4{color:var(--vert)}
+.cd.o{background:var(--accc);border-color:transparent} .cd.o h4{color:var(--ink)}
+.cd.r{background:var(--rougec);border-color:transparent} .cd.r h4{color:var(--rouge)}
+.cd.p{background:var(--violetc);border-color:transparent} .cd.p h4{color:var(--violet)}
+.cd.g{background:var(--paper);color:var(--mut)}
+.cd ul{margin:4px 0 0;padding-left:20px}
+.pill{display:inline-block;background:var(--accc);color:#5C3A00;border-radius:99px;padding:2px 10px;font-size:15px;font-weight:700;margin-left:6px}
+.score{font-family:var(--fh);font-size:24px;font-weight:800;color:var(--ink);margin:12px 0;font-variant-numeric:tabular-nums}
 
-/* ===== NOUVEAU DESIGN (Claude Design) ===== */
-:root{--azur:#3B3FA8;--azurc:#ECEBFF;--vert:#1F8A55;--vertc:#E1F5EA;--orange:#B86E00;--orangec:#FFF4DC;--rouge:#C0392B;--rougec:#FDECEA;--violet:#6B3FA8;--violetc:#F1EAFB;--gris:#55546A;--bg:#F4F3EF;--ink:#15172A;--ink2:#1F2238;--ink3:#2B2F52;--acc:#FFB020;--line:#E4E2DA}
-body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-h1,h2,h3,h4,#page h2,.card h2,aside .brand b{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif}
-#app{grid-template-columns:288px minmax(0,1fr)}
-aside{background:var(--ink);color:#E8E7F2;border-right:0;padding:0 14px 30px}
-aside .brand{background:none;border:0;padding:24px 8px 18px;display:flex;flex-direction:column;gap:2px}
-aside .brand b{font-size:21px;font-weight:800;color:#fff}
-aside .brand span{color:#A9A8C4;opacity:1}
-#prog{margin:0 0 6px;background:var(--ink2);border-radius:16px;padding:14px 16px;color:#A9A8C4;font-size:13px}
-#prog b{color:#fff}
-#prog .bar{height:8px;background:var(--ink3);border-radius:99px;margin-top:8px}
-#prog .bar i{background:var(--acc);border-radius:99px}
-#pts{margin-top:10px;color:var(--acc);font-weight:700}
-.grp{margin:14px 0 0}
-.grp h4{background:none;color:#8D8CAB;padding:6px 10px;font-size:11.5px;letter-spacing:.08em}
-.grp button{color:#D6D5E6;border-left:0;border-radius:10px;padding:9px 10px;min-height:40px}
-.grp button:hover{background:var(--ink2)}
-.grp button.on{background:var(--ink3);color:#fff;font-weight:600}
-.grp button .ck{border-color:#5A5E85;width:20px;height:20px;line-height:16px}
-.grp button.on .ck{border-color:var(--acc)}
-.grp button.done .ck{background:#3BB273;border-color:#3BB273}
-#reset{padding:18px 0 0}
-#reset button{background:transparent;border:1px solid #3A3E62;color:#A9A8C4;border-radius:12px;min-height:44px}
-#reset button.sure{background:#3A1E22;border-color:#E57373;color:#FFB4B4}
-#content{padding:0 clamp(14px,3vw,40px) 48px}
-#topbar{padding:22px 0 12px}
-#crumb{color:var(--gris);font-size:13.5px}
-#burger{border:1px solid var(--ink);color:var(--ink);border-radius:12px;min-height:44px}
-main{gap:24px}
-.card{border-radius:22px;box-shadow:none;border:1px solid var(--line)}
-.card h2{background:#fff;color:var(--ink);border-bottom:1px solid #EDEBE4;padding:16px 22px;font-size:19px;font-weight:800}
-#figcard{padding-bottom:8px}
-#stepbody{padding:16px 22px;font-size:15.5px;line-height:1.6}
-#stepbody h3{color:var(--ink);font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:19px}
-.ctrl{padding:6px 22px 0;gap:10px}
-.ctrl button,.nx button{background:var(--ink);border-radius:12px;min-height:44px;padding:0 18px;font-size:14.5px}
-.ctrl button.sec,.nx button.sec{background:#EDEBE4;color:var(--ink)}
-.dots{padding:14px 22px 4px;gap:7px}
-.dots i{width:10px;height:10px;background:#DAD8CF}
-.dots i.on{background:var(--acc);width:26px;border-radius:99px}
-.dots i.done{background:#3BB273}
-.nx{margin-top:22px}
-.eq,.good,.warn,.tip,.ex{border-left:0;border-radius:12px;padding:10px 14px}
-.eq{background:var(--azurc)}
-.tip{background:var(--orangec);color:#4A2E00}
-#page{padding:30px clamp(18px,3vw,40px);font-size:15.5px;line-height:1.6}
-#page h2{font-size:30px;font-weight:800;color:var(--ink)}
-#page h3{color:var(--ink);font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:20px;margin-top:26px}
-.plan th{background:#F4F3EF;color:var(--ink)}
-.plan td,.plan th{border-bottom:1px solid #EDEBE4;padding:11px 10px}
-.plan a,.lnk{color:var(--azur)}
-.plan input{accent-color:#3BB273}
-.cd{border-width:1px;border-radius:18px;padding:16px 18px}
-.cd h4{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:0;text-transform:none;font-size:17px}
-.q{border:1px solid var(--line);border-radius:18px;padding:18px}
-.q button{border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 16px;font-size:15px}
-.q button:hover{border-color:var(--ink)}
-.q button.ok{border:2px solid #3BB273;background:var(--vertc)}
-.q button.ko{border:2px solid var(--rouge)}
-.q button.sel{border:2px solid var(--azur)}
-.q .ex{border-left:0;border-radius:10px;background:#F4F3EF;color:#3F3E52}
-.score{color:var(--ink);font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:24px}
-.pill{background:#FFF1D6;color:#7A4B00}
-.res div{background:#F4F3EF;border-radius:12px}
-.res b,.lab output{color:var(--azur)}
-.cell.o{fill:#B86E00}.cell.b{fill:#3B3FA8}
-.nodelbl{fill:#3B3FA8}
-.halo,.box,.hlp{stroke:#E59A00}
-.box{fill:rgba(255,176,32,.08)}
-/* chrono : carte sombre */
-#chal{margin:14px 22px 4px;padding:18px 20px;border-radius:18px;background:var(--ink);color:#E8E7F2;border-left:0}
-#chal b{color:#fff}
-#chal button{background:var(--acc);color:var(--ink);border-radius:12px;min-height:44px;padding:0 18px;font-size:15px}
-#chal button.sec{background:transparent;color:#C9C8DC;border:1px solid #3A3E62}
-#chal .tm{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:40px;color:#fff;min-width:130px}
-#chal .tm.low{color:#FF8A80}
-#chal .pb{background:var(--ink3);height:8px;border-radius:99px}
-#chal .pb i{background:var(--acc);border-radius:99px}
-#chal .note{color:#A9A8C4}
-#chal .ans label{color:#C9C8DC}
-#chal .ans input{border:1px solid #3A3E62;background:var(--ink2);color:#fff;border-radius:10px;min-height:44px}
-#chal .ans input.ok{border:2px solid #3BB273;background:#173B2A}
-#chal .ans input.ko{border:2px solid #E57373;background:#3A1E22}
-#xtimer{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:10px 18px;display:inline-block}
-@media(max-width:900px){#app{grid-template-columns:1fr}aside{width:300px;left:-310px}#content{padding:0 12px 40px}}
+/* ===== questions ===== */
+.q{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;margin:16px 0}
+.q>p{margin:0 0 14px;font-weight:600;font-size:18px;line-height:1.5}
+.q .qn{color:var(--mut);font-variant-numeric:tabular-nums}
+.q button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:8px 0;min-height:64px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-b);background:var(--paper);font-size:17px;line-height:1.4;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.q button .k{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mut);background:var(--cream)}
+.q button:hover:not(:disabled){border-color:var(--ink)}
+.q button:disabled{cursor:default;opacity:1}
+.q button.sel{border:2px solid var(--azur);background:var(--azurc)}
+.q button.sel .k{background:var(--azur);border-color:var(--azur);color:#fff}
+.q button.ok{border:2px solid var(--vert2);background:var(--vertc)}
+.q button.ok .k{background:var(--vert);border-color:var(--vert);color:#fff}
+.q button.ko{border:2px solid var(--rouge);background:var(--rougec)}
+.q button.ko .k{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.q button.ok::after,.q button.ko::after{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap;padding-left:8px}
+.q button.ok::after{content:"Bonne réponse";color:var(--vert)}
+.q button.ko::after{content:"Ta réponse";color:var(--rouge)}
+.q .ex{font-weight:400;display:none;margin-top:12px;font-size:16px;background:var(--cream);color:#2E2D40}
+.qone .q{display:none}
+.qone .q.cur{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px}
+.qhead #qpos{font-weight:600;font-variant-numeric:tabular-nums}
+.qhead .score{margin:0;font-size:20px}
+.qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.qbar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 16px}
+.qres{background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:24px;margin:16px 0}
+.qres .bignum b{color:#fff}
+.bignum{display:flex;flex-direction:column}
+.bignum b{font-family:var(--fh);font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.bignum span{margin-top:6px;color:inherit}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:16px 0 24px;padding:0}
+.facts div{display:flex;flex-direction:column}
+.facts dt{color:var(--mut);font-size:16px}
+.facts dd{margin:0;font-family:var(--fh);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.xbar{position:sticky;top:calc(var(--top) + 8px);z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:14px 16px;box-shadow:0 8px 24px rgba(21,23,42,.25)}
+.xbar .tm{font-family:var(--fm);font-weight:700;font-size:32px;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.xbar .tm.low{color:#FF8A80}
+.xbar .xpos{font-weight:600;font-variant-numeric:tabular-nums}
+.xh{margin-top:24px!important}
+.xmap{margin:8px 0 16px}
+.xmap summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-b);background:var(--paper);cursor:pointer;font-weight:600;list-style:none}
+.xmap summary::-webkit-details-marker{display:none}
+.xgrid{display:grid;grid-template-columns:repeat(5,minmax(44px,64px));gap:8px;margin-top:12px}
+.xgrid button{min-height:44px;border:1px solid var(--line);border-radius:var(--r-b);background:var(--paper);font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.xgrid button.ans{background:var(--azurc);border-color:var(--azur);color:var(--azur)}
+.xgrid button.on{outline:2px solid var(--ink);outline-offset:1px}
+.xres{background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:24px;margin-bottom:16px}
+.xres .bignum b{color:#fff}
+.xres .facts dt{color:var(--onink2)}
+.xres .facts dd{color:#fff}
+
+/* ===== accueil ===== */
+.resume{display:flex;align-items:center;gap:24px 32px;flex-wrap:wrap;background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:28px 28px;margin-bottom:24px;min-height:152px}
+.resume .r-txt{flex:1 1 280px;min-width:0}
+.resume h2{margin:0;font-family:var(--fb);font-size:16px;font-weight:600;color:var(--onink2);letter-spacing:0}
+.resume .r-title{margin:6px 0 4px;font-family:var(--fh);font-size:28px;font-weight:800;color:#fff;line-height:1.15}
+.resume .r-path{margin:0;color:var(--onink2)}
+.resume .frac{color:#fff;font-size:56px;line-height:1}
+.resume .frac b:first-child{color:var(--acc)}
+.resume .frac span{color:#6E6F96;font-weight:500}
+.resume .frac small{font-family:var(--fb);font-size:16px;font-weight:500;color:var(--onink2);margin-left:6px;align-self:flex-end}
+.dash{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"quick" "chaps" "sum";gap:24px}
+@container (min-width:860px){.dash{grid-template-columns:minmax(0,1fr) 304px;grid-template-areas:"chaps quick" "chaps sum";grid-template-rows:auto 1fr}}
+.dash h3{margin:0 0 8px!important;font-size:20px!important}
+.chaps{grid-area:chaps}
+.quick{grid-area:quick}
+.sum{grid-area:sum;align-self:start}
+.rows{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.rows li+li{border-top:1px solid var(--line2)}
+.rows button,.rows a{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:10px 16px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font-size:16px;text-decoration:none}
+.rows button:hover,.rows a:hover{background:#FAF9F6}
+.rows .cn{width:28px;font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600;flex:none}
+.rows .ct{flex:1;min-width:0;font-weight:500}
+.rows .cc{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.rows .cb{width:88px;height:6px;background:var(--line);border-radius:99px;overflow:hidden;flex:none}
+.rows .cb i{display:block;height:100%;background:var(--vert2);border-radius:99px}
+.rows .chev{color:#9A99A8}
+.rows .qi{width:36px;height:36px;border-radius:var(--r-b);background:var(--cream);display:grid;place-items:center;flex:none}
+.quick .rows button{min-height:56px}
+.sum .rows li{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px}
+.sum .rows li b{font-family:var(--fh);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.sum .btn{margin-top:8px}
+.rows .st{border-color:#BDBAAE}
+.rows .sub{display:block;color:var(--mut);font-size:15px}
+.cgrp{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);margin:0 0 12px;overflow:hidden}
+.cgrp>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none;font-weight:600;font-size:17px}
+.cgrp>summary::-webkit-details-marker{display:none}
+.cgrp>summary .ct{flex:1}
+.cgrp>summary .cc{color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+.cgrp>summary svg.ic{transition:transform .2s;color:var(--mut)}
+.cgrp[open]>summary svg.ic{transform:rotate(180deg)}
+.cgrp .rows{border:0;border-top:1px solid var(--line2);border-radius:0}
+
+/* ===== badges ===== */
+.bighead{display:flex;gap:16px 48px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 16px}
+.bighead .bignum b{font-size:64px}
+.bighead .bignum.sm b{font-size:32px}
+.bighead .bignum span{color:var(--mut)}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@container (min-width:860px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bdg-c{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;display:flex;flex-direction:column;gap:6px}
+.bdg-c h4{margin:6px 0 0;font-size:18px;font-weight:800}
+.bdg-c p{margin:0;color:var(--mut);font-size:16px;line-height:1.45}
+.bdg-c .bdg{width:44px;height:44px;border-radius:10px;background:var(--cream);display:grid;place-items:center;color:var(--mut)}
+.bdg-c .bdg svg.ic{width:24px;height:24px}
+.bdg-c .stt{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
+.bdg-c.got{background:var(--vertc);border-color:transparent}
+.bdg-c.got .bdg{background:var(--paper);color:var(--vert)}
+.bdg-c.got .stt{color:var(--vert)}
+.bdg-c.master{flex-direction:row;align-items:center;gap:16px;margin:4px 0 8px}
+.bdg-c.master h4{margin:0}
+.bdg-c.master.got{background:var(--ink);color:#fff}
+.bdg-c.master.got p{color:var(--onink2)}
+.bdg-c.master.got .bdg{background:var(--ink3);color:var(--acc)}
+
+/* ===== agrandissement ===== */
+#zoom{position:fixed;inset:0;z-index:60;background:rgba(21,23,42,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+#zoom .zin{background:var(--paper);border-radius:var(--r-l);width:min(1400px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(21,23,42,.35)}
+#zoom .zhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line2);font-weight:600}
+#zoom .zbody{overflow:auto;-webkit-overflow-scrolling:touch}
+#zoom .zbody svg{display:block;width:100%;height:auto;min-width:880px}
+
+/* ===== tablette : menu repliable ===== */
+@media (max-width:1099px){
+ aside#side{width:320px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:none}
+ aside#side.open{transform:none;box-shadow:0 0 40px rgba(21,23,42,.35)}
+ aside#side.open~#scrim{opacity:1;pointer-events:auto}
+ .brand #sclose{display:inline-flex}
+ #content{margin-left:0}
+ #burger{display:inline-flex}
+}
+/* ===== mobile : barre d'onglets ===== */
+@media (max-width:759px){
+ :root{--top:56px}
+ #topbar{padding:0 16px}
+ #burger{display:none}
+ aside#side{width:100%}
+ aside#side .dest{display:none}
+ #wrap{padding:16px 16px calc(var(--tab) + var(--safe) + 24px)}
+ #tabbar{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(var(--tab) + var(--safe));padding:0 4px var(--safe);background:var(--ink2);border-top:1px solid #2A2D4A}
+ #tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--onink2);font-size:clamp(13px,3.9vw,16px);font-weight:600;letter-spacing:-.01em;cursor:pointer;border-radius:10px;margin:6px 0;padding:0 2px}
+ #tabbar button svg.ic{width:22px;height:22px}
+ #tabbar button.on{background:var(--ink3);color:#fff}
+ #tabbar button.on svg.ic{color:var(--acc)}
+ body[data-view=scene] .stepnav,body[data-view=ex][data-tab=corr] .stepnav{position:fixed;z-index:29;left:0;right:0;bottom:calc(var(--tab) + var(--safe));height:64px;padding:10px 16px;background:var(--cream);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(21,23,42,.06)}
+ .stepnav button{flex:1}
+ body[data-view=scene] #wrap,body[data-view=ex][data-tab=corr] #wrap{padding-bottom:calc(var(--tab) + var(--safe) + 64px + 16px)}
+ #stitle{font-size:20px;padding:14px 16px}
+ #ptitle{padding:16px 16px 0}
+ #stepbody{padding:10px 16px 20px}
+ .lab{grid-template-columns:1fr;padding:12px 16px 4px}
+ .lab label{margin-top:8px;font-weight:600}
+ #chal{padding:16px}
+ #chal[data-state=run] .tm,#chal[data-state=stopped] .tm{font-size:32px;min-width:0}
+ #chal .row.act .btn{flex:1}
+ #chal .row .btn.acc:first-of-type{margin-left:0}
+ .nx{flex-direction:column}
+ .nx button{width:100%}
+ #page>h2{font-size:28px}
+ .resume{padding:20px;gap:16px;min-height:176px}
+ .resume .r-title{font-size:24px}
+ .resume .frac{font-size:44px}
+ .resume .btn{width:100%}
+ .rows .cb{width:56px}
+ .plan.chk tr{display:grid;grid-template-columns:40px 1fr;gap:4px 8px;padding:12px 14px;border-bottom:1px solid var(--line2)}
+ .plan.chk tr:last-child{border-bottom:0}
+ .plan.chk th,.plan.chk tr:first-child{display:none}
+ #chal[data-state=run] .row.act{flex-wrap:nowrap}
+ #chal .row.act .btn{padding:0 12px;min-width:0;white-space:normal;text-align:center;line-height:1.25}
+ #chal[data-state=stopped] .row.act .btn{flex:1 1 100%}
+ #chal .ans label{flex:1 1 120px}
+ #chal .ans input{width:100%}
+ #chal[data-state=run] .note{display:none}
+ #chal[data-state=run] .row+.row{margin-top:12px}
+ .plan.chk td{border:0;padding:0}
+ .plan.chk td:first-child{grid-row:span 2;padding-top:2px}
+ .plan.chk td:last-child{color:var(--mut)}
+ .q{padding:16px}
+ .qnav .btn{flex:1}
+ .xbar{gap:10px 12px}
+ .xbar .pb{order:3;flex-basis:100%}
+ .xbar .btn{margin-left:auto}
+ #zoom{padding:0}
+ #zoom .zin{border-radius:0;height:100%}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important}
+ #chal .tm.low{animation:none}
+}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
 </style>
 </head>
-<body>
+<body data-view="home">
+<a class="skip" href="#wrap">Aller au contenu</a>
 <div id="app">
-<aside id="side">
-  <div class="brand"><b>⚡ Révision Joëlle</b><span>Électrocinétique · nodale et mailles</span></div>
-  <div id="prog"></div>
-  <div id="menu"></div>
-  <div id="reset"><button id="rbtn">↺ Recommencer ma progression</button></div>
+<aside id="side" aria-label="Navigation du cours">
+  <div class="brand"><span class="logo"><span data-i="zap"></span></span><span><b>Révision Joëlle</b><small>Électrocinétique · nodale et mailles</small></span><button id="sclose" class="ib" aria-label="Fermer le menu"><span data-i="x"></span></button></div>
+  <div class="sscroll">
+    <nav class="dest" id="dest" aria-label="Destinations"></nav>
+    <div id="prog"></div>
+    <div id="menu"></div>
+  </div>
+  <div id="reset"><button id="rbtn" data-reset></button></div>
 </aside>
+<div id="scrim"></div>
 <div id="content">
-  <div id="topbar"><button id="burger">☰ Menu</button><span id="crumb"></span></div>
+  <header id="topbar"><button id="burger" class="ib" aria-label="Ouvrir le menu" aria-controls="side" aria-expanded="false"><span data-i="menu"></span><span>Menu</span></button><span id="crumb"></span></header>
+  <div id="wrap" tabindex="-1">
+  <div id="extabs" role="tablist" aria-label="Exercice"></div>
+  <div id="chal" style="display:none" aria-live="polite"></div>
   <main id="main">
-    <section class="card" id="figcard"><h2 id="stitle"></h2><svg id="svg" viewBox="0 0 780 340"></svg><div id="labbox"></div></section>
-    <section class="card" id="panel">
+    <section class="card" id="figcard"><h2 id="stitle"></h2><div class="figwrap"><svg id="svg" viewBox="0 0 780 340"></svg><button id="zoombtn" class="ib" aria-label="Agrandir le schéma"><span data-i="maximize-2"></span></button></div><div id="labbox"></div></section>
+    <section class="card" id="panel" aria-live="polite">
       <h2 id="ptitle">Explication</h2>
-      <div id="chal" style="display:none"></div>
       <div id="stepbody"></div>
-      <div class="ctrl"><button id="prev" class="sec">◀ Précédent</button><button id="next">Suivant ▶</button><button id="replay" class="sec">↺ Recommencer</button><button id="auto" class="sec">▶ Lecture auto</button></div>
-      <div class="dots" id="dots"></div>
     </section>
+    <div id="player">
+      <div class="ctrl"><div class="stepnav"><button id="prev" class="sec"><span data-i="arrow-left"></span>Précédent</button><button id="next">Suivant<span data-i="arrow-right"></span></button></div><button id="replay" class="sec"><span data-i="rotate-ccw"></span>Recommencer</button><button id="auto" class="sec"></button></div>
+      <div class="dots" id="dots"></div>
+    </div>
   </main>
-  <div id="page" class="card" style="display:none"></div>
+  <div id="page" style="display:none"></div>
   <div id="qcmcard" class="card" style="display:none"></div>
-  <div class="nx"><button id="sprev" class="sec">◀ Scène précédente</button><button id="snext">Scène suivante ▶</button></div>
+  <div class="nx"><button id="sprev" class="sec"><span data-i="arrow-left"></span>Scène précédente</button><button id="snext">Scène suivante<span data-i="arrow-right"></span></button></div>
+  </div>
 </div>
+<nav id="tabbar" aria-label="Navigation principale"></nav>
 </div>
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Schéma agrandi"><div class="zin"><div class="zhead"><span>Schéma agrandi</span><button class="ib" id="zclose" aria-label="Fermer"><span data-i="x"></span></button></div><div class="zbody"></div></div></div>
 <script>
+
+/* ---------- icônes au trait (Lucide) ---------- */
+const ICONS={
+ 'house':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ 'book-open':'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+ 'pencil-line':'<path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+ 'clipboard-check':'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ 'award':'<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>',
+ 'menu':'<path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/>',
+ 'x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ 'chevron-right':'<path d="m9 18 6-6-6-6"/>',
+ 'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+ 'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+ 'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ 'play':'<polygon points="6 3 20 12 6 21 6 3"/>',
+ 'pause':'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+ 'rotate-ccw':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+ 'maximize-2':'<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+ 'lock':'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ 'check':'<path d="M20 6 9 17l-5-5"/>',
+ 'circle-check':'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+ 'circle-x':'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+ 'timer':'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+ 'zap':'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+ 'target':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ 'flag':'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+ 'graduation-cap':'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+ 'rocket':'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+ 'layers':'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+ 'network':'<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+ 'repeat':'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+ 'trophy':'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+ 'star':'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+ 'triangle-alert':'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ 'calendar-check':'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+ 'file-text':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+ 'list-checks':'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+ 'list':'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>'
+};
+const IC=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]||''}</svg>`;
+function paintIcons(root){(root||document).querySelectorAll('span[data-i]').forEach(e=>{e.outerHTML=IC(e.dataset.i)})}
+
 "use strict";
 const NS="http://www.w3.org/2000/svg";
 const svg=document.getElementById("svg");
@@ -346,7 +612,7 @@ SCENES.push({id:"nodal",name:"Nodale pas à pas",title:"Analyse nodale — l'exe
  {t:"② KCL au nœud 1",h:`<p>Je regarde ce qui <b class="g">entre</b> et ce qui <b class="r">sort</b> du nœud 1 :</p><ul><li>entre : la source, <b class="g">4 A</b></li><li>sort par la résistance du bas (4 Ω) : ${F("v₁","4")}</li><li>sort par la résistance de 2 Ω : ${F("v₁ − v₂","2")}</li></ul><div class="eq">${F("v₁","4")} + ${F("v₁ − v₂","2")} = 4 &nbsp;⟹&nbsp; <b>3v₁ − 2v₂ = 16</b></div><p><small>(on a multiplié par 4)</small></p><div class="tip"><b>Phrase magique :</b> « mon nœud moins le voisin, divisé par R ».</div>`},
  {t:"② KCL au nœud 2",h:`<ul><li>entre : le courant venu du nœud 1, ${F("v₁ − v₂","2")}</li><li>sort par la résistance de 4 Ω : ${F("v₂","4")}</li><li>sort par la source : <b class="r">1 A</b></li></ul><div class="eq">${F("v₁ − v₂","2")} = ${F("v₂","4")} + 1 &nbsp;⟹&nbsp; <b>2v₁ − 3v₂ = 4</b></div>`},
  {t:"③ Je résous le système",h:`<div class="eq">3v₁ − 2v₂ = 16<br>2v₁ − 3v₂ = 4</div><p>Cramer : Δ = 3(−3) − (−2)(2) = −5 ; Δ₁ = 16(−3) − (−2)(4) = −40 ; Δ₂ = 3·4 − 16·2 = −20.</p><div class="good"><b>v₁ = −40/−5 = 8 V</b><br><b>v₂ = −20/−5 = 4 V</b></div>`},
- {t:"Vérification : regarde le courant circuler !",h:`<p>Les points orange sont le courant (ils vont d'autant plus vite que le courant est grand).</p><ul><li>résistance de gauche : 8/4 = <b>2 A</b> ↓</li><li>résistance du milieu : (8 − 4)/2 = <b>2 A</b> →</li><li>résistance de droite : 4/4 = <b>1 A</b> ↓</li></ul><div class="good"><b>Nœud 1 :</b> entre 4 A, sort 2 + 2 = 4 A ✔<br><b>Nœud 2 :</b> entre 2 A, sort 1 + 1 = 2 A ✔</div>`}
+ {t:"Vérification : regarde le courant circuler !",h:`<p>Les points orange sont le courant (ils vont d'autant plus vite que le courant est grand).</p><ul><li>résistance de gauche : 8/4 = <b>2 A</b> ↓</li><li>résistance du milieu : (8 − 4)/2 = <b>2 A</b> →</li><li>résistance de droite : 4/4 = <b>1 A</b> ↓</li></ul><div class="good"><b>Nœud 1 :</b> entre 4 A, sort 2 + 2 = 4 A ✓<br><b>Nœud 2 :</b> entre 2 A, sort 1 + 1 = 2 A ✓</div>`}
  ]});
 
 /* 3 : mailles exemple 2 */
@@ -385,7 +651,7 @@ SCENES.push({id:"mesh",name:"Mailles pas à pas",title:"Analyse des mailles — 
  {t:"② KVL dans la maille 1",h:`<p>Je fais le tour de la maille 1 dans le sens horaire :</p><ul><li>la source de 10 V : du − vers le + → <b class="g">montée de 10 V</b></li><li>résistance de 2 Ω : <b class="r">2·i₁</b></li><li>résistance partagée (4 Ω) : <b class="r">4(i₁ − i₂)</b></li></ul><div class="eq">(2 + 4)·i₁ − 4·i₂ = 10 &nbsp;⟹&nbsp; <b>3i₁ − 2i₂ = 5</b></div>`},
  {t:"② KVL dans la maille 2",h:`<ul><li>résistance partagée : <b class="r">4(i₂ − i₁)</b></li><li>résistance de 1 Ω : <b class="r">1·i₂</b></li><li>source de 2 V : on la traverse du + vers le − → <b class="r">descente de 2 V</b></li></ul><div class="eq">(4 + 1)·i₂ − 4·i₁ = −2 &nbsp;⟹&nbsp; <b>−4i₁ + 5i₂ = −2</b></div><div class="warn"><b>Piège :</b> le terme de la maille voisine est toujours précédé d'un signe « − » (tous les courants tournent dans le même sens).</div>`},
  {t:"③ Je résous",h:`<div class="eq">3i₁ − 2i₂ = 5<br>−4i₁ + 5i₂ = −2</div><p>Cramer : Δ = 15 − 8 = 7 ; Δ₁ = 25 − 4 = 21 ; Δ₂ = −6 + 20 = 14.</p><div class="good"><b>i₁ = 3 A</b><br><b>i₂ = 2 A</b></div>`},
- {t:"Les vrais courants dans les branches",h:`<ul><li>résistance de 2 Ω : <b>3 A</b> →</li><li>résistance partagée de 4 Ω : i₁ − i₂ = <b>1 A</b> ↓</li><li>résistance de 1 Ω : <b>2 A</b> →</li></ul><div class="good"><b>Contrôle par la puissance :</b> la source de 10 V fournit 30 W ; les résistances consomment 18 + 4 + 4 = 26 W et la source de 2 V absorbe 4 W. 26 + 4 = 30 ✔</div>`}
+ {t:"Les vrais courants dans les branches",h:`<ul><li>résistance de 2 Ω : <b>3 A</b> →</li><li>résistance partagée de 4 Ω : i₁ − i₂ = <b>1 A</b> ↓</li><li>résistance de 1 Ω : <b>2 A</b> →</li></ul><div class="good"><b>Contrôle par la puissance :</b> la source de 10 V fournit 30 W ; les résistances consomment 18 + 4 + 4 = 26 W et la source de 2 V absorbe 4 W. 26 + 4 = 30 ✓</div>`}
  ]});
 
 /* 4 : supernœud */
@@ -420,8 +686,8 @@ SCENES.push({id:"super",name:"Supernœud",title:"Supernœud — source de tensio
  {t:"J'entoure un supernœud",h:`<p>J'entoure la source <b>et</b> ses deux nœuds : c'est un <b class="o">supernœud</b>, un « gros nœud ».</p><p>Le courant inconnu de la source reste <b>à l'intérieur</b> de la bulle : il ne traverse pas le pointillé.</p><div class="tip"><b>Pourquoi c'est légal :</b> la KCL est vraie pour toute surface fermée.</div>`},
  {t:"Équation 1 : la tension (KVL)",h:`<p>Le + de la source est côté nœud 1 :</p><div class="eq"><b>v₁ − v₂ = 6</b></div><div class="tip"><b>Règle :</b> v(côté +) − v(côté −) = valeur de la source.</div>`},
  {t:"Équation 2 : KCL du supernœud",h:`<p>Je compte les courants qui traversent le pointillé (on ignore la source, elle est dedans) :</p><ul><li>entre : <b class="g">6 A</b></li><li>sort : ${F("v₁","3")} + ${F("v₂","6")} + ${F("v₂ − v₃","2")}</li></ul><div class="eq"><b>2v₁ + 4v₂ − 3v₃ = 36</b> <small>(×6)</small></div><p>Et au nœud 3 (normal) : ${F("v₃ − v₂","2")} + ${F("v₃","4")} = 0, soit <b>−2v₂ + 3v₃ = 0</b>.</p>`},
- {t:"Résolution",h:`<p>v₁ = v₂ + 6 ; v₃ = (2/3)v₂ ; on remplace : 2v₂ − (2/3)v₂ = 8 → (4/3)v₂ = 8.</p><div class="good"><b>v₂ = 6 V, v₃ = 4 V, v₁ = 12 V</b></div><p>Contrôle du supernœud : 12/3 + 6/6 + (6−4)/2 = 4 + 1 + 1 = 6 A ✔</p>`},
- {t:"Les courants réels",h:`<ul><li>résistance de 3 Ω : 12/3 = <b>4 A</b></li><li>la source de tension laisse passer <b>2 A</b> (6 − 4) : on l'a trouvé <em>à la fin</em>, sans jamais en avoir besoin avant</li><li>nœud 2 : entre 2 A, sort 1 + 1 ✔</li></ul>`}
+ {t:"Résolution",h:`<p>v₁ = v₂ + 6 ; v₃ = (2/3)v₂ ; on remplace : 2v₂ − (2/3)v₂ = 8 → (4/3)v₂ = 8.</p><div class="good"><b>v₂ = 6 V, v₃ = 4 V, v₁ = 12 V</b></div><p>Contrôle du supernœud : 12/3 + 6/6 + (6−4)/2 = 4 + 1 + 1 = 6 A ✓</p>`},
+ {t:"Les courants réels",h:`<ul><li>résistance de 3 Ω : 12/3 = <b>4 A</b></li><li>la source de tension laisse passer <b>2 A</b> (6 − 4) : on l'a trouvé <em>à la fin</em>, sans jamais en avoir besoin avant</li><li>nœud 2 : entre 2 A, sort 1 + 1 ✓</li></ul>`}
  ]});
 
 /* 5 : supermaille */
@@ -459,8 +725,8 @@ SCENES.push({id:"supermesh",name:"Supermaille",title:"Supermaille — source de 
  {t:"Équation 1 : la KCL",h:`<p>Dans la branche du milieu, la flèche de la source <b>monte</b>. Le courant horaire de la maille 2 y <b class="o">monte</b>, celui de la maille 1 y <b class="a">descend</b>.</p><div class="eq"><b>i₂ − i₁ = 2</b></div><div class="warn"><b>Piège :</b> regarde le sens de la <em>flèche de la source</em>, pas ton envie.</div>`},
  {t:"La supermaille",h:`<p>Je fusionne les deux mailles et je fais <b>le tour du contour extérieur</b>, en <b>sautant</b> la branche de la source de courant.</p>`},
  {t:"Équation 2 : KVL du contour",h:`<p>Montée de la source de 20 V (− vers +), puis les chutes : 2 Ω avec <b>i₁</b> (maille 1), puis 2 Ω, 1 Ω et 3 Ω avec <b>i₂</b> (maille 2).</p><div class="eq">2·i₁ + (2 + 1 + 3)·i₂ = 20 &nbsp;⟹&nbsp; <b>2i₁ + 6i₂ = 20</b></div>`},
- {t:"Résolution",h:`<p>i₁ = i₂ − 2, donc 2(i₂ − 2) + 6i₂ = 20 → 8i₂ = 24.</p><div class="good"><b>i₂ = 3 A, i₁ = 1 A</b></div><p>Contrôle : 3 − 1 = 2 ✔ et 2·1 + 6·3 = 20 ✔</p>`},
- {t:"La tension de la source de courant (à la fin !)",h:`<p>Maintenant que je connais i₂, je peux calculer la tension inconnue avec la maille 2 : v = (2 + 1 + 3)×3 = <b>18 V</b> (le + en haut).</p><div class="good"><b>Contrôle par la maille 1 :</b> 20 − 2×1 = 18 V ✔</div>`}
+ {t:"Résolution",h:`<p>i₁ = i₂ − 2, donc 2(i₂ − 2) + 6i₂ = 20 → 8i₂ = 24.</p><div class="good"><b>i₂ = 3 A, i₁ = 1 A</b></div><p>Contrôle : 3 − 1 = 2 ✓ et 2·1 + 6·3 = 20 ✓</p>`},
+ {t:"La tension de la source de courant (à la fin !)",h:`<p>Maintenant que je connais i₂, je peux calculer la tension inconnue avec la maille 2 : v = (2 + 1 + 3)×3 = <b>18 V</b> (le + en haut).</p><div class="good"><b>Contrôle par la maille 1 :</b> 20 − 2×1 = 18 V ✓</div>`}
  ]});
 
 /* 6 et 7 : laboratoires */
@@ -701,7 +967,7 @@ LS({id:'voc',title:'Le vocabulaire : branche, nœud, maille, masse — et savoir
  {t:'② Le nœud',ov:[Hh('t1',{r:9}),Hh('b1',{r:9}),Cc('t1',62,-34,'nœud A','chip',90),Cc('b1',62,34,'nœud B','chip',90)],h:`<p>Un <b class="r">nœud</b> = un point où <b>au moins 3 branches</b> se rejoignent (avec seulement 2, c’est juste un fil).</p><p>Ici : le point du haut (<b>A</b>) et le fil du bas (<b>B</b>). Tout le fil du bas est <b>un seul</b> nœud, car un fil ne change pas la tension.</p><div class="eq">n = 2 nœuds</div>`},
  {t:'③ La maille',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.2),MLs(0,'M₁'),MLs(1,'M₂')],h:`<p>Une <b class="a">maille</b> = une « fenêtre » du circuit : une boucle <b>sans autre boucle à l’intérieur</b>.</p><p>Ici : <b>M₁</b> (à gauche) et <b>M₂</b> (à droite). La grande boucle autour des deux n’est <em>pas</em> une maille.</p><div class="eq">m = 2 mailles</div>`},
  {t:'④ La masse (nœud de référence)',ov:[Hh('g0',{dy:12,r:24}),Cc('g0',0,50,'masse = 0 V','g',120)],h:`<p>La <b class="o">masse</b> est le nœud qu’on <b>choisit</b> comme « zéro volt ». Toutes les autres tensions de nœud sont mesurées <b>par rapport à elle</b>.</p>${tipH('Comment choisir ?','prends le nœud qui touche le plus de branches (souvent le fil du bas), ou le côté d’une source de tension : ça simplifie les calculs.')}`},
- {t:'⑤ Compter : b, n, m',ov:[Cc('c0',0,-28,'b = 3 branches','b',130),Cc('c0',0,12,'n = 2 nœuds','b',120),Cc('c1',0,-8,'m = b − n + 1 = 2','g',172)],h:`<div class="eq"><b>m = b − n + 1</b> = 3 − 2 + 1 = <b>2</b> ✔ (on voit bien 2 fenêtres)</div><ul><li><b>Nodale :</b> n − 1 = <b>1</b> équation (on retire la masse)</li><li><b>Mailles :</b> m = <b>2</b> équations</li></ul>${goodH('<b>Règle d’or :</b> on choisit la méthode qui donne <b>le moins d’équations</b>.')}`}
+ {t:'⑤ Compter : b, n, m',ov:[Cc('c0',0,-28,'b = 3 branches','b',130),Cc('c0',0,12,'n = 2 nœuds','b',120),Cc('c1',0,-8,'m = b − n + 1 = 2','g',172)],h:`<div class="eq"><b>m = b − n + 1</b> = 3 − 2 + 1 = <b>2</b> ✓ (on voit bien 2 fenêtres)</div><ul><li><b>Nodale :</b> n − 1 = <b>1</b> équation (on retire la masse)</li><li><b>Mailles :</b> m = <b>2</b> équations</li></ul>${goodH('<b>Règle d’or :</b> on choisit la méthode qui donne <b>le moins d’équations</b>.')}`}
  ]});
 
 /* ---------- 1.4 La loi des mailles : le tour du circuit ---------- */
@@ -713,7 +979,7 @@ LS({id:'kvl',title:'KVL : en faisant le tour d’une boucle, ce qu’on monte = 
  {t:'Je pars du bas à gauche et je monte',ov:[...HLs('vert0'),Cc('m0',-112,0,'+ 12 V','g',74),Cc('c0',0,0,'total : +12 V','b',130)],h:`<p>Je traverse la source <b>du − vers le +</b> : je <b class="g">monte</b> de 12 V.</p><div class="eq">total = <b>+12 V</b></div>`},
  {t:'Je passe dans la résistance de 2 Ω',ov:[...HLs('top0'),Cc('h0',0,-46,'− 2×2 = − 4 V','chip',120),Cc('c0',0,0,'total : 12 − 4 = 8 V','b',160)],h:`<p>Le courant (2 A) traverse la résistance : la tension <b class="r">descend</b> de R·i = 2 × 2 = <b>4 V</b>.</p><div class="eq">total = 12 − 4 = <b>8 V</b></div>`},
  {t:'Je descends dans la résistance de 4 Ω',ov:[...HLs('vert1'),Cc('m1',112,0,'− 4×2 = − 8 V','chip',120),Cc('c0',0,0,'total : 8 − 8 = 0 V','b',150)],h:`<p>Même chose : je descends de 4 × 2 = <b>8 V</b>.</p><div class="eq">total = 8 − 8 = <b>0 V</b></div>`},
- {t:'Retour au départ : le compte est bon',ov:[Cc('c0',0,0,'12 = 4 + 8  ✔','g',130)],h:`<p>Je suis revenu à mon point de départ avec un total de <b>0 V</b>. Autrement dit :</p><div class="eq"><b>Σ montées = Σ descentes</b> &nbsp;⟹&nbsp; 12 = 2·i + 4·i</div><p>D’où <b>i = 12/6 = 2 A</b>.</p>${tipH('Aide-mémoire :','KVL = « je monte autant que je descends ». Dans la suite, une <b>source</b> qu’on traverse du − vers le + est une <b>montée</b> ; une <b>résistance</b> traversée dans le sens du courant est une <b>descente</b>.')}`}
+ {t:'Retour au départ : le compte est bon',ov:[Cc('c0',0,0,'12 = 4 + 8  ✓','g',130)],h:`<p>Je suis revenu à mon point de départ avec un total de <b>0 V</b>. Autrement dit :</p><div class="eq"><b>Σ montées = Σ descentes</b> &nbsp;⟹&nbsp; 12 = 2·i + 4·i</div><p>D’où <b>i = 12/6 = 2 A</b>.</p>${tipH('Aide-mémoire :','KVL = « je monte autant que je descends ». Dans la suite, une <b>source</b> qu’on traverse du − vers le + est une <b>montée</b> ; une <b>résistance</b> traversée dans le sens du courant est une <b>descente</b>.')}`}
  ]});
 
 /* ---------- 1.9 Théorie : nodale = KVL gratuite, mailles = KCL gratuite ---------- */
@@ -734,7 +1000,7 @@ LS({id:'power',title:'Bilan de puissance : puissance fournie = puissance consomm
  {t:'Les courants réels',ov:[FLs(true,1)],h:`<p>Regarde le courant dans chaque élément :</p><ul><li>V₁ et R₁ : <b>3 A</b></li><li>R₂ (4 Ω) : i₁ − i₂ = <b>1 A</b> vers le bas</li><li>R₃ et V₂ : <b>2 A</b></li></ul>`},
  {t:'La règle des signes',ov:[FLs(true,2)],h:`<p><b>Convention récepteur :</b> si le courant <b>entre par le +</b> d’un élément, sa puissance absorbée est <b>p = v·i</b>.</p><ul><li><b class="r">p &gt; 0</b> : l’élément <b>consomme</b></li><li><b class="g">p &lt; 0</b> : l’élément <b>fournit</b></li></ul><p>Une résistance consomme toujours : p = R·i² ≥ 0.</p>`},
  {t:'La puissance de chaque élément',ov:[FLs(false,3),PWs(3)],h:`<ul><li>V₁ : le courant <b>sort</b> par son + → elle fournit <b class="g">30 W</b> (10 × 3)</li><li>R₁ : 2 × 3² = <b>18 W</b></li><li>R₂ : 4 × 1² = <b>4 W</b></li><li>R₃ : 1 × 2² = <b>4 W</b></li><li>V₂ : le courant <b>entre</b> par son + → elle absorbe <b>4 W</b> (2 × 2)</li></ul>`},
- {t:'Le total fait zéro',ov:[FLs(false,4),PWs(4),Cc('m1',0,128,'fournie 30 W = consommée 18 + 4 + 4 + 4','g',330,4)],h:`<div class="eq">−30 + 18 + 4 + 4 + 4 = <b>0</b> ✔</div>${goodH('<b>La somme des puissances absorbées est toujours nulle.</b> Si tu ne trouves pas 0, il y a une erreur de signe ou de calcul quelque part.')}${tipH('En interro :','ce bilan prend 1 minute et rapporte des points de « vérification ».')}`}
+ {t:'Le total fait zéro',ov:[FLs(false,4),PWs(4),Cc('m1',0,128,'fournie 30 W = consommée 18 + 4 + 4 + 4','g',330,4)],h:`<div class="eq">−30 + 18 + 4 + 4 + 4 = <b>0</b> ✓</div>${goodH('<b>La somme des puissances absorbées est toujours nulle.</b> Si tu ne trouves pas 0, il y a une erreur de signe ou de calcul quelque part.')}${tipH('En interro :','ce bilan prend 1 minute et rapporte des points de « vérification ».')}`}
  ]});
 
 /* ---------- 2.2 Pièges de l’analyse nodale ---------- */
@@ -768,7 +1034,7 @@ LS({id:'n2',title:'Nodale avec une source de tension reliée à la masse',
  {t:'KCL au nœud 2',ov:[Hh('t1',{r:9}),Cc('h0',0,42,'(v₂ − 12)/3','chip',104),Cc('m1',-76,10,'v₂/4','chip',66),Cc('h1',0,42,'(v₂ − v₃)/2','chip',104)],h:`<p>Trois résistances sortent du nœud 2 :</p>${eqH(`${F("v₂ − 12","3")} + ${F("v₂","4")} + ${F("v₂ − v₃","2")} = 0`)}<p>Multiplie par 12 :</p>${eqH('4(v₂ − 12) + 3v₂ + 6(v₂ − v₃) = 0 ⟹ <b>13v₂ − 6v₃ = 48</b>')}`},
  {t:'KCL au nœud 3',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₃ − v₂)/2','chip',104),Cc('m2',-76,10,'v₃/2','chip',66),Cc('m3',-98,10,'entre : 2 A','chipg',104)],h:`<p>La flèche de la source de 2 A <b>pointe vers</b> le nœud 3 : elle <b class="g">injecte</b> 2 A.</p>${eqH(`${F("v₃ − v₂","2")} + ${F("v₃","2")} = 2 ⟹ <b>−v₂ + 2v₃ = 4</b>`)}`},
  {t:'Je résous',h:`<p>De l’équation du nœud 3 : <b>v₂ = 2v₃ − 4</b>. Je remplace dans celle du nœud 2 :</p>${eqH('13(2v₃ − 4) − 6v₃ = 48 ⟹ 20v₃ = 100')}${goodH('<b>v₃ = 5 V</b> et <b>v₂ = 2×5 − 4 = 6 V</b>')}`},
- {t:'Vérification et bonus',ov:[FLs(true,5)],h:`<p>Regarde les courants :</p><ul><li>nœud 2 : entre 2 A (venant du nœud 1), sort 1,5 A + 0,5 A ✔</li><li>nœud 3 : entre 0,5 A + 2 A, sort 2,5 A ✔</li></ul>${goodH('<b>Bonus :</b> le courant dans la source de 12 V se calcule <b>à la fin</b> : c’est celui de la résistance de 3 Ω, (12 − 6)/3 = <b>2 A</b>.')}`}
+ {t:'Vérification et bonus',ov:[FLs(true,5)],h:`<p>Regarde les courants :</p><ul><li>nœud 2 : entre 2 A (venant du nœud 1), sort 1,5 A + 0,5 A ✓</li><li>nœud 3 : entre 0,5 A + 2 A, sort 2,5 A ✓</li></ul>${goodH('<b>Bonus :</b> le courant dans la source de 12 V se calcule <b>à la fin</b> : c’est celui de la résistance de 3 Ω, (12 − 6)/3 = <b>2 A</b>.')}`}
  ]});
 
 /* ---------- 5.1 Source de courant dans une seule maille ---------- */
@@ -791,7 +1057,7 @@ LS({id:'n4',title:'Nodale avec une source de courant dépendante',
  {t:'Équation de contrôle',ov:[...HLs('rx')],h:`<p>Il faut exprimer <b>iₓ</b> avec les inconnues (v₁, v₂) :</p>${eqH(`i<sub>x</sub> = ${F("v₁ − v₂","3")}`)}${warnH('Piège :','oublier cette équation → une inconnue de trop, le système est impossible à résoudre.')}`},
  {t:'KCL au nœud 2 (avec la source dépendante)',ov:[Hh('t2',{r:9}),Cc('m3',-100,-40,'entre : 2·iₓ','chipg',130)],h:`<p>La source dépendante <b>injecte</b> 2·iₓ dans le nœud 2 :</p>${eqH(`${F("v₂ − v₁","3")} + ${F("v₂","2")} = 2·i<sub>x</sub> = 2·${F("v₁ − v₂","3")}`)}<p>Multiplie par 6 :</p>${eqH('2(v₂ − v₁) + 3v₂ = 4(v₁ − v₂) ⟹ 9v₂ = 6v₁ ⟹ <b>v₂ = ⅔·v₁</b> &nbsp;(E2)')}`},
  {t:'Je résous',h:`<p>E2 dans E1 : 2v₁ − ⅔v₁ = 12, donc ⁴⁄₃·v₁ = 12.</p>${goodH('<b>v₁ = 9 V</b>, <b>v₂ = 6 V</b>, <b>iₓ = (9 − 6)/3 = 1 A</b>')}`},
- {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>nœud 1 : 9/3 + 3/3 = 3 + 1 = <b>4 ✔</b></li><li>nœud 2 : (6 − 9)/3 + 6/2 = −1 + 3 = <b>2 = 2·iₓ ✔</b></li></ul>`}
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>nœud 1 : 9/3 + 3/3 = 3 + 1 = <b>4 ✓</b></li><li>nœud 2 : (6 − 9)/3 + 6/2 = −1 + 3 = <b>2 = 2·iₓ ✓</b></li></ul>`}
  ]});
 
 /* ---------- 6.2 Sources dépendantes : mailles ---------- */
@@ -803,7 +1069,7 @@ LS({id:'m4',title:'Mailles avec une source de tension dépendante',
  {t:'Équation de contrôle',ov:[...HLs('top0'),LPs(0,'#1F4E79',3),Cc('h0',0,-46,'iₓ = i₁','chipb',90)],h:`${eqH('i<sub>x</sub> = i₁')}<p>Le courant de la branche de 2 Ω de gauche est le courant de la maille 1, car elle n’appartient qu’à cette maille.</p>`},
  {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.2),MLs(1,'i₂'),Cc('t2',-60,-58,'descente : −2·iₓ','chip',136)],h:`<p>Sur le côté droit on <b>descend</b> du + vers le − dans la source dépendante : c’est une <b class="r">descente de 2·iₓ</b>.</p>${eqH('(6 + 2)·i₂ − 6·i₁ = −2·i<sub>x</sub> = −2·i₁ ⟹ −4i₁ + 8i₂ = 0 ⟹ <b>i₁ = 2·i₂</b> &nbsp;(E2)')}`},
  {t:'Je résous',h:`<p>E2 dans E1 : 8·(2i₂) − 6i₂ = 10, donc 10·i₂ = 10.</p>${goodH('<b>i₂ = 1 A</b>, <b>i₁ = 2 A</b>, et la source dépendante vaut 2·iₓ = <b>4 V</b>')}`},
- {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>E1 : 8×2 − 6×1 = <b>10 ✔</b></li><li>maille 2 : 6(1 − 2) + 2×1 + 4 = <b>0 ✔</b></li></ul>`}
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>E1 : 8×2 − 6×1 = <b>10 ✓</b></li><li>maille 2 : 6(1 − 2) + 2×1 + 4 = <b>0 ✓</b></li></ul>`}
  ]});
 
 /* ---------- 7.1 Inspection nodale ---------- */
@@ -815,7 +1081,7 @@ LS({id:'inspn',title:'Inspection nodale : on écrit G·v = i directement',
  {t:'La diagonale : on ADDITIONNE',ov:[Hh('t1',{r:9}),...HLs('vert1','top1'),Cc('t1',-80,58,'G₁₁ = ¼ + ¼ = ½','g',150)],h:`<p><b>G₁₁</b> = somme des conductances <b>reliées au nœud 1</b> : la résistance de 4 Ω vers la masse et celle de 4 Ω vers le nœud 2.</p>${eqH('G₁₁ = ¼ + ¼ = ½')}<p>De même <b>G₂₂</b> = ¼ + ½ + ¼ = <b>1</b> et <b>G₃₃</b> = ¼ + ¼ = <b>½</b>.</p>${tipH('Diagonale :','« tout ce qui touche mon nœud, en <b>+</b> ».')}`},
  {t:'Hors diagonale : MOINS la conductance partagée',ov:[...HLs('top1'),...HLs('top2'),Cc('h1',0,-46,'G₁₂ = − ¼','chip',100),Cc('h2',0,-46,'G₂₃ = − ¼','chip',100)],h:`<p><b>G₁₂</b> = − (conductance entre les nœuds 1 et 2) = <b>− ¼</b>. De même <b>G₂₃ = − ¼</b>.</p><p>Pas de résistance directe entre 1 et 3 : <b>G₁₃ = 0</b>.</p>${tipH('Contrôle gratuit :','la matrice est <b>symétrique</b> : G₁₂ = G₂₁.')}`},
  {t:'Le vecteur des courants injectés',ov:[Cc('m0',100,-42,'injecte 2 A dans 1','chipg',150),Cc('m4',-100,-42,'injecte 1 A dans 3','chipg',150)],h:`<p><b>i<sub>k</sub></b> = somme des courants des sources qui <b>entrent</b> dans le nœud k (« − » s’ils sortent) : nœud 1 : <b>+2</b> ; nœud 2 : <b>0</b> ; nœud 3 : <b>+1</b>.</p>${eqH(`${mat([['½','−¼','0'],['−¼','1','−¼'],['0','−¼','½']])} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['2'],['0'],['1']])}`)}<p>On multiplie par 4 pour enlever les fractions :</p>${eqH(`${mat(GM)} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['8'],['0'],['4']])}`)}`},
- {t:'Je résous (Cramer)',h:`<p>Δ = 2·4·2 − 2·1 − 2·1 = 16 − 2 − 2 = <b>12</b> (voir « Cramer et Sarrus »).</p>${eqH('Δ₁ = 60 ; Δ₂ = 24 ; Δ₃ = 36')}${goodH('<b>v₁ = 60/12 = 5 V</b> ; <b>v₂ = 24/12 = 2 V</b> ; <b>v₃ = 36/12 = 3 V</b>')}<p>Vérification (3ᵉ ligne) : −v₂ + 2v₃ = −2 + 6 = 4 ✔</p>`},
+ {t:'Je résous (Cramer)',h:`<p>Δ = 2·4·2 − 2·1 − 2·1 = 16 − 2 − 2 = <b>12</b> (voir « Cramer et Sarrus »).</p>${eqH('Δ₁ = 60 ; Δ₂ = 24 ; Δ₃ = 36')}${goodH('<b>v₁ = 60/12 = 5 V</b> ; <b>v₂ = 24/12 = 2 V</b> ; <b>v₃ = 36/12 = 3 V</b>')}<p>Vérification (3ᵉ ligne) : −v₂ + 2v₃ = −2 + 6 = 4 ✓</p>`},
  {t:'Les courants réels',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<p>Regarde les courants circuler : v₁ = 5 V, v₂ = 2 V, v₃ = 3 V. Du nœud 1 vers le nœud 2 : (5 − 2)/4 = <b>0,75 A</b>. Du nœud 3 vers le nœud 2 : (3 − 2)/4 = 0,25 A.</p>`}
  ]});
 
@@ -827,7 +1093,7 @@ LS({id:'inspm',title:'Inspection des mailles : on écrit R·i = v directement',
  {t:'La diagonale : on ADDITIONNE',ov:[LPs(0,'#1F4E79',3),...HLs('top0','vert1'),MLs(0,'M₁'),Cc('t0',100,-58,'R₁₁ = 2 + 2 = 4','g',150)],h:`<p><b>R₁₁</b> = somme des résistances <b>de la maille 1</b> : 2 Ω (haut) + 2 Ω (partagée) = <b>4</b>.</p><p><b>R₂₂</b> = 3 + 2 + 2 = <b>7</b> ; <b>R₃₃</b> = 2 + 2 = <b>4</b>.</p>${tipH('Diagonale :','« toutes les résistances autour de ma maille, en <b>+</b> ».')}`},
  {t:'Hors diagonale : MOINS la résistance partagée',ov:[...HLs('vert1'),...HLs('vert2'),Cc('m1',70,40,'R₁₂ = − 2','chip',100),Cc('m2',70,40,'R₂₃ = − 2','chip',100)],h:`<p><b>R₁₂</b> = − (résistance partagée entre les mailles 1 et 2) = <b>− 2</b>. <b>R₂₃ = − 2</b>. <b>R₁₃ = 0</b> (aucune résistance commune).</p>${tipH('Contrôle :','la matrice est symétrique : R₁₂ = R₂₁.')}`},
  {t:'Le vecteur des tensions (attention aux polarités !)',ov:[Cc('m0',92,-42,'montée : +12','chipg',112),Cc('m3',-92,-42,'montée : +8','chipg',104)],h:`<p><b>v<sub>k</sub></b> = somme des <b>montées</b> − somme des <b>descentes</b> en tournant en sens horaire.</p><ul><li>maille 1 : la source de 12 V (− vers +) → <b class="g">+12</b></li><li>maille 2 : aucune source → <b>0</b></li><li>maille 3 : la source de 8 V a son <b>+ en bas</b> ; en descendant côté droit, on entre par le − → <b class="g">montée : +8</b></li></ul>`},
- {t:'La matrice et sa résolution',h:`${eqH(`${mat([['4','−2','0'],['−2','7','−2'],['0','−2','4']])} ${mat([['i₁'],['i₂'],['i₃']])} = ${mat([['12'],['0'],['8']])}`)}<p>Δ = 4·7·4 − 4·(−2)² − 4·(−2)² = 112 − 16 − 16 = <b>80</b> ; Δ₁ = 320 ; Δ₂ = 160 ; Δ₃ = 240.</p>${goodH('<b>i₁ = 4 A</b> ; <b>i₂ = 2 A</b> ; <b>i₃ = 3 A</b>')}<p>Vérification (1ʳᵉ ligne) : 4·4 − 2·2 = 12 ✔</p>`},
+ {t:'La matrice et sa résolution',h:`${eqH(`${mat([['4','−2','0'],['−2','7','−2'],['0','−2','4']])} ${mat([['i₁'],['i₂'],['i₃']])} = ${mat([['12'],['0'],['8']])}`)}<p>Δ = 4·7·4 − 4·(−2)² − 4·(−2)² = 112 − 16 − 16 = <b>80</b> ; Δ₁ = 320 ; Δ₂ = 160 ; Δ₃ = 240.</p>${goodH('<b>i₁ = 4 A</b> ; <b>i₂ = 2 A</b> ; <b>i₃ = 3 A</b>')}<p>Vérification (1ʳᵉ ligne) : 4·4 − 2·2 = 12 ✓</p>`},
  {t:'Les courants réels',ov:[FLs(true,5)],h:`<p>Courant dans les résistances partagées : i₁ − i₂ = <b>2 A</b> (↓) et i₂ − i₃ = <b>−1 A</b> (donc 1 A vers le bas pour la maille 3 qui domine).</p>`}
  ]});
 
@@ -907,14 +1173,14 @@ SCENES.push({id:'cramer',title:'Résoudre un système 2×2 : la règle de Cramer
   text(120,170,'diagonale ↘ (+)','term g','1');text(660,170,'diagonale ↙ (−)','term r','1');
   Mtx(390,170,[['16','−2'],['4','−3']],'2',['o','']);text(390,254,'1ʳᵉ colonne remplacée par le second membre (16 ; 4)','cap','2');text(390,292,'Δ₁ = 16×(−3) − (−2)×4 = −48 + 8 = −40','term','2');
   Mtx(390,170,[['3','16'],['2','4']],'3',['','o']);text(390,254,'2ᵉ colonne remplacée par le second membre (16 ; 4)','cap','3');text(390,292,'Δ₂ = 3×4 − 16×2 = 12 − 32 = −20','term','3');
-  text(390,100,'v₁ = Δ₁ / Δ = −40 / −5 = 8','term big','4');text(390,160,'v₂ = Δ₂ / Δ = −20 / −5 = 4','term big','4');text(390,240,'Vérification : 3×8 − 2×4 = 16 ✔','term g','4');
+  text(390,100,'v₁ = Δ₁ / Δ = −40 / −5 = 8','term big','4');text(390,160,'v₂ = Δ₂ / Δ = −20 / −5 = 4','term big','4');text(390,240,'Vérification : 3×8 − 2×4 = 16 ✓','term g','4');
  },
  steps:[
  {t:'Le système (issu de l’exemple 1)',h:`<p>Les deux méthodes mènent toujours à un petit système. Par exemple :</p>${eqH('3v₁ − 2v₂ = 16<br>2v₁ − 3v₂ = 4')}${tipH('D’abord :','si une équation a des fractions, <b>multiplie toute l’équation</b> par le dénominateur commun, puis range les inconnues dans le même ordre, nombres à droite.')}`},
  {t:'Le déterminant Δ du système',h:`<p>On prend la matrice des coefficients et on fait : <b>diagonale ↘ moins diagonale ↙</b>.</p>${eqH('Δ = (3)(−3) − (−2)(2) = <b>−5</b>')}${warnH('Piège :','si Δ = 0, relis tes équations : c’est presque toujours une erreur de signe.')}`},
  {t:'Δ₁ : on remplace la colonne de v₁',h:`<p>Pour trouver v₁, on remplace la <b class="o">1ʳᵉ colonne</b> par le second membre (16 ; 4), puis on refait diagonale ↘ − diagonale ↙.</p>${eqH('Δ₁ = (16)(−3) − (−2)(4) = <b>−40</b>')}`},
  {t:'Δ₂ : on remplace la colonne de v₂',h:`<p>Pour v₂, on remplace la <b class="o">2ᵉ colonne</b> par le second membre.</p>${eqH('Δ₂ = (3)(4) − (16)(2) = <b>−20</b>')}`},
- {t:'La solution',h:`${eqH('v₁ = Δ₁/Δ = <b>8</b> &nbsp; ; &nbsp; v₂ = Δ₂/Δ = <b>4</b>')}${goodH('<b>Toujours vérifier</b> en remplaçant dans une équation : 3×8 − 2×4 = 24 − 8 = 16 ✔')}${tipH('Aide-mémoire :','« <b>Δ en bas, Δₖ en haut</b> » : vₖ = Δₖ/Δ. Et le numéro de la colonne remplacée = le numéro de l’inconnue.')}`}
+ {t:'La solution',h:`${eqH('v₁ = Δ₁/Δ = <b>8</b> &nbsp; ; &nbsp; v₂ = Δ₂/Δ = <b>4</b>')}${goodH('<b>Toujours vérifier</b> en remplaçant dans une équation : 3×8 − 2×4 = 24 − 8 = 16 ✓')}${tipH('Aide-mémoire :','« <b>Δ en bas, Δₖ en haut</b> » : vₖ = Δₖ/Δ. Et le numéro de la colonne remplacée = le numéro de l’inconnue.')}`}
  ]});
 
 /* ---------- 1.7 bis Sarrus 3×3 ---------- */
@@ -957,7 +1223,7 @@ LS({id:'e1',title:'Exercice 1 · Nodale · sources de courant',
  {t:'KCL au nœud 1',ov:[Hh('t1',{r:9}),Cc('m0',100,-42,'entre : 3 A','chipg',112),Cc('m1',-76,10,'v₁/6','chip',66),Cc('h1',0,42,'(v₁ − v₂)/4','chip',104)],h:`<p>3 A <b>entrent</b> dans le nœud 1. Ça <b>sort</b> par la 6 Ω (vers la masse) et la 4 Ω (vers v₂).</p>${eqH(`3 = ${F("v₁","6")} + ${F("v₁ − v₂","4")}`)}<p>× 12 : <b>5v₁ − 3v₂ = 36</b> &nbsp;(E1)</p>`},
  {t:'KCL au nœud 2',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₂ − v₁)/4','chip',104),Cc('m2',-76,10,'v₂/6','chip',66),Cc('m3',-100,-42,'sort : 1 A','chip',104)],h:`<p>Le courant venant du nœud 1 entre par la 4 Ω ; il sort par la 6 Ω et par la source de 1 A (flèche vers le bas, donc <b>qui sort</b>).</p>${eqH(`${F("v₂ − v₁","4")} + ${F("v₂","6")} + 1 = 0`)}<p>× 12 : 3(v₂ − v₁) + 2v₂ + 12 = 0 ⟹ <b>3v₁ − 5v₂ = 12</b> &nbsp;(E2)</p>`},
  {t:'Je résous',h:`<p>E1 × 5 : 25v₁ − 15v₂ = 180. E2 × 3 : 9v₁ − 15v₂ = 36. On soustrait : 16v₁ = 144.</p>${SOL('<b>v₁ = 9 V</b> &nbsp; ; &nbsp; <b>v₂ = 3 V</b>')}${eqH('i<sub>4Ω</sub> = (v₁ − v₂)/4 = 6/4 = <b>1,5 A</b> (de gauche à droite)')}`},
- {t:'Vérification',ov:[NVs(['t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 9/6 + 1,5 = 1,5 + 1,5 = <b>3 ✔</b></li><li>nœud 2 : 1,5 = 3/6 + 1 = 0,5 + 1 = <b>1,5 ✔</b></li></ul>`}
+ {t:'Vérification',ov:[NVs(['t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 9/6 + 1,5 = 1,5 + 1,5 = <b>3 ✓</b></li><li>nœud 2 : 1,5 = 3/6 + 1 = 0,5 + 1 = <b>1,5 ✓</b></li></ul>`}
  ]});
 
 /* ---- E2 : mailles, deux sources de tension ---- */
@@ -969,7 +1235,7 @@ LS({id:'e2',title:'Exercice 2 · Mailles · deux sources de tension',
  {t:'KVL de la maille 1',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),Cc('t0',60,-58,'montée : +10','chipg',112)],h:`<p>Source de gauche : on entre par le − et on sort par le + → <b class="g">montée +10</b>. Résistances : 2 Ω (haut) + 2 Ω (partagée).</p>${eqH('(2 + 2)·i₁ − 2·i₂ = 10 ⟹ <b>4i₁ − 2i₂ = 10</b>')}`},
  {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.2),MLs(1,'i₂'),...HLs('vert1'),Cc('t2',-60,-58,'descente : −10','chip',116)],h:`<p>Source de droite : on <b>descend</b> du + vers le − → <b class="r">descente −10</b>. Résistances : 4 Ω (haut) + 2 Ω (partagée).</p>${eqH('(4 + 2)·i₂ − 2·i₁ = −10 ⟹ <b>−2i₁ + 6i₂ = −10</b>')}`},
  {t:'Je résous',h:`<p>E1 × 3 : 12i₁ − 6i₂ = 30. On ajoute à E2 × 1 (−2i₁ + 6i₂ = −10) : 10i₁ = 20.</p>${SOL('<b>i₁ = 2 A</b> &nbsp; ; &nbsp; <b>i₂ = −1 A</b>')}<p>i₂ négatif = la maille 2 tourne en réalité dans le sens <b>antihoraire</b>.</p>`},
- {t:'Vérification',ov:[FLs(true,4)],h:`<p>Courant dans la résistance partagée : i₁ − i₂ = 2 − (−1) = <b>3 A</b>.</p><ul><li>maille 1 : 10 = 2·2 + 2·3 = <b>10 ✔</b></li><li>maille 2 : 10 = 4·1 + 2·3 = <b>10 ✔</b></li></ul>`}
+ {t:'Vérification',ov:[FLs(true,4)],h:`<p>Courant dans la résistance partagée : i₁ − i₂ = 2 − (−1) = <b>3 A</b>.</p><ul><li>maille 1 : 10 = 2·2 + 2·3 = <b>10 ✓</b></li><li>maille 2 : 10 = 4·1 + 2·3 = <b>10 ✓</b></li></ul>`}
  ]});
 
 /* ---- E3 : nodale, source de tension à la masse ---- */
@@ -981,7 +1247,7 @@ LS({id:'e3',title:'Exercice 3 · Nodale · source de tension reliée à la masse
  {t:'KCL au nœud 2',ov:[Hh('t1',{r:9}),Cc('h0',0,42,'(v₂ − 12)/3','chip',104),Cc('m1',-76,10,'v₂/6','chip',66),Cc('h1',0,42,'(v₂ − v₃)/4','chip',104)],h:`${eqH(`${F("v₂ − 12","3")} + ${F("v₂","6")} + ${F("v₂ − v₃","4")} = 0`)}<p>× 12 : 4(v₂ − 12) + 2v₂ + 3(v₂ − v₃) = 0 ⟹ <b>9v₂ − 3v₃ = 48</b>, soit <b>3v₂ − v₃ = 16</b> &nbsp;(E1)</p>`},
  {t:'KCL au nœud 3',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₃ − v₂)/4','chip',104),Cc('m2',-76,10,'v₃/2','chip',66),Cc('m3',-100,-42,'entre : 2 A','chipg',104)],h:`<p>La source de 2 A <b>entre</b> dans le nœud 3 (la flèche pointe vers lui).</p>${eqH(`${F("v₃ − v₂","4")} + ${F("v₃","2")} = 2`)}<p>× 4 : v₃ − v₂ + 2v₃ = 8 ⟹ <b>−v₂ + 3v₃ = 8</b> &nbsp;(E2)</p>`},
  {t:'Je résous',h:`<p>De E1 : v₃ = 3v₂ − 16. Dans E2 : −v₂ + 9v₂ − 48 = 8, donc 8v₂ = 56.</p>${SOL('<b>v₂ = 7 V</b> &nbsp; ; &nbsp; <b>v₃ = 5 V</b>')}${eqH('i<sub>3Ω</sub> = (12 − 7)/3 = <b>5/3 ≈ 1,67 A</b> (de gauche à droite)')}`},
- {t:'Vérification',ov:[NVs(['t0','t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 2 : entre 5/3 ≈ 1,67 A ; sort 7/6 + 2/4 = 1,17 + 0,5 = 1,67 ✔</li><li>nœud 3 : entre 0,5 + 2 = 2,5 ; sort 5/2 = 2,5 ✔</li></ul>`}
+ {t:'Vérification',ov:[NVs(['t0','t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 2 : entre 5/3 ≈ 1,67 A ; sort 7/6 + 2/4 = 1,17 + 0,5 = 1,67 ✓</li><li>nœud 3 : entre 0,5 + 2 = 2,5 ; sort 5/2 = 2,5 ✓</li></ul>`}
  ]});
 
 /* ---- E4 : supernœud ---- */
@@ -994,7 +1260,7 @@ LS({id:'e4',title:'Exercice 4 · Supernœud · source de tension flottante',
  {t:'Équation 2 : la KCL de la boîte',ov:[BXs(1,2,undefined,'supernœud'),Cc('m0',100,-42,'entre : 4 A','chipg',112),Cc('m1',-76,10,'v₁/4','chip',66),Cc('m2',76,10,'v₂/4','chip',66),Cc('h2',0,42,'(v₂ − v₃)/2','chip',104)],h:`<p>Je compte ce qui entre et sort de <b>toute la boîte</b> (la source est à l’intérieur, on l’ignore) :</p>${eqH(`4 = ${F("v₁","4")} + ${F("v₂","4")} + ${F("v₂ − v₃","2")}`)}<p>× 4 : 16 = v₁ + v₂ + 2v₂ − 2v₃ ⟹ <b>v₁ + 3v₂ − 2v₃ = 16</b> &nbsp;(E2)</p>`},
  {t:'Équation 3 : le nœud 3 (normal)',ov:[Hh('t3',{r:9}),Cc('h2',0,42,'(v₃ − v₂)/2','chip',104),Cc('m3',-76,10,'v₃/3','chip',66)],h:`${eqH(`${F("v₃ − v₂","2")} + ${F("v₃","3")} = 0`)}<p>× 6 : 3v₃ − 3v₂ + 2v₃ = 0 ⟹ <b>−3v₂ + 5v₃ = 0</b>, soit <b>v₃ = 0,6·v₂</b> &nbsp;(E3)</p>${warnH('Piège :','3 inconnues ⟹ 3 équations (la masse seule est exclue).')}`},
  {t:'Je résous',h:`<p>E1 : v₁ = v₂ + 2. Dans E2 : v₂ + 2 + 3v₂ − 2(0,6v₂) = 16, soit 2,8v₂ = 14.</p>${SOL('<b>v₂ = 5 V</b>, &nbsp; <b>v₁ = 7 V</b>, &nbsp; <b>v₃ = 3 V</b>')}`},
- {t:'Vérification',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<ul><li>E1 : 7 − 5 = <b>2 ✔</b></li><li>E2 : 7/4 + 5/4 + 2/2 = 1,75 + 1,25 + 1 = <b>4 ✔</b></li><li>E3 : (3 − 5)/2 + 3/3 = −1 + 1 = <b>0 ✔</b></li></ul>`}
+ {t:'Vérification',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<ul><li>E1 : 7 − 5 = <b>2 ✓</b></li><li>E2 : 7/4 + 5/4 + 2/2 = 1,75 + 1,25 + 1 = <b>4 ✓</b></li><li>E3 : (3 − 5)/2 + 3/3 = −1 + 1 = <b>0 ✓</b></li></ul>`}
  ]});
 
 /* ---- E5 : mailles, source de courant sur le bord ---- */
@@ -1006,7 +1272,7 @@ LS({id:'e5',title:'Exercice 5 · Mailles · source de courant sur le bord',
  {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.4),MLs(1,'i₂')],h:`<p>Résistances : 3 Ω (haut) + 1 Ω (partagée avec M₁) + 1 Ω (partagée avec M₃) = 5. Pas de source dans la maille 2.</p>${eqH('5·i₂ − 1·i₁ − 1·i₃ = 0 ⟹ <b>5i₂ − i₃ = 2</b> &nbsp;(E1)')}`},
  {t:'KVL de la maille 3',ov:[LPs(2,'#2E7D32',2.4),MLs(2,'i₃'),Cc('t3',-60,-58,'montée : +8','chipg',100)],h:`<p>La source de 8 V a son + en <b>bas</b> : en descendant à droite, on entre par le − et on sort par le + → <b class="g">montée +8</b>. Résistances : 2 Ω (haut) + 1 Ω (partagée).</p>${eqH('(2 + 1)·i₃ − 1·i₂ = 8 ⟹ <b>−i₂ + 3i₃ = 8</b> &nbsp;(E2)')}`},
  {t:'Je résous',h:`<p>E1 : i₃ = 5i₂ − 2. Dans E2 : −i₂ + 15i₂ − 6 = 8, donc 14i₂ = 14.</p>${SOL('<b>i₂ = 1 A</b> &nbsp; ; &nbsp; <b>i₃ = 3 A</b> &nbsp; ; &nbsp; i₁ = 2 A')}`},
- {t:'La tension de la source de courant',ov:[FLs(true,5),Cc('m0',100,40,'v = 5 V','chip',90,5)],h:`<p>On la calcule avec la maille 1 :</p>${eqH('v = 2×2 + 1×(2 − 1) = 4 + 1 = <b>5 V</b> (+ en haut)')}${tipH('Vérification :','maille 2 : 5×1 − 2 − 3 = 0 ✔ ; maille 3 : 3×3 − 1 = 8 ✔.')}`}
+ {t:'La tension de la source de courant',ov:[FLs(true,5),Cc('m0',100,40,'v = 5 V','chip',90,5)],h:`<p>On la calcule avec la maille 1 :</p>${eqH('v = 2×2 + 1×(2 − 1) = 4 + 1 = <b>5 V</b> (+ en haut)')}${tipH('Vérification :','maille 2 : 5×1 − 2 − 3 = 0 ✓ ; maille 3 : 3×3 − 1 = 8 ✓.')}`}
  ]});
 
 /* ---- E6 : supermaille ---- */
@@ -1018,7 +1284,7 @@ LS({id:'e6',title:'Exercice 6 · Supermaille · source de courant partagée',
  {t:'Équation 1 : la flèche de la source',ov:[LPs(0,'#1F4E79',3),LPs(1,'#D35400',2.4),MLs(0,'i₁'),MLs(1,'i₂'),Cc('t1',0,-58,'i₂ − i₁ = 4 A ↑','chipg',130)],h:`<p>Dans la branche du milieu, i₂ monte, i₁ descend. La source impose 4 A vers le <b>haut</b> :</p>${eqH('i₂ − i₁ = 4 &nbsp;(E1)')}`},
  {t:'Équation 2 : la KVL du contour extérieur',ov:[SBXs(0,2,undefined,'supermaille'),Cc('t0',60,-58,'montée : +12','chipg',112)],h:`<p>On fait le tour du grand contour (en évitant la branche de la source). Montée de 12 V. Sur ce contour, <b>i₁</b> traverse la 3 Ω, et <b>i₂</b> traverse la 1 Ω, la 2 Ω de droite et la 2 Ω du bas.</p>${eqH('12 = 3·i₁ + (1 + 2 + 2)·i₂ ⟹ <b>3i₁ + 5i₂ = 12</b> &nbsp;(E2)')}`},
  {t:'Je résous',h:`<p>E1 : i₂ = i₁ + 4. Dans E2 : 3i₁ + 5i₁ + 20 = 12, donc 8i₁ = −8.</p>${SOL('<b>i₁ = −1 A</b> &nbsp; ; &nbsp; <b>i₂ = 3 A</b>')}`},
- {t:'La tension de la source de courant',ov:[FLs(true,5),Cc('m1',100,38,'v = 15 V','chip',90,5)],h:`<p>Avec la KVL de la maille 1 seule : 12 − 3·i₁ − v = 0.</p>${eqH('v = 12 − 3×(−1) = <b>15 V</b>')}${tipH('Vérification :','maille 2 : 15 = 1×3 + 2×3 + 2×3 = 15 ✔.')}`}
+ {t:'La tension de la source de courant',ov:[FLs(true,5),Cc('m1',100,38,'v = 15 V','chip',90,5)],h:`<p>Avec la KVL de la maille 1 seule : 12 − 3·i₁ − v = 0.</p>${eqH('v = 12 − 3×(−1) = <b>15 V</b>')}${tipH('Vérification :','maille 2 : 15 = 1×3 + 2×3 + 2×3 = 15 ✓.')}`}
  ]});
 
 /* ---- E7 : nodale + CCCS ---- */
@@ -1030,7 +1296,7 @@ LS({id:'e7',title:'Exercice 7 · Nodale · source de courant dépendante',
  {t:'Équation de contrôle',ov:[...HLs('rx')],h:`${eqH(`i<sub>x</sub> = ${F("v₁ − v₂","4")}`)}${warnH('Piège :','ne pas oublier cette équation : elle relie la source dépendante aux inconnues.')}`},
  {t:'KCL au nœud 2',ov:[Hh('t2',{r:9}),Cc('h1',0,42,'(v₂ − v₁)/4','chip',104),Cc('m2',-76,10,'v₂/2','chip',66),Cc('m3',-100,-42,'entre : 3·iₓ','chipg',120)],h:`<p>La source dépendante <b>injecte</b> 3·iₓ dans le nœud 2.</p>${eqH(`${F("v₂ − v₁","4")} + ${F("v₂","2")} = 3·${F("v₁ − v₂","4")}`)}<p>× 4 : v₂ − v₁ + 2v₂ = 3v₁ − 3v₂ ⟹ 6v₂ = 4v₁ ⟹ <b>v₂ = ⅔·v₁</b> &nbsp;(E2)</p>`},
  {t:'Je résous',h:`<p>E2 dans E1 : 2v₁ − ⅔v₁ = 16, donc ⁴⁄₃·v₁ = 16.</p>${SOL('<b>v₁ = 12 V</b> &nbsp; ; &nbsp; <b>v₂ = 8 V</b> &nbsp; ; &nbsp; <b>iₓ = (12 − 8)/4 = 1 A</b>')}`},
- {t:'Vérification',ov:[NVs(['t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 12/4 + 1 = 3 + 1 = <b>4 ✔</b></li><li>nœud 2 : −1 + 8/2 = 3 = 3·iₓ <b>✔</b></li></ul>`}
+ {t:'Vérification',ov:[NVs(['t1','t2'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 12/4 + 1 = 3 + 1 = <b>4 ✓</b></li><li>nœud 2 : −1 + 8/2 = 3 = 3·iₓ <b>✓</b></li></ul>`}
  ]});
 
 /* ---- E8 : mailles + CCVS ---- */
@@ -1042,7 +1308,7 @@ LS({id:'e8',title:'Exercice 8 · Mailles · source de tension dépendante',
  {t:'KVL de la maille 1',ov:[LPs(0,'#1F4E79',3),MLs(0,'i₁'),Cc('t0',60,-58,'montée : +24','chipg',112)],h:`${eqH('(4 + 6)·i₁ − 6·i₂ = 24 &nbsp;(E1)')}`},
  {t:'KVL de la maille 2',ov:[LPs(1,'#D35400',2.4),MLs(1,'i₂'),Cc('t2',-60,-58,'descente : −3·iₓ','chip',136)],h:`<p>À droite, on descend du + vers le − dans la source dépendante : <b class="r">descente de 3·iₓ</b>.</p>${eqH('(6 + 3)·i₂ − 6·i₁ = −3·i<sub>x</sub> = −3·i₁ ⟹ 9i₂ = 3i₁ ⟹ <b>i₁ = 3·i₂</b> &nbsp;(E2)')}`},
  {t:'Je résous',h:`<p>E2 dans E1 : 10·(3i₂) − 6i₂ = 24, donc 24i₂ = 24.</p>${SOL('<b>i₂ = 1 A</b> &nbsp; ; &nbsp; <b>i₁ = iₓ = 3 A</b> &nbsp; ; &nbsp; source dépendante = 3·3 = <b>9 V</b>')}`},
- {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>E1 : 10×3 − 6×1 = <b>24 ✔</b></li><li>maille 2 : 6×(1 − 3) + 3×1 + 9 = −12 + 3 + 9 = <b>0 ✔</b></li></ul>`}
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>E1 : 10×3 − 6×1 = <b>24 ✓</b></li><li>maille 2 : 6×(1 − 3) + 3×1 + 9 = −12 + 3 + 9 = <b>0 ✓</b></li></ul>`}
  ]});
 
 /* ---- E9 : inspection nodale 3×3 ---- */
@@ -1054,8 +1320,8 @@ LS({id:'e9',title:'Exercice 9 · Inspection nodale 3×3',
  {t:'La diagonale : on additionne',ov:[Hh('t1',{r:9}),Cc('t1',0,58,'G₁₁ = ¼ + ½ = ¾','g',150,2),Hh('t2',{r:9,to:3}),Hh('t3',{r:9,to:4})],h:`<ul><li><b>G₁₁</b> = 1/4 (vers masse) + 1/2 (vers v₂) = <b>¾</b></li><li><b>G₂₂</b> = 1/2 + 1/5 + 1/4 = <b>19/20</b></li><li><b>G₃₃</b> = 1/4 + 1/2 = <b>¾</b></li></ul>`},
  {t:'Hors diagonale : moins',ov:[...HLs('top1'),...HLs('top2'),Cc('h1',0,42,'G₁₂ = − ½','chip',100),Cc('h2',0,42,'G₂₃ = − ¼','chip',100)],h:`<p><b>G₁₂ = − 1/2</b>, <b>G₂₃ = − 1/4</b>, <b>G₁₃ = 0</b> (pas de résistance directe).</p>`},
  {t:'Le second membre',ov:[Cc('m0',100,-42,'entre : 2 A','chipg',112),Cc('m4',-100,-42,'entre : 4 A','chipg',112)],h:`${eqH(`${mat([['¾','−½','0'],['−½','19/20','−¼'],['0','−¼','¾']])} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['2'],['0'],['4']])}`)}<p>Je multiplie par 20 :</p>${eqH(`${mat([['15','−10','0'],['−10','19','−5'],['0','−5','15']])} ${mat([['v₁'],['v₂'],['v₃']])} = ${mat([['40'],['0'],['80']])}`)}`},
- {t:'Je résous (Cramer / Sarrus)',h:`${eqH('Δ = 15·(19·15 − 25) − (−10)·(−10·15 − 0) = 15·260 − 1500 = <b>2400</b>')}${eqH('Δ₁ = 14400 ; Δ₂ = 12000 ; Δ₃ = 16800')}${SOL('<b>v₁ = 6 V</b> &nbsp; ; &nbsp; <b>v₂ = 5 V</b> &nbsp; ; &nbsp; <b>v₃ = 7 V</b>')}<p>Vérification, ligne 2 : −60 + 95 − 35 = 0 ✔</p>`},
- {t:'Vérification par les courants',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 6/4 + (6 − 5)/2 = 1,5 + 0,5 = <b>2 ✔</b></li><li>nœud 3 : 7/2 + (7 − 5)/4 = 3,5 + 0,5 = <b>4 ✔</b></li></ul>`}
+ {t:'Je résous (Cramer / Sarrus)',h:`${eqH('Δ = 15·(19·15 − 25) − (−10)·(−10·15 − 0) = 15·260 − 1500 = <b>2400</b>')}${eqH('Δ₁ = 14400 ; Δ₂ = 12000 ; Δ₃ = 16800')}${SOL('<b>v₁ = 6 V</b> &nbsp; ; &nbsp; <b>v₂ = 5 V</b> &nbsp; ; &nbsp; <b>v₃ = 7 V</b>')}<p>Vérification, ligne 2 : −60 + 95 − 35 = 0 ✓</p>`},
+ {t:'Vérification par les courants',ov:[NVs(['t1','t2','t3'],5,14),FLs(true,5)],h:`<ul><li>nœud 1 : 6/4 + (6 − 5)/2 = 1,5 + 0,5 = <b>2 ✓</b></li><li>nœud 3 : 7/2 + (7 − 5)/4 = 3,5 + 0,5 = <b>4 ✓</b></li></ul>`}
  ]});
 
 /* ---- E10 : inspection mailles 3×3 ---- */
@@ -1067,12 +1333,12 @@ LS({id:'e10',title:'Exercice 10 · Inspection des mailles 3×3',
  {t:'Hors diagonale : moins',ov:[...HLs('vert1'),...HLs('vert2')],h:`<p><b>R₁₂ = − 4</b> (résistance partagée M₁/M₂), <b>R₂₃ = − 2</b> (partagée M₂/M₃), <b>R₁₃ = 0</b>.</p>`},
  {t:'Le second membre',ov:[Cc('t0',60,-58,'montée : +10','chipg',112),Cc('t3',-60,-58,'montée : +12','chipg',112)],h:`<p>Source de 10 V : <b>+10</b>. Source de 12 V (+ en bas) : <b>+12</b> (montée). Maille 2 : rien (0).</p>${eqH(`${mat([['6','−4','0'],['−4','10','−2'],['0','−2','4']])} ${mat([['i₁'],['i₂'],['i₃']])} = ${mat([['10'],['0'],['12']])}`)}`},
  {t:'Je résous',h:`${eqH('Δ = 6·(40 − 4) − (−4)·(−16 − 0) = 216 − 64 = <b>152</b>')}${eqH('Δ₁ = 456 ; Δ₂ = 304 ; Δ₃ = 608')}${SOL('<b>i₁ = 3 A</b> &nbsp; ; &nbsp; <b>i₂ = 2 A</b> &nbsp; ; &nbsp; <b>i₃ = 4 A</b>')}`},
- {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>ligne 1 : 6×3 − 4×2 = <b>10 ✔</b></li><li>ligne 2 : −4×3 + 10×2 − 2×4 = <b>0 ✔</b></li><li>ligne 3 : −2×2 + 4×4 = <b>12 ✔</b></li></ul>`}
+ {t:'Vérification',ov:[FLs(true,5)],h:`<ul><li>ligne 1 : 6×3 − 4×2 = <b>10 ✓</b></li><li>ligne 2 : −4×3 + 10×2 − 2×4 = <b>0 ✓</b></li><li>ligne 3 : −2×2 + 4×4 = <b>12 ✓</b></li></ul>`}
  ]});
 
 
 /* =====================  PAGES : PLAN, FICHE MÉMO, QCM  ===================== */
-const LK=(id,t)=>`<a class="lnk" onclick="goto('${id}')">${t}</a>`;
+const LK=(id,t)=>`<a class="lnk" href="#s=${id}" onclick="goto('${id}');return false">${t}</a>`;
 const PAGES={};
 
 /* ---------- Plan de révision ---------- */
@@ -1098,12 +1364,12 @@ const PLAN_EXPRESS=[
 ];
 const planRows=(arr,pre)=>arr.map((r,i)=>`<tr><td style="width:34px"><input type="checkbox" data-k="plan:${pre}${i}" onchange="planCk(this)"></td><td>${r[0]}<br>${r[2].map(id=>LK(id,sceneName(id))).join(' · ')}</td><td style="white-space:nowrap">${r[1]} min</td></tr>`).join('');
 PAGES.plan={title:'Plan de révision : par où commencer et quoi faire',html(){return `
-<h2>📅 Ton plan pour maîtriser le cours</h2>
-<p>Voici <b>trois parcours</b> selon le temps que tu as. Coche chaque étape quand elle est faite (ça reste enregistré sur cet appareil). Pour recommencer à zéro, il y a le bouton en bas du menu.</p><div class="tip"><b>Nouveau :</b> chaque exercice a un <b>défi chrono</b> et un <b>mini-QCM</b>, et tu gagnes des <b>points et des badges</b>. Il y a aussi un <b>examen blanc</b> de 12 minutes.</div>
+<h2>Ton plan pour maîtriser le cours</h2>
+<p>Voici <b>trois parcours</b> selon le temps que tu as. Coche chaque étape quand elle est faite (ça reste enregistré sur cet appareil). Pour recommencer à zéro, il y a le bouton en bas du menu (sur téléphone : en bas de la page Cours).</p><div class="tip"><b>Nouveau :</b> chaque exercice a un <b>défi chrono</b> et un <b>mini-QCM</b>, et tu gagnes des <b>points et des badges</b>. Il y a aussi un <b>examen blanc</b> de 12 minutes.</div>
 <h3>Parcours complet — environ 3 h 30</h3>
-<table class="plan"><tr><th></th><th>Étape (clique pour ouvrir)</th><th>Durée</th></tr>${planRows(PLAN_FULL,'f')}</table>
+<table class="plan chk"><tr><th></th><th>Étape (clique pour ouvrir)</th><th>Durée</th></tr>${planRows(PLAN_FULL,'f')}</table>
 <h3>Parcours express — environ 2 h</h3>
-<table class="plan"><tr><th></th><th>Étape</th><th>Durée</th></tr>${planRows(PLAN_EXPRESS,'x')}</table>
+<table class="plan chk"><tr><th></th><th>Étape</th><th>Durée</th></tr>${planRows(PLAN_EXPRESS,'x')}</table>
 <h3>Juste avant l’interro — 25 minutes</h3>
 <div class="cards"><div class="cd o"><h4>Le dernier tour</h4><ul><li>Relis la ${LK('memo','fiche mémo')} (5 min)</li><li>Revois les ${LK('ntrap','pièges nodale')} et les ${LK('mtrap','pièges mailles')} (5 min)</li><li>Fais l’${LK('exam','examen blanc')} (12 min)</li></ul></div></div>
 <h3>La méthode qui marche : 5 gestes pour chaque exercice</h3>
@@ -1122,7 +1388,7 @@ function planCk(c){store('set',c.dataset.k,c.checked?1:0)}
 
 /* ---------- Fiche mémo ---------- */
 PAGES.memo={title:'La fiche mémo : tout le cours sur une page',html(){return `
-<h2>🧠 La fiche mémo</h2>
+<h2>La fiche mémo</h2>
 <p>Tout le chapitre sur une seule page. À relire <b>juste avant l’interro</b>.</p>
 <div class="cards">
 <div class="cd a"><h4>Les lois de base</h4><ul>
@@ -1192,9 +1458,27 @@ const QCM=[
  ['Dans la matrice G (inspection), G₁₂ vaut…',['la somme des conductances du nœud 1','moins la conductance entre les nœuds 1 et 2','toujours 0'],1,'Hors diagonale = moins la conductance partagée (diagonale = la somme).'],
  ['Pour une source dépendante, il faut…',['l’ignorer','la traiter comme une source ordinaire et ajouter une équation de contrôle','la remplacer par un fil'],1,'Une inconnue en plus (la variable de contrôle) → une équation en plus.']
 ];
-let qScore=0,qDone=0;
-PAGES.qcm={title:'QCM d’auto-test',html(){qScore=0;qDone=0;return `<h2>✅ QCM d’auto-test</h2><p>10 questions. Clique sur ta réponse : la correction s’affiche tout de suite.</p><div class="score" id="score">Score : 0 / 10</div>${QCM.map((q,i)=>`<div class="q" id="q${i}"><p>Q${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button onclick="qAns(${i},${j})">${'abc'[j]}) ${o}</button>`).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="lnk" style="border:0;background:none;font:inherit" onclick="goto('qcm')">↺ Recommencer le QCM</button>`},init(){}};
-function qAns(i,j){const q=document.getElementById('q'+i);if(q.dataset.d)return;q.dataset.d=1;const b=q.querySelectorAll('button');b[QCM[i][2]].classList.add('ok');if(j!==QCM[i][2])b[j].classList.add('ko');else qScore++;q.querySelector('.ex').style.display='block';qDone++;document.getElementById('score').textContent='Score : '+qScore+' / 10'+(qDone===10?(qScore>=9?'  — excellent ! 🎉':qScore>=7?'  — bien, relis les pièges':'  — refais les exemples puis recommence'):'');if(qDone===10)markDone('qcm')}
+let qScore=0,qDone=0,qCur=0;
+const optH=(fn,i,j,o)=>`<button class="opt" onclick="${fn}"><span class="k">${'abc'[j]}</span><span>${o}</span></button>`;
+PAGES.qcm={title:'QCM d’auto-test',html(){qScore=0;qDone=0;qCur=0;return `<h2>QCM d’auto-test</h2><p class="lead">10 questions, une à la fois. La correction s’affiche dès que tu réponds.</p>
+<div class="qhead"><span id="qpos">Question 1 / ${QCM.length}</span><span class="score" id="score">Score : 0 / 10</span></div>
+<div class="qbar" id="qbar" role="progressbar" aria-label="Questions répondues" aria-valuemin="0" aria-valuemax="${QCM.length}" aria-valuenow="0"><i id="qbari" style="width:0%"></i></div>
+<div id="qres" class="qres" hidden></div>
+<div class="qone" id="qlist">${QCM.map((q,i)=>`<div class="q${i===0?' cur':''}" id="q${i}"><p>${q[0]}</p>${q[1].map((o,j)=>optH(`qAns(${i},${j})`,i,j,o)).join('')}<div class="ex">${q[3]}</div></div>`).join('')}</div>
+<div class="qnav"><button class="btn sec" id="qprev" onclick="qGo(-1)">${IC('arrow-left')}Précédente</button><button class="btn" id="qnext" onclick="qGo(1)" disabled></button></div>
+<button class="btn ghost" onclick="goto('qcm')">${IC('rotate-ccw')}Recommencer le QCM</button>`},init(){qSync()}};
+function qSync(){const q=document.getElementById('q'+qCur);if(!q)return;
+  document.querySelectorAll('#qlist .q').forEach((e,k)=>e.classList.toggle('cur',k===qCur));
+  document.getElementById('qpos').textContent='Question '+(qCur+1)+' / '+QCM.length;
+  document.getElementById('qprev').disabled=qCur===0;
+  const n=document.getElementById('qnext'),last=qCur===QCM.length-1;n.disabled=!q.dataset.d;
+  n.innerHTML=(last?'Voir le résultat':'Question suivante')+IC('arrow-right');
+  document.getElementById('qbari').style.width=(100*qDone/QCM.length)+'%';document.getElementById('qbar').setAttribute('aria-valuenow',qDone)}
+function qGo(d){if(d>0&&qCur===QCM.length-1){qResult();return}qCur=Math.max(0,Math.min(QCM.length-1,qCur+d));qSync();document.getElementById('q'+qCur).scrollIntoView({block:'nearest'})}
+function qResult(){const r=document.getElementById('qres');
+  const msg=qScore>=9?'Excellent !':qScore>=7?'Bien, relis les pièges.':'Refais les exemples puis recommence.';
+  r.innerHTML=`<div class="bignum"><b>${qScore} / 10</b><span>${msg}</span></div>`;r.hidden=false;r.scrollIntoView({block:'center'})}
+function qAns(i,j){const q=document.getElementById('q'+i);if(q.dataset.d)return;q.dataset.d=1;const b=q.querySelectorAll('button');b.forEach(x=>x.disabled=true);b[QCM[i][2]].classList.add('ok');if(j!==QCM[i][2])b[j].classList.add('ko');else qScore++;q.querySelector('.ex').style.display='block';qDone++;document.getElementById('score').textContent='Score : '+qScore+' / 10';if(qDone===10)markDone('qcm');qSync()}
 
 
 /* =====================  DÉFIS : QCM D'EXERCICE · CHRONO · EXAMEN · POINTS · BADGES  ===================== */
@@ -1275,39 +1559,40 @@ function points(){let p=0;
   p+=5*(+(store('get','exam:best')||0));
   return p}
 const BADGES=[
- ['🚀','Premier pas','Termine ta première scène',()=>ORDER.some(isDone)],
- ['📚','Bases solides','Termine les 10 scènes « Les bases »',()=>['voc','ohm','kcl','kvl','src','rs','cramer','sarrus','free','power'].every(isDone)],
- ['🧮','Nodale maîtrisée','Termine les 5 scènes de nodale et de supernœud',()=>['nodal','ntrap','labn','n2','super'].every(isDone)],
- ['🔁','Mailles maîtrisées','Termine les 5 scènes de mailles et de supermaille',()=>['mesh','mtrap','labm','m2','supermesh'].every(isDone)],
- ['⚡','Éclair','Réussis un défi chrono dans le temps',()=>EXIDS.some(id=>{const u=chalUsed(id);return u!==null&&u<=EXLIM[id]*60})],
- ['🎯','Sans faute','Fais 3/3 au mini-QCM d’un exercice',()=>EXIDS.some(id=>qOK(id)===3)],
- ['🏁','10 exercices','Termine les 10 exercices',()=>EXIDS.every(isDone)],
- ['🎓','Examen réussi','Obtiens au moins 7/10 à l’examen blanc',()=>+(store('get','exam:best')||0)>=7]
+ ['rocket','Premier pas','Termine ta première scène',()=>ORDER.some(isDone)],
+ ['layers','Bases solides','Termine les 10 scènes « Les bases »',()=>['voc','ohm','kcl','kvl','src','rs','cramer','sarrus','free','power'].every(isDone)],
+ ['network','Nodale maîtrisée','Termine les 5 scènes de nodale et de supernœud',()=>['nodal','ntrap','labn','n2','super'].every(isDone)],
+ ['repeat','Mailles maîtrisées','Termine les 5 scènes de mailles et de supermaille',()=>['mesh','mtrap','labm','m2','supermesh'].every(isDone)],
+ ['zap','Éclair','Réussis un défi chrono dans le temps',()=>EXIDS.some(id=>{const u=chalUsed(id);return u!==null&&u<=EXLIM[id]*60})],
+ ['target','Sans faute','Fais 3/3 au mini-QCM d’un exercice',()=>EXIDS.some(id=>qOK(id)===3)],
+ ['flag','10 exercices','Termine les 10 exercices',()=>EXIDS.every(isDone)],
+ ['graduation-cap','Examen réussi','Obtiens au moins 7/10 à l’examen blanc',()=>+(store('get','exam:best')||0)>=7]
 ];
 const nBadges=()=>BADGES.filter(b=>b[3]()).length;
 const allBadges=()=>nBadges()===BADGES.length;
 
-PAGES.badges={title:'Points et badges',html(){const got=BADGES.map(b=>b[3]());const n=got.filter(Boolean).length;
- return `<h2>🏆 Mes points et mes badges</h2><div class="score">⭐ ${points()} points · 🏅 ${n} / ${BADGES.length} badges</div>
+PAGES.badges={title:'Points et badges',html(){const got=BADGES.map(b=>b[3]());const n=got.filter(Boolean).length;const all=allBadges();
+ return `<h2>Points et badges</h2>
+<div class="bighead"><div class="bignum"><b>${points()}</b><span>points</span></div><div class="bignum sm"><b>${n} / ${BADGES.length}</b><span>badges obtenus</span></div></div>
 <p>Les points se gagnent en <b>terminant des scènes</b> (5), en répondant juste aux <b>mini-QCM</b> (10 chacun), en réussissant les <b>défis chrono</b> (jusqu'à 30) et à l'<b>examen blanc</b> (5 par bonne réponse, ton meilleur score).</p>
-<div class="cards">${BADGES.map((b,i)=>`<div class="cd ${got[i]?'v':'g'}"><div class="bdg">${got[i]?b[0]:'🔒'}</div><h4>${b[1]}</h4>${b[2]}</div>`).join('')}
-<div class="cd ${allBadges()?'o':'g'}"><div class="bdg">${allBadges()?'🏆':'🔒'}</div><h4>Maître du chapitre</h4>Débloque tous les autres badges.</div></div>
-<h3>Mes records au chrono</h3><table class="plan"><tr><th>Exercice</th><th>Limite</th><th>Mon meilleur temps</th></tr>${EXIDS.map(id=>{const u=chalUsed(id);return `<tr><td>${LK(id,sceneName(id))}</td><td>${EXLIM[id]} min</td><td>${u===null?'—':(u<=EXLIM[id]*60?'⚡ ':'')+fmtT(u)}</td></tr>`}).join('')}</table>`},init(){}};
+<div class="bgrid">${BADGES.map((b,i)=>`<div class="bdg-c${got[i]?' got':''}"><span class="bdg">${IC(got[i]?b[0]:'lock')}</span><h4>${b[1]}</h4><p>${b[2]}</p><span class="stt">${got[i]?IC('check')+'Obtenu':'Verrouillé'}</span></div>`).join('')}</div>
+<div class="bdg-c master${all?' got':''}"><span class="bdg">${IC(all?'trophy':'lock')}</span><div><h4>Maître du chapitre</h4><p>Débloque tous les autres badges.</p></div></div>
+<h3>Mes records au chrono</h3><table class="plan"><tr><th>Exercice</th><th>Limite</th><th>Mon meilleur temps</th></tr>${EXIDS.map(id=>{const u=chalUsed(id);return `<tr><td>${LK(id,sceneName(id))}</td><td>${EXLIM[id]} min</td><td>${u===null?'Non réalisé':(u<=EXLIM[id]*60?`<span class="intime">${IC('zap')}${fmtT(u)}</span>`:fmtT(u))}</td></tr>`}).join('')}</table>`},init(){}};
 
 /* ---------- mini-QCM d'un exercice ---------- */
 function renderExQcm(id){
   const qs=EXQ[id];
-  qcmCard.innerHTML=`<h2>🧠 Mini-QCM : as-tu retenu l’essentiel ?</h2><div class="in"><div class="score" id="exs"></div>${qs.map((q,i)=>`<div class="q" id="eq${i}"><p>Q${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button onclick="exqAns('${id}',${i},${j})">${'abc'[j]}) ${o}</button>`).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="lnk" style="border:0;background:none;font:inherit" onclick="exqReset('${id}')">↺ Refaire ce QCM</button></div>`;
+  qcmCard.innerHTML=`<h2>Mini-QCM : as-tu retenu l’essentiel ?</h2><div class="in"><div class="score" id="exs"></div>${qs.map((q,i)=>`<div class="q" id="eq${i}"><p><span class="qn">Q${i+1}.</span> ${q[0]}</p>${q[1].map((o,j)=>optH(`exqAns('${id}',${i},${j})`,i,j,o)).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="btn ghost" onclick="exqReset('${id}')">${IC('rotate-ccw')}Refaire ce QCM</button></div>`;
   qs.forEach((q,i)=>{const s=sel(id,i);if(s!==null)paintQ(id,i,s)});
   exqScore(id)}
 function paintQ(id,i,j){const q=document.getElementById('eq'+i),b=q.querySelectorAll('button');b.forEach(x=>x.disabled=true);b[EXQ[id][i][2]].classList.add('ok');if(j!==EXQ[id][i][2])b[j].classList.add('ko');q.querySelector('.ex').style.display='block'}
-function exqScore(id){const a=EXQ[id].filter((q,i)=>sel(id,i)!==null).length;document.getElementById('exs').textContent='Score : '+qOK(id)+' / 3'+(a===3?(qOK(id)===3?'  — sans faute ! 🎯':'  — relis la correction'):'');renderMenu()}
+function exqScore(id){const a=EXQ[id].filter((q,i)=>sel(id,i)!==null).length;document.getElementById('exs').textContent='Score : '+qOK(id)+' / 3'+(a===3?(qOK(id)===3?'  — sans faute !':'  — relis la correction'):'');renderMenu()}
 function exqAns(id,i,j){if(sel(id,i)!==null)return;store('set','q:'+id+':'+i,'s'+j);paintQ(id,i,j);exqScore(id)}
 function exqReset(id){EXQ[id].forEach((q,k)=>store('set','q:'+id+':'+k,''));renderExQcm(id)}
 
 /* ---------- défi chrono ---------- */
 function stopChrono(){if(chTimer){clearInterval(chTimer);chTimer=null}}
-function clearExercise(){stopChrono();LOCK=false;CH=null;chalEl.style.display='none';chalEl.innerHTML='';qcmCard.style.display='none';qcmCard.innerHTML='';if(exTimer){clearInterval(exTimer);exTimer=null}}
+function clearExercise(){stopChrono();LOCK=false;CH=null;chalEl.style.display='none';chalEl.innerHTML='';delete chalEl.dataset.state;qcmCard.style.display='none';qcmCard.innerHTML='';if(exTimer){clearInterval(exTimer);exTimer=null}syncExTabs()}
 function setupExercise(id){CH={id,state:'idle',lim:EXLIM[id]*60,used:0};chalEl.style.display='';qcmCard.style.display='';renderChal();renderExQcm(id)}
 function chalTick(){const left=Math.max(0,CH.lim-Math.floor((Date.now()-CH.t0)/1000));
   const tm=document.getElementById('tm');if(tm){tm.textContent=fmtT(left);tm.classList.toggle('low',left<=60)}
@@ -1317,41 +1602,65 @@ function chalStart(){CH.state='run';CH.t0=Date.now();LOCK=true;step=0;stopAuto()
 function chalStop(timeout){if(CH.state!=='run')return;stopChrono();CH.used=Math.min(Math.round((Date.now()-CH.t0)/1000),timeout?CH.lim:99999);if(timeout)CH.used=CH.lim+1;CH.late=!!timeout;CH.state='stopped';renderChal()}
 function chalGiveUp(){stopChrono();CH.state='idle';LOCK=false;renderStep();renderChal()}
 function chalCheck(){const id=CH.id,ans=EXANS[id];let ok=true;
-  ans.forEach((a,i)=>{const inp=document.getElementById('ca'+i),v=toNum(inp.value),good=!isNaN(v)&&Math.abs(v-a[1])<0.011;inp.classList.toggle('ok',good);inp.classList.toggle('ko',!good);if(!good)ok=false});
+  ans.forEach((a,i)=>{const inp=document.getElementById('ca'+i),v=toNum(inp.value),good=!isNaN(v)&&Math.abs(v-a[1])<0.011;inp.classList.toggle('ok',good);inp.classList.toggle('ko',!good);inp.setAttribute('aria-invalid',good?'false':'true');if(!good)ok=false});
   if(ok){const prev=chalUsed(id);if(prev===null||CH.used<prev)store('set','chal:'+id,CH.used);CH.state='won';LOCK=false;renderStep();renderChal();renderMenu()}
-  else{document.getElementById('cmsg').innerHTML='✖ Pas encore : regarde les cases en rouge, refais un calcul (le chrono est arrêté). Tu peux aussi voir la correction.'}}
-function chalReveal(){CH.state='idle';LOCK=false;renderStep();renderChal()}
+  else{document.getElementById('cmsg').innerHTML=IC('circle-x')+'<span>Pas encore : regarde les cases en rouge, refais un calcul (le chrono est arrêté). Tu peux aussi voir la correction.</span>'}}
+function chalReveal(){CH.state='idle';LOCK=false;renderStep();renderChal();setExTab('corr')}
 function renderChal(){
   const lim=EXLIM[CH.id];qcmCard.style.display=(CH.state==='run'||CH.state==='stopped')?'none':'';
+  chalEl.dataset.state=CH.state;
   if(CH.state==='idle'){
-    chalEl.innerHTML=`<div class="row"><b>⏱ Défi chrono</b><span>Limite : <b>${lim} min</b></span><button onclick="chalStart()">▶ Lancer le chrono</button></div><div class="note">Résous l’exercice sur papier, sans regarder. La correction est cachée pendant le défi.</div>`}
+    chalEl.innerHTML=`<div class="row"><span class="ch-t">${IC('timer')}Défi chrono</span><span class="ch-lim">Limite : <b>${lim} min</b></span><button class="btn acc" onclick="chalStart()">${IC('play')}Lancer le chrono</button></div><div class="note">Résous l’exercice sur papier, sans regarder. La correction est cachée pendant le défi.</div>`}
   else if(CH.state==='run'){
-    chalEl.innerHTML=`<div class="row"><span class="tm" id="tm">${fmtT(CH.lim)}</span><button onclick="chalStop(false)">✔ J’ai terminé</button><button class="sec" onclick="chalGiveUp()">✖ Abandonner</button></div><div class="pb"><i id="pbi" style="width:100%"></i></div><div class="note">Correction verrouillée. Quand tu as tes résultats, clique « J’ai terminé ».</div>`;chalTick()}
+    chalEl.innerHTML=`<div class="row"><span class="tm" id="tm" role="timer" aria-label="Temps restant">${fmtT(CH.lim)}</span><div class="pb"><i id="pbi" style="width:100%"></i></div></div><div class="row act"><button class="btn acc" onclick="chalStop(false)">${IC('check')}J’ai terminé</button><button class="btn sec" onclick="chalGiveUp()">${IC('x')}Abandonner</button></div><div class="note">${IC('lock')}<span>Correction verrouillée. Quand tu as tes résultats, clique « J’ai terminé ».</span></div>`;chalTick()}
   else if(CH.state==='stopped'){
-    chalEl.innerHTML=`<div class="row"><b>${CH.late?'⏰ Temps écoulé !':'⏱ Temps : '+fmtT(CH.used)+' / '+fmtT(CH.lim)}</b></div><div class="note">Entre tes résultats pour vérifier${CH.late?' (sans bonus de temps)':''} :</div><div class="ans">${EXANS[CH.id].map((a,i)=>`<label>${a[0]}<input id="ca${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')chalCheck()"></label>`).join('')}</div><div class="row"><button onclick="chalCheck()">Vérifier</button><button class="sec" onclick="chalReveal()">Voir la correction (sans points)</button></div><div class="note" id="cmsg"></div>`}
+    chalEl.innerHTML=`<div class="row"><span class="ch-t">${CH.late?IC('triangle-alert')+'Temps écoulé':IC('timer')+'Temps : '+fmtT(CH.used)+' / '+fmtT(CH.lim)}</span></div><div class="note">Entre tes résultats pour vérifier${CH.late?' (sans bonus de temps)':''} :</div><div class="ans">${EXANS[CH.id].map((a,i)=>`<label>${a[0]}<input id="ca${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')chalCheck()"></label>`).join('')}</div><div class="row act"><button class="btn acc" onclick="chalCheck()">Vérifier</button><button class="btn sec" onclick="chalReveal()">Voir la correction (sans points)</button></div><div class="note" id="cmsg" role="status"></div>`}
   else if(CH.state==='won'){
     const pts=CH.used<=CH.lim?20+Math.round(10*(CH.lim-CH.used)/CH.lim):10;
-    chalEl.innerHTML=`<div class="row"><b>🎉 Bravo ! Résultats justes en ${fmtT(CH.used)} ${CH.used<=CH.lim?'(⚡ dans le temps)':'(hors temps)'}</b></div><div class="note">+${pts} points. Compare maintenant avec la correction, puis fais le mini-QCM en dessous.</div><div class="row" style="margin-top:6px"><button class="sec" onclick="CH.state='idle';renderChal()">↺ Refaire le défi</button></div>`}
+    chalEl.innerHTML=`<div class="row"><span class="ch-t won">${IC('circle-check')}Résultats justes en ${fmtT(CH.used)}</span><span class="ch-lim">${CH.used<=CH.lim?'dans le temps':'hors temps'}</span></div><div class="note">+${pts} points. Compare maintenant avec la correction, puis fais le mini-QCM en dessous.</div><div class="row act"><button class="btn acc" onclick="setExTab('corr')">Voir la correction${IC('arrow-right')}</button><button class="btn sec" onclick="CH.state='idle';renderChal()">${IC('rotate-ccw')}Refaire le défi</button></div>`}
+  syncExTabs()
 }
+
+/* ---------- onglets Énoncé / Défi / Correction ---------- */
+let EXTAB='enonce';
+function setExTab(t){if(!CH)return;if(t==='corr'&&LOCK)return;EXTAB=t;document.body.dataset.tab=t;
+  if(t!=='corr'){step=0;if(!LOCK)stopAuto();renderStep()}
+  else{if(step===0&&SC&&SC.steps&&SC.steps.length>1)step=1;renderStep()}
+  syncExTabs()}
+function syncExTabs(){const el=document.getElementById('extabs');if(!el)return;if(!CH){el.innerHTML='';return}
+  el.innerHTML=[['enonce','Énoncé','file-text'],['defi','Défi','timer'],['corr','Correction',LOCK?'lock':'list-checks']].map(([k,l,ic])=>`<button role="tab" id="tab-${k}" aria-selected="${EXTAB===k}" class="${EXTAB===k?'on':''}"${k==='corr'&&LOCK?' disabled title="Correction verrouillée pendant le défi"':''} onclick="setExTab('${k}')">${IC(ic)}<span>${l}</span></button>`).join('')}
 
 /* ---------- examen blanc ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-PAGES.exam={title:'Examen blanc',html(){EXM=null;return `<h2>🎓 Examen blanc</h2><p>10 questions tirées au hasard dans tout le cours, <b>12 minutes</b> au chrono. Tu vois les corrections à la fin. Ton meilleur score compte pour tes points.</p><div class="score">Meilleur score : ${store('get','exam:best')===undefined?'—':(store('get','exam:best')||0)+' / 10'}</div><button class="lnk" style="border:0;background:var(--orange);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer" onclick="examStart()">▶ Lancer l’examen</button>`},init(){}};
+PAGES.exam={title:'Examen blanc',html(){EXM=null;const b=store('get','exam:best');return `<h2>Examen blanc</h2><p>10 questions tirées au hasard dans tout le cours, <b>12 minutes</b> au chrono. Tu vois les corrections à la fin. Ton meilleur score compte pour tes points.</p><dl class="facts"><div><dt>Questions</dt><dd>10</dd></div><div><dt>Durée</dt><dd>12 min</dd></div><div><dt>Meilleur score</dt><dd>${b===undefined?'—':(b||0)+' / 10'}</dd></div></dl><button class="btn acc lg" onclick="examStart()">${IC('play')}Commencer l’examen</button>`},init(){}};
 function examStart(){
-  EXM={qs:shuffle(POOL()).slice(0,10),sel:Array(10).fill(null),t0:Date.now(),lim:720,done:false};
-  pageEl.innerHTML=`<div id="xtimer">12:00</div>${EXM.qs.map((q,i)=>`<div class="q" id="xq${i}"><p>Q${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button onclick="examSel(${i},${j})">${'abc'[j]}) ${o}</button>`).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="lnk" style="border:0;background:var(--azur);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer" onclick="examFinish()">✔ Terminer et corriger</button>`;
-  if(exTimer)clearInterval(exTimer);exTimer=setInterval(()=>{const left=Math.max(0,EXM.lim-Math.floor((Date.now()-EXM.t0)/1000));const t=document.getElementById('xtimer');if(t)t.textContent=fmtT(left);if(left<=0)examFinish()},250);window.scrollTo(0,0)}
-function examSel(i,j){if(!EXM||EXM.done)return;EXM.sel[i]=j;document.querySelectorAll('#xq'+i+' button').forEach((b,k)=>b.classList.toggle('sel',k===j))}
+  EXM={qs:shuffle(POOL()).slice(0,10),sel:Array(10).fill(null),t0:Date.now(),lim:720,done:false,cur:0};
+  pageEl.innerHTML=`<div class="xbar" id="xbar"><span class="tm" id="xtimer" role="timer" aria-label="Temps restant">12:00</span><div class="pb"><i id="xpb" style="width:100%"></i></div><span class="xpos" id="xpos"></span><button class="btn acc" onclick="examFinish()">${IC('check')}Terminer et corriger</button></div>
+<h2 class="xh">Examen blanc</h2>
+<div class="qone" id="xlist">${EXM.qs.map((q,i)=>`<div class="q${i===0?' cur':''}" id="xq${i}"><p><span class="qn">Q${i+1}.</span> ${q[0]}</p>${q[1].map((o,j)=>optH(`examSel(${i},${j})`,i,j,o)).join('')}<div class="ex">${q[3]}</div></div>`).join('')}</div>
+<div class="qnav" id="xnav"><button class="btn sec" id="xprev" onclick="examGo(-1)">${IC('arrow-left')}Précédente</button><button class="btn" id="xnext" onclick="examGo(1)">Suivante${IC('arrow-right')}</button></div>
+<details class="xmap" id="xmap"><summary>${IC('list')}Questions</summary><div class="xgrid">${EXM.qs.map((q,i)=>`<button id="xg${i}" onclick="examGo(${i}-EXM.cur)" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div></details>`;
+  examSync();
+  if(exTimer)clearInterval(exTimer);exTimer=setInterval(()=>{const left=Math.max(0,EXM.lim-Math.floor((Date.now()-EXM.t0)/1000));const t=document.getElementById('xtimer');if(t){t.textContent=fmtT(left);t.classList.toggle('low',left<=60)}const pb=document.getElementById('xpb');if(pb)pb.style.width=(100*left/EXM.lim)+'%';if(left<=0)examFinish()},250);window.scrollTo(0,0)}
+function examSync(){if(!EXM)return;document.querySelectorAll('#xlist .q').forEach((e,k)=>e.classList.toggle('cur',k===EXM.cur));
+  const p=document.getElementById('xpos');if(p)p.textContent='Question '+(EXM.cur+1)+' / 10';
+  const a=document.getElementById('xprev'),b=document.getElementById('xnext');if(a)a.disabled=EXM.cur===0;if(b)b.disabled=EXM.cur===9;
+  EXM.sel.forEach((s,i)=>{const g=document.getElementById('xg'+i);if(g){g.classList.toggle('ans',s!==null);g.classList.toggle('on',i===EXM.cur)}})}
+function examGo(d){if(!EXM||EXM.done)return;EXM.cur=Math.max(0,Math.min(9,EXM.cur+d));examSync()}
+function examSel(i,j){if(!EXM||EXM.done)return;EXM.sel[i]=j;document.querySelectorAll('#xq'+i+' button').forEach((b,k)=>b.classList.toggle('sel',k===j));examSync()}
 function examFinish(){if(!EXM||EXM.done)return;EXM.done=true;clearInterval(exTimer);exTimer=null;
   let sc=0;EXM.qs.forEach((q,i)=>{const b=document.querySelectorAll('#xq'+i+' button');b.forEach(x=>{x.disabled=true;x.classList.remove('sel')});b[q[2]].classList.add('ok');const s=EXM.sel[i];if(s===q[2])sc++;else if(s!==null)b[s].classList.add('ko');document.querySelector('#xq'+i+' .ex').style.display='block'});
   const best=+(store('get','exam:best')||0);if(sc>best)store('set','exam:best',sc);if(sc>=7)markDone('exam');renderMenu();
-  const msg=sc>=9?'Excellent ! 🎉':sc>=7?'Bien joué, relis les pièges.':'Pas grave : refais les exemples puis retente.';
-  document.getElementById('xtimer').outerHTML=`<div class="score">Score : ${sc} / 10 — ${msg}</div><button class="lnk" style="border:0;background:var(--orange);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer" onclick="goto('exam')">↺ Nouvel examen</button>`;window.scrollTo(0,0)}
+  const used=Math.min(EXM.lim,Math.round((Date.now()-EXM.t0)/1000));
+  const msg=sc>=9?'Excellent !':sc>=7?'Bien joué, relis les pièges.':'Pas grave : refais les exemples puis retente.';
+  document.getElementById('xbar').outerHTML=`<div class="xres"><div class="bignum"><b>${sc} / 10</b><span>${msg}</span></div><dl class="facts"><div><dt>Durée</dt><dd>${fmtT(used)}</dd></div><div><dt>Meilleur score</dt><dd>${Math.max(sc,best)} / 10</dd></div></dl><button class="btn acc" onclick="goto('exam')">${IC('rotate-ccw')}Nouvel examen</button></div>`;
+  ['xnav','xmap'].forEach(k=>{const e=document.getElementById(k);if(e)e.remove()});
+  document.getElementById('xlist').classList.remove('qone');window.scrollTo(0,0)}
 
 
 /* =====================  MENU, PROGRESSION, LECTEUR  ===================== */
 const GROUPS=[
- {h:'Commencer',items:[['plan','📅 Plan de révision']]},
+ {h:'Commencer',items:[['plan','Plan de révision']]},
  {h:'1 · Les bases',items:[['voc','Vocabulaire et comptage'],['ohm','Loi d’Ohm'],['kcl','Loi des nœuds (KCL)'],['kvl','Loi des mailles (KVL)'],['src','Les 4 sortes de sources'],['rs','Série et parallèle'],['cramer','Cramer (système 2×2)'],['sarrus','Sarrus (système 3×3)'],['free','Pourquoi ça marche'],['power','Bilan de puissance']]},
  {h:'2 · Analyse nodale',items:[['nodal','Exemple 1 pas à pas'],['ntrap','Les 4 pièges'],['labn','Laboratoire nodal']]},
  {h:'3 · Supernœud',items:[['n2','Source de V à la masse'],['super','Supernœud (source flottante)']]},
@@ -1360,12 +1669,12 @@ const GROUPS=[
  {h:'6 · Sources dépendantes',items:[['n4','En nodale (CCCS)'],['m4','En mailles (CCVS)']]},
  {h:'7 · Inspection',items:[['inspn','Inspection nodale G·v = i'],['inspm','Inspection mailles R·i = v']]},
  {h:'8 · Nodale ou mailles ?',items:[['choix','Choisir la bonne méthode']]},
- {h:'9 · Fiche mémo',items:[['memo','🧠 Tout sur une page']]},
+ {h:'9 · Fiche mémo',items:[['memo','Tout sur une page']]},
  {h:'10 · Exercices',items:[['e1','E1 · Nodale, sources de I'],['e2','E2 · Mailles, sources de V'],['e3','E3 · Nodale, V à la masse'],['e4','E4 · Supernœud'],['e5','E5 · Mailles, I sur le bord'],['e6','E6 · Supermaille'],['e7','E7 · Nodale + dépendante'],['e8','E8 · Mailles + dépendante'],['e9','E9 · Inspection nodale 3×3'],['e10','E10 · Inspection mailles 3×3']]},
- {h:'11 · Auto-test et défis',items:[['qcm','✅ QCM (10 questions)'],['exam','🎓 Examen blanc (chrono)'],['badges','🏆 Points et badges']]}
+ {h:'11 · Auto-test et défis',items:[['qcm','QCM (10 questions)'],['exam','Examen blanc (chrono)'],['badges','Points et badges']]}
 ];
-const ORDER=[],NAME={},GRP={};
-GROUPS.forEach(g=>g.items.forEach(([id,n])=>{ORDER.push(id);NAME[id]=n;GRP[id]=g.h}));
+const ORDER=[],NAME={},GRP={},GIDX={};
+GROUPS.forEach((g,gi)=>g.items.forEach(([id,n])=>{ORDER.push(id);NAME[id]=n;GRP[id]=g.h;GIDX[id]=gi}));
 const BYID={};SCENES.forEach(s=>BYID[s.id]=s);
 const sceneName=id=>NAME[id]||id;
 
@@ -1378,20 +1687,80 @@ function store(op,k,v){const key='rj:'+k;
 function isDone(id){return !!store('get','done:'+id)}
 function markDone(id){if(isDone(id))return;store('set','done:'+id,1);renderMenu()}
 
+/* ---------- destinations et vues ---------- */
+const DEST=[['home','Accueil','house'],['cours','Cours','book-open'],['exos','Exercices','pencil-line'],['tests','Tests','clipboard-check'],['badges','Badges','award']];
+function destOf(id){if(!id)return 'home';if(id==='home'||id==='cours'||id==='exos'||id==='tests'||id==='badges')return id;
+  if(EXIDS.includes(id))return 'exos';if(id==='qcm'||id==='exam')return 'tests';return 'cours'}
+const stH=id=>`<span class="st${isDone(id)?' done':''}">${isDone(id)?IC('check'):''}</span>`;
+const nDone=items=>items.filter(([id])=>isDone(id)).length;
+const splitH=h=>{const m=h.match(/^(\d+) · (.*)$/);return m?[m[1],m[2]]:['',h]};
+function lastPos(){const id=store('get','last');if(!id||!ORDER.includes(id))return null;const s=BYID[id];
+  const n=s&&s.steps?s.steps.length:0;return {id,n,step:Math.min(+(store('get','laststep')||0),Math.max(0,n-1))}}
+function resume(){const L=lastPos();if(!L){goto('plan');return}goto(L.id);
+  if(L.n&&SC&&SC.steps&&!PAGES[L.id]){step=L.step;if(EXIDS.includes(L.id)&&step>0)setExTab('corr');else renderStep()}}
+function openGroup(gi){const it=GROUPS[gi].items;const nx=it.find(([id])=>!isDone(id))||it[0];goto(nx[0])}
+const VIEWS={
+ home:{title:'Accueil',html(){
+  const L=lastPos(),tot=ORDER.length,n=ORDER.filter(isDone).length;
+  const res=L?`<section class="resume" aria-label="Reprendre"><div class="r-txt"><h2>Reprendre où tu t’es arrêtée</h2><p class="r-title">${NAME[L.id]}</p><p class="r-path">${GRP[L.id]}</p></div>${L.n?`<div class="frac" aria-label="Étape ${L.step+1} sur ${L.n}"><b>${L.step+1}</b><span>/</span><b>${L.n}</b><small>étapes</small></div>`:''}<button class="btn acc lg" onclick="resume()">Reprendre${IC('arrow-right')}</button></section>`
+   :`<section class="resume" aria-label="Commencer"><div class="r-txt"><h2>Commencer les révisions</h2><p class="r-title">Plan de révision</p><p class="r-path">Trois parcours selon le temps dont tu disposes.</p></div><button class="btn acc lg" onclick="goto('plan')">Ouvrir le plan de révision${IC('arrow-right')}</button></section>`;
+  const Q=[['memo','Fiche mémo','file-text'],['qcm','QCM','list-checks'],['exam','Examen blanc','graduation-cap'],['exos','Exercices','pencil-line'],['plan','Plan de révision','calendar-check']];
+  return `<h2 class="sr">Accueil</h2>${res}<div class="dash">
+<section class="quick"><h3>Accès rapides</h3><ul class="rows">${Q.map(([id,l,ic])=>`<li><button onclick="goto('${id}')"><span class="qi">${IC(ic)}</span><span class="ct">${l}</span>${IC('chevron-right','chev')}</button></li>`).join('')}</ul></section>
+<section class="chaps"><h3>Progression par chapitre</h3><ul class="rows">${GROUPS.map((g,gi)=>{if(gi===0)return '';const [num,t]=splitH(g.h),d=nDone(g.items),T=g.items.length;return `<li><button onclick="openGroup(${gi})"><span class="cn">${num}</span><span class="ct">${t}</span><span class="cc">${d} / ${T}</span><span class="cb" aria-hidden="true"><i style="width:${Math.round(100*d/T)}%"></i></span></button></li>`}).join('')}</ul></section>
+<section class="sum"><h3>Résumé</h3><ul class="rows"><li><span>Scènes terminées</span><b>${n} / ${tot}</b></li><li><span>Points</span><b>${points()}</b></li><li><span>Badges</span><b>${nBadges()} / ${BADGES.length}</b></li></ul><button class="btn sec" onclick="goto('badges')">${IC('award')}Voir les badges</button></section>
+</div>`}},
+ cours:{title:'Cours',html(){const open=GIDX[(lastPos()||{}).id]??1;
+  return `<h2>Cours</h2>${GROUPS.map((g,gi)=>`<details class="cgrp"${gi===open?' open':''}><summary><span class="ct">${g.h}</span><span class="cc">${nDone(g.items)} / ${g.items.length}</span>${IC('chevron-down')}</summary><ul class="rows">${g.items.map(([id,nm])=>`<li><button onclick="goto('${id}')">${stH(id)}<span class="ct">${nm}</span>${IC('chevron-right','chev')}</button></li>`).join('')}</ul></details>`).join('')}
+<div style="margin-top:24px;max-width:360px"><div id="reset2"><button class="btn sec" data-reset style="width:100%"></button></div></div>`}},
+ exos:{title:'Exercices',html(){
+  return `<h2>Exercices</h2><p class="lead">Chaque exercice a un énoncé, un défi chrono et une correction pas à pas, puis un mini-QCM.</p><ul class="rows">${EXIDS.map(id=>{const u=chalUsed(id);return `<li><button onclick="goto('${id}')">${stH(id)}<span class="ct">${NAME[id]}<span class="sub">Limite ${EXLIM[id]} min · Meilleur temps ${u===null?'non réalisé':fmtT(u)} · Mini-QCM ${qOK(id)} / 3</span></span>${IC('chevron-right','chev')}</button></li>`}).join('')}</ul>`}},
+ tests:{title:'Tests',html(){const b=store('get','exam:best');
+  return `<h2>Tests</h2><ul class="rows"><li><button onclick="goto('qcm')">${stH('qcm')}<span class="ct">QCM d’auto-test<span class="sub">10 questions, une à la fois, correction immédiate</span></span>${IC('chevron-right','chev')}</button></li><li><button onclick="goto('exam')">${stH('exam')}<span class="ct">Examen blanc<span class="sub">10 questions, 12 minutes · Meilleur score ${b===undefined?'—':(b||0)+' / 10'}</span></span>${IC('chevron-right','chev')}</button></li><li><button onclick="goto('badges')">${stH('badges')}<span class="ct">Points et badges<span class="sub">${points()} points · ${nBadges()} / ${BADGES.length} badges</span></span>${IC('chevron-right','chev')}</button></li></ul>`}}
+};
+function goDest(d){closeSide();goto(d)}
+
 /* ---------- menu ---------- */
 const menu=document.getElementById('menu');
+const OPEN=new Set();let autoOpened=null;
 function renderMenu(){
+  const act=destOf(CUR);
+  const dh=DEST.map(([id,l,ic])=>`<button class="dbtn${act===id?' on':''}" onclick="goDest('${id}')"${act===id?' aria-current="page"':''}>${IC(ic)}<span>${l}</span></button>`).join('');
+  document.getElementById('dest').innerHTML=dh;
+  document.getElementById('tabbar').innerHTML=dh.replace(/class="dbtn/g,'class="tbtn');
+  if(CUR&&GIDX[CUR]!==undefined&&autoOpened!==CUR){OPEN.add(GIDX[CUR]);autoOpened=CUR}
   menu.innerHTML='';let n=0;
-  GROUPS.forEach(g=>{const d=document.createElement('div');d.className='grp';d.innerHTML=`<h4>${g.h}</h4>`;
-    g.items.forEach(([id,name])=>{const b=document.createElement('button');b.dataset.id=id;if(id===CUR)b.className='on';if(isDone(id)){b.classList.add('done');n++}
-      b.innerHTML=`<span class="ck">${isDone(id)?'✓':''}</span><span>${name}</span>`;b.onclick=()=>{goto(id);document.getElementById('side').classList.remove('open')};d.appendChild(b)});
-    menu.appendChild(d)});
+  GROUPS.forEach((g,gi)=>{const d=document.createElement('div');d.className='grp'+(OPEN.has(gi)?' open':'');
+    const nd=nDone(g.items);n+=nd;
+    const h=document.createElement('button');h.className='gh';h.setAttribute('aria-expanded',OPEN.has(gi));h.innerHTML=`<span class="t">${g.h}</span><span class="c">${nd} / ${g.items.length}</span>${IC('chevron-down')}`;
+    h.onclick=()=>{OPEN.has(gi)?OPEN.delete(gi):OPEN.add(gi);d.classList.toggle('open');h.setAttribute('aria-expanded',OPEN.has(gi))};d.appendChild(h);
+    const box=document.createElement('div');box.className='items';
+    g.items.forEach(([id,name])=>{const b=document.createElement('button');b.dataset.id=id;if(id===CUR){b.className='on';b.setAttribute('aria-current','page')}if(isDone(id))b.classList.add('done');
+      b.innerHTML=`${stH(id)}<span>${name}</span>`;b.onclick=()=>{goto(id);closeSide()};box.appendChild(b)});
+    d.appendChild(box);menu.appendChild(d)});
   const tot=ORDER.length;
-  document.getElementById('prog').innerHTML=`Progression : <b>${n} / ${tot}</b><div class="bar"><i style="width:${Math.round(100*n/tot)}%"></i></div><div id="pts">⭐ ${points()} points · 🏅 ${nBadges()} / ${BADGES.length} badges</div>`}
+  document.getElementById('prog').innerHTML=`<div class="pl"><span>Progression</span><b>${n} / ${tot}</b></div><div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${n}"><i style="width:${Math.round(100*n/tot)}%"></i></div><div id="pts"><span>${IC('star')}${points()} points</span><span>${IC('award')}${nBadges()} / ${BADGES.length} badges</span></div>`}
+
+/* ---------- menu latéral (tablette) ---------- */
+const sideEl=document.getElementById('side'),burger=document.getElementById('burger');
+function openSide(){sideEl.classList.add('open');burger.setAttribute('aria-expanded','true');const f=sideEl.querySelector('#sclose');if(f)f.focus()}
+function closeSide(){if(!sideEl.classList.contains('open'))return;sideEl.classList.remove('open');burger.setAttribute('aria-expanded','false');disarmReset()}
+burger.onclick=()=>sideEl.classList.contains('open')?closeSide():openSide();
+document.getElementById('sclose').onclick=()=>{closeSide();burger.focus()};
+document.getElementById('scrim').onclick=closeSide;
+
+/* ---------- agrandissement du schéma ---------- */
+const zoomEl=document.getElementById('zoom');
+function openZoom(){const c=svg.cloneNode(true);c.removeAttribute('id');const b=zoomEl.querySelector('.zbody');b.innerHTML='';b.appendChild(c);zoomEl.hidden=false;document.body.classList.add('noscroll');document.getElementById('zclose').focus()}
+function closeZoom(){if(zoomEl.hidden)return;zoomEl.hidden=true;document.body.classList.remove('noscroll');zoomEl.querySelector('.zbody').innerHTML='';document.getElementById('zoombtn').focus()}
+document.getElementById('zoombtn').onclick=openZoom;
+document.getElementById('zclose').onclick=closeZoom;
+zoomEl.onclick=e=>{if(e.target===zoomEl)closeZoom()};
 
 /* ---------- lecteur ---------- */
 let CUR=null;
 const mainEl=document.getElementById('main'),pageEl=document.getElementById('page');
+function setView(v){document.body.dataset.view=v;if(v!=='ex')delete document.body.dataset.tab}
 function setVisibility(){svg.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('show',inRange(e.dataset.s,step)))}
 function renderStep(){
   if(!SC||!SC.steps)return;
@@ -1399,67 +1768,80 @@ function renderStep(){
   document.getElementById('stepbody').innerHTML=`<h3>${st.t}</h3>${st.h}`;
   setVisibility();
   const dots=document.getElementById('dots');dots.innerHTML='';
-  SC.steps.forEach((_,i)=>{const d=document.createElement('i');d.className=i===step?'on':(i<step?'done':'');d.onclick=()=>{if(LOCK)return;step=i;renderStep()};dots.appendChild(d)});
+  SC.steps.forEach((_,i)=>{const d=document.createElement('i');d.className=i===step?'on':(i<step?'done':'');d.title='Étape '+(i+1);d.setAttribute('role','button');d.setAttribute('aria-label','Étape '+(i+1));if(i===step)d.setAttribute('aria-current','step');d.onclick=()=>{if(LOCK)return;step=i;renderStep()};dots.appendChild(d)});
   document.getElementById('prev').disabled=LOCK||step===0;document.getElementById('next').disabled=LOCK||step===SC.steps.length-1;
-  document.getElementById('ptitle').textContent='Étape '+(step+1)+' / '+SC.steps.length;
+  document.getElementById('ptitle').innerHTML=`<span class="stp">Étape</span><span class="frac sm" aria-label="Étape ${step+1} sur ${SC.steps.length}"><b>${step+1}</b><i>/</i><b>${SC.steps.length}</b></span>`;
+  if(SC.id===CUR&&ORDER.includes(CUR))store('set','laststep',step);
   if(step===SC.steps.length-1)markDone(SC.id);
 }
 const LABS={ohm:()=>labOhm(),kcl:()=>labKcl(),nodal:()=>labNodal(),mesh:()=>labMesh()};
 function goto(id){
-  stopAuto();clearExercise();CUR=id;
-  const i=ORDER.indexOf(id);
-  document.getElementById('crumb').textContent=GRP[id]+' › '+NAME[id];
-  document.getElementById('sprev').style.visibility=i>0?'visible':'hidden';
-  document.getElementById('snext').style.visibility=i<ORDER.length-1?'visible':'hidden';
-  if(PAGES[id]){
-    mainEl.style.display='none';pageEl.style.display='block';pageEl.innerHTML=PAGES[id].html();PAGES[id].init&&PAGES[id].init();
-    if(id!=='qcm'&&id!=='exam')markDone(id);
+  stopAuto();clearExercise();closeZoom();disarmReset();CUR=id;
+  if(VIEWS[id]){
+    SC=null;mainEl.style.display='none';pageEl.style.display='block';
+    document.getElementById('crumb').innerHTML=`<b>${VIEWS[id].title}</b>`;
+    pageEl.innerHTML=VIEWS[id].html();bindReset();setView(id==='home'?'home':'hub');
   }else{
-    pageEl.style.display='none';mainEl.style.display='';
-    SC=BYID[id];step=0;
-    document.getElementById('stitle').textContent=SC.title;
-    svg.setAttribute('viewBox',SC.vb||'0 0 780 340');labbox.innerHTML='';clear();
-    const lab=!!SC.lab;
-    ['prev','next','replay','auto','dots'].forEach(k=>document.getElementById(k).style.display=lab?'none':'');
-    document.getElementById('ptitle').textContent=lab?'Laboratoire':'Étape 1';
-    if(lab){(SC.run||LABS[SC.lab])();markDone(id)}
-    else{SC.build();renderStep();if(EXIDS.includes(id))setupExercise(id)}
+    const i=ORDER.indexOf(id);
+    document.getElementById('crumb').innerHTML=GRP[id]+' › <b>'+NAME[id]+'</b>';
+    document.getElementById('sprev').style.visibility=i>0?'visible':'hidden';
+    document.getElementById('snext').style.visibility=i<ORDER.length-1?'visible':'hidden';
+    if(!['qcm','exam','badges'].includes(id))store('set','last',id);
+    if(PAGES[id]){
+      if(id!=='qcm'&&id!=='exam')markDone(id);
+      mainEl.style.display='none';pageEl.style.display='block';pageEl.innerHTML=PAGES[id].html();PAGES[id].init&&PAGES[id].init();setView('page');
+    }else{
+      pageEl.style.display='none';mainEl.style.display='';
+      SC=BYID[id];step=0;
+      document.getElementById('stitle').textContent=SC.title;
+      svg.setAttribute('viewBox',SC.vb||'0 0 780 340');labbox.innerHTML='';clear();
+      const lab=!!SC.lab;
+      ['prev','next','replay','auto','dots'].forEach(k=>document.getElementById(k).style.display=lab?'none':'');
+      document.getElementById('ptitle').textContent=lab?'Laboratoire':'Étape 1';
+      if(lab){setView('lab');(SC.run||LABS[SC.lab])();markDone(id)}
+      else if(EXIDS.includes(id)){setView('ex');SC.build();setupExercise(id);setExTab('enonce')}
+      else{setView('scene');SC.build();renderStep()}
+    }
   }
   renderMenu();
   try{history.replaceState(null,'','#s='+id)}catch(e){}
   window.scrollTo(0,0);
 }
-function go(d){if(LOCK||!SC||!SC.steps||pageEl.style.display==='block')return;step=Math.max(0,Math.min(SC.steps.length-1,step+d));renderStep()}
-function stopAuto(){if(timer){clearInterval(timer);timer=null}document.getElementById('auto').textContent='▶ Lecture auto'}
+function go(d){if(LOCK||!SC||!SC.steps||pageEl.style.display==='block')return;if(document.body.dataset.view==='ex'&&EXTAB!=='corr')return;step=Math.max(0,Math.min(SC.steps.length-1,step+d));renderStep()}
+function stopAuto(){if(timer){clearInterval(timer);timer=null}const a=document.getElementById('auto');a.innerHTML=IC('play')+'Lecture auto';a.setAttribute('aria-pressed','false')}
 document.getElementById('prev').onclick=()=>{stopAuto();go(-1)};
 document.getElementById('next').onclick=()=>{stopAuto();go(1)};
-document.getElementById('replay').onclick=()=>{if(LOCK)return;stopAuto();step=0;renderStep()};
+document.getElementById('replay').onclick=()=>{if(LOCK)return;stopAuto();step=0;if(document.body.dataset.view==='ex'&&SC.steps.length>1)step=1;renderStep()};
 document.getElementById('auto').onclick=()=>{if(LOCK)return;if(timer){stopAuto();return}
-  document.getElementById('auto').textContent='⏸ Pause';if(step>=SC.steps.length-1)step=0;renderStep();
+  const a=document.getElementById('auto');a.innerHTML=IC('pause')+'Pause';a.setAttribute('aria-pressed','true');if(step>=SC.steps.length-1)step=0;renderStep();
   timer=setInterval(()=>{if(step>=SC.steps.length-1){stopAuto();return}go(1)},5000)};
 document.getElementById('sprev').onclick=()=>{const i=ORDER.indexOf(CUR);if(i>0)goto(ORDER[i-1])};
 document.getElementById('snext').onclick=()=>{const i=ORDER.indexOf(CUR);if(i<ORDER.length-1)goto(ORDER[i+1])};
-document.getElementById('burger').onclick=()=>document.getElementById('side').classList.toggle('open');
-document.addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!zoomEl.hidden){closeZoom();return}if(sideEl.classList.contains('open')){closeSide();burger.focus();return}}
+  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
   if(e.key==='ArrowRight'){stopAuto();go(1)}else if(e.key==='ArrowLeft'){stopAuto();go(-1)}});
 
-/* ---------- démarrage ---------- */
-(function(){
-  const hm=location.hash.match(/s=([a-z0-9]+)(?:&t=(\d+))?/);
-  const id=hm&&ORDER.includes(hm[1])?hm[1]:'plan';
-  goto(id);
-  if(hm&&hm[2]&&SC&&SC.steps&&!PAGES[id]){step=Math.min(+hm[2],SC.steps.length-1);renderStep()}
-})();
-
 /* ---------- recommencer la progression (double clic de confirmation) ---------- */
-(function(){const b=document.getElementById('rbtn');let t=null;
+const RESET_LBL=()=>IC('rotate-ccw')+'<span>Recommencer ma progression</span>';
+let resetT=null;
+function disarmReset(){clearTimeout(resetT);document.querySelectorAll('[data-reset]').forEach(b=>{b.classList.remove('sure');b.innerHTML=RESET_LBL()})}
+function bindReset(){document.querySelectorAll('[data-reset]').forEach(b=>{if(b.dataset.bound)return;b.dataset.bound=1;b.innerHTML=RESET_LBL();b.setAttribute('aria-live','polite');
   b.onclick=()=>{
-    if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='⚠ Cliquer encore pour tout effacer';t=setTimeout(()=>{b.classList.remove('sure');b.textContent='↺ Recommencer ma progression'},4000);return}
-    clearTimeout(t);b.classList.remove('sure');b.textContent='↺ Recommencer ma progression';
+    if(!b.classList.contains('sure')){disarmReset();b.classList.add('sure');b.innerHTML=IC('triangle-alert')+'<span>Cliquer encore pour tout effacer</span>';resetT=setTimeout(disarmReset,4000);return}
+    disarmReset();
     try{Object.keys(localStorage).filter(k=>k.indexOf('rj:')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
     Object.keys(MEM).forEach(k=>delete MEM[k]);
-    goto('plan')}})();
+    closeSide();goto('home')}})}
 
+/* ---------- démarrage ---------- */
+paintIcons();bindReset();
+(function(){
+  const hm=location.hash.match(/s=([a-z0-9]+)(?:&t=(\d+))?/);
+  const id=hm&&(ORDER.includes(hm[1])||VIEWS[hm[1]])?hm[1]:'home';
+  goto(id);
+  if(hm&&hm[2]&&SC&&SC.steps&&!PAGES[id]&&!VIEWS[id]){step=Math.min(+hm[2],SC.steps.length-1);renderStep()}
+})();
 </script>
 </body>
 </html>
