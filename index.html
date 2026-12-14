@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Révision Joëlle — Électrocinétique</title>
-<meta name="theme-color" content="#1F4E79">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231F4E79'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23FFB74D'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#15172A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2315172A'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23FFB020'/%3E%3C/svg%3E">
 <style>
 :root{--azur:#1F4E79;--azurc:#E8F1FA;--vert:#2E7D32;--vertc:#E8F5E9;--orange:#D35400;--orangec:#FFF1E0;--rouge:#B71C1C;--rougec:#FDECEA;--violet:#5B2C83;--violetc:#F1E9F8;--gris:#5F6B7A;--bg:#F4F6F9}
 *{box-sizing:border-box}
@@ -143,6 +145,93 @@ b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:
 #reset button.sure{border-color:var(--rouge);color:var(--rouge);background:var(--rougec);font-weight:700}
 #pts{margin-top:6px;font-weight:700;color:var(--orange)}
 #xtimer{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--orange);padding:8px 0;font-size:26px;font-weight:800;color:var(--azur);font-variant-numeric:tabular-nums}
+
+/* ===== NOUVEAU DESIGN (Claude Design) ===== */
+:root{--azur:#3B3FA8;--azurc:#ECEBFF;--vert:#1F8A55;--vertc:#E1F5EA;--orange:#B86E00;--orangec:#FFF4DC;--rouge:#C0392B;--rougec:#FDECEA;--violet:#6B3FA8;--violetc:#F1EAFB;--gris:#55546A;--bg:#F4F3EF;--ink:#15172A;--ink2:#1F2238;--ink3:#2B2F52;--acc:#FFB020;--line:#E4E2DA}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,#page h2,.card h2,aside .brand b{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif}
+#app{grid-template-columns:288px minmax(0,1fr)}
+aside{background:var(--ink);color:#E8E7F2;border-right:0;padding:0 14px 30px}
+aside .brand{background:none;border:0;padding:24px 8px 18px;display:flex;flex-direction:column;gap:2px}
+aside .brand b{font-size:21px;font-weight:800;color:#fff}
+aside .brand span{color:#A9A8C4;opacity:1}
+#prog{margin:0 0 6px;background:var(--ink2);border-radius:16px;padding:14px 16px;color:#A9A8C4;font-size:13px}
+#prog b{color:#fff}
+#prog .bar{height:8px;background:var(--ink3);border-radius:99px;margin-top:8px}
+#prog .bar i{background:var(--acc);border-radius:99px}
+#pts{margin-top:10px;color:var(--acc);font-weight:700}
+.grp{margin:14px 0 0}
+.grp h4{background:none;color:#8D8CAB;padding:6px 10px;font-size:11.5px;letter-spacing:.08em}
+.grp button{color:#D6D5E6;border-left:0;border-radius:10px;padding:9px 10px;min-height:40px}
+.grp button:hover{background:var(--ink2)}
+.grp button.on{background:var(--ink3);color:#fff;font-weight:600}
+.grp button .ck{border-color:#5A5E85;width:20px;height:20px;line-height:16px}
+.grp button.on .ck{border-color:var(--acc)}
+.grp button.done .ck{background:#3BB273;border-color:#3BB273}
+#reset{padding:18px 0 0}
+#reset button{background:transparent;border:1px solid #3A3E62;color:#A9A8C4;border-radius:12px;min-height:44px}
+#reset button.sure{background:#3A1E22;border-color:#E57373;color:#FFB4B4}
+#content{padding:0 clamp(14px,3vw,40px) 48px}
+#topbar{padding:22px 0 12px}
+#crumb{color:var(--gris);font-size:13.5px}
+#burger{border:1px solid var(--ink);color:var(--ink);border-radius:12px;min-height:44px}
+main{gap:24px}
+.card{border-radius:22px;box-shadow:none;border:1px solid var(--line)}
+.card h2{background:#fff;color:var(--ink);border-bottom:1px solid #EDEBE4;padding:16px 22px;font-size:19px;font-weight:800}
+#figcard{padding-bottom:8px}
+#stepbody{padding:16px 22px;font-size:15.5px;line-height:1.6}
+#stepbody h3{color:var(--ink);font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:19px}
+.ctrl{padding:6px 22px 0;gap:10px}
+.ctrl button,.nx button{background:var(--ink);border-radius:12px;min-height:44px;padding:0 18px;font-size:14.5px}
+.ctrl button.sec,.nx button.sec{background:#EDEBE4;color:var(--ink)}
+.dots{padding:14px 22px 4px;gap:7px}
+.dots i{width:10px;height:10px;background:#DAD8CF}
+.dots i.on{background:var(--acc);width:26px;border-radius:99px}
+.dots i.done{background:#3BB273}
+.nx{margin-top:22px}
+.eq,.good,.warn,.tip,.ex{border-left:0;border-radius:12px;padding:10px 14px}
+.eq{background:var(--azurc)}
+.tip{background:var(--orangec);color:#4A2E00}
+#page{padding:30px clamp(18px,3vw,40px);font-size:15.5px;line-height:1.6}
+#page h2{font-size:30px;font-weight:800;color:var(--ink)}
+#page h3{color:var(--ink);font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:20px;margin-top:26px}
+.plan th{background:#F4F3EF;color:var(--ink)}
+.plan td,.plan th{border-bottom:1px solid #EDEBE4;padding:11px 10px}
+.plan a,.lnk{color:var(--azur)}
+.plan input{accent-color:#3BB273}
+.cd{border-width:1px;border-radius:18px;padding:16px 18px}
+.cd h4{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:0;text-transform:none;font-size:17px}
+.q{border:1px solid var(--line);border-radius:18px;padding:18px}
+.q button{border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 16px;font-size:15px}
+.q button:hover{border-color:var(--ink)}
+.q button.ok{border:2px solid #3BB273;background:var(--vertc)}
+.q button.ko{border:2px solid var(--rouge)}
+.q button.sel{border:2px solid var(--azur)}
+.q .ex{border-left:0;border-radius:10px;background:#F4F3EF;color:#3F3E52}
+.score{color:var(--ink);font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:24px}
+.pill{background:#FFF1D6;color:#7A4B00}
+.res div{background:#F4F3EF;border-radius:12px}
+.res b,.lab output{color:var(--azur)}
+.cell.o{fill:#B86E00}.cell.b{fill:#3B3FA8}
+.nodelbl{fill:#3B3FA8}
+.halo,.box,.hlp{stroke:#E59A00}
+.box{fill:rgba(255,176,32,.08)}
+/* chrono : carte sombre */
+#chal{margin:14px 22px 4px;padding:18px 20px;border-radius:18px;background:var(--ink);color:#E8E7F2;border-left:0}
+#chal b{color:#fff}
+#chal button{background:var(--acc);color:var(--ink);border-radius:12px;min-height:44px;padding:0 18px;font-size:15px}
+#chal button.sec{background:transparent;color:#C9C8DC;border:1px solid #3A3E62}
+#chal .tm{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:40px;color:#fff;min-width:130px}
+#chal .tm.low{color:#FF8A80}
+#chal .pb{background:var(--ink3);height:8px;border-radius:99px}
+#chal .pb i{background:var(--acc);border-radius:99px}
+#chal .note{color:#A9A8C4}
+#chal .ans label{color:#C9C8DC}
+#chal .ans input{border:1px solid #3A3E62;background:var(--ink2);color:#fff;border-radius:10px;min-height:44px}
+#chal .ans input.ok{border:2px solid #3BB273;background:#173B2A}
+#chal .ans input.ko{border:2px solid #E57373;background:#3A1E22}
+#xtimer{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:10px 18px;display:inline-block}
+@media(max-width:900px){#app{grid-template-columns:1fr}aside{width:300px;left:-310px}#content{padding:0 12px 40px}}
 </style>
 </head>
 <body>
