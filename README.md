@@ -4,7 +4,7 @@ Un seul site pour réviser : tableau de bord, cours et soutenances, avec une ide
 
 - `index.html` : tableau de bord (temps de révision, activité de la semaine, progression, recherche), « Mes cours », « Mes soutenances », « Soutenance n°1 ».
 - `electrocinetique/` : cours d'électrocinétique (nodale et mailles), habillé avec le thème commun.
-- `soutenances/soutenance-1/` : `meo.html` et `eee.html`, chacun avec trois modes : Parcours (ordre du rapport), Oral blanc (minuteurs, ordre jury / inversé / du plus dur au plus simple), Pratique (exercices chronométrés).
+- `soutenances/soutenance-1/` : `meo.html`, `eee.html` et `ese.html`, chacun avec trois modes : Parcours (ordre du rapport), Oral blanc (minuteurs, ordre jury / inversé / du plus dur au plus simple), Pratique (exercices chronométrés).
 - `assets/site.css` : design system ; `assets/track.js` : temps de révision et dernière activité (stockés sur l'appareil).
 
 Chaque modification poussée sur `main` est mise en ligne automatiquement (GitHub Pages).
