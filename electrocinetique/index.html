@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-rj-sec="electro" data-rj-title="Électrocinétique" data-rj-sub="Analyse nodale et analyse des mailles" data-rj-href="electrocinetique/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Électrocinétique — Révision Joëlle</title>
-<meta name="theme-color" content="#15172A">
+<meta name="theme-color" content="#FBF8F4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2315172A'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23FFB020'/%3E%3C/svg%3E">
@@ -448,6 +448,75 @@ b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:
 }
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
 </style>
+
+<link id="rj-font" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="rj-theme">/* ===== Thème Révision Joëlle (identité commune) ===== */
+:root{
+ --ink:#1E1B2E;--ink2:#2B2550;--ink3:#3A3270;--cream:#FBF8F4;--paper:#FFFFFF;--line:#EEE8E1;--line2:#F5F0EA;--sand:#F6EFE8;--bg:#FBF8F4;
+ --acc:#E98A52;--accd:#B4561F;--accc:#FDEBDF;
+ --azur:#5A49D6;--azurc:#EFEBFF;--violet:#5A49D6;--violetc:#EFEBFF;--vert:#138A4C;--vert2:#1DB563;--vertc:#E3F6EB;--rouge:#C83B3B;--rougec:#FDECEC;
+ --orange:#B4561F;--orangec:#FDEBDF;--mut:#6E6A80;--gris:#6E6A80;--onink:#EDEAFB;--onink2:#C9C3EA;
+ --fh:"Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif;
+ --r-l:20px;--r-b:12px;--r-f:10px;--side:272px
+}
+body{font-size:15.5px}
+h1,h2,h3,h4{letter-spacing:-.01em}
+/* barre latérale claire */
+aside#side{background:#fff;color:var(--ink);border-right:1px solid var(--line)}
+.brand .logo{background:var(--accc);color:var(--acc)}
+.brand b{color:var(--ink);font-weight:700}
+.brand small{color:var(--mut)}
+.brand #sclose{border-color:var(--line);color:var(--ink)}
+.sscroll{scrollbar-color:var(--line) transparent}
+.hubl{background:var(--azurc)!important;color:var(--azur)!important;border-radius:12px!important}
+.hubl:hover{background:#E2DCFF!important}
+.dbtn{color:var(--mut);border-radius:12px}
+.dbtn:hover{background:var(--line2);color:var(--ink)}
+.dbtn.on{background:var(--accc);color:var(--accd)}
+.dbtn.on svg.ic{color:var(--acc)}
+#prog{background:var(--accc);border:1.5px solid #F2B48E;color:var(--mut)}
+#prog .pl b{color:var(--ink)}
+#prog .bar{background:#FFF6F0}
+#pts{color:var(--ink)}
+.grp{border-top:1px solid var(--line2)}
+.gh{color:var(--mut)}
+.gh:hover{color:var(--ink)}
+.gh .c{color:#9A96A8}
+.grp .items button{color:var(--ink)}
+.grp .items button:hover{background:var(--line2)}
+.grp .items button.on{background:var(--azurc);color:var(--azur)}
+.st{border-color:#CFC9D9;color:#fff}
+#reset{border-top:1px solid var(--line2)}
+#reset button{border-color:var(--line);color:var(--mut);border-radius:12px}
+#reset button:hover{color:var(--ink);border-color:#CFC9D9}
+#reset button.sure{background:var(--rougec);border-color:var(--rouge);color:var(--rouge)}
+/* barre du haut */
+#topbar{background:rgba(251,248,244,.92)}
+.hubt{border-radius:12px!important;color:var(--azur)!important;background:var(--azurc);border-color:transparent!important}
+/* cartes et boutons */
+.card,.rows,.cgrp,.plan,.cd,.q,.bdg-c{border-radius:var(--r-l)}
+.card{box-shadow:0 1px 2px rgba(30,27,46,.04),0 8px 28px rgba(30,27,46,.06)}
+.btn,.ctrl button,.nx button{border-radius:14px;font-weight:600}
+.btn.acc{color:#fff}
+.btn.acc:hover{background:#DD7A40;border-color:#DD7A40}
+.resume{background:linear-gradient(135deg,#2B2550,#4A3C9A);border-radius:24px}
+.resume .frac b:first-child{color:#FFC7A6}
+#chal,.xbar,.qres,.xres{background:#2B2550}
+.dots i.on::before{background:var(--acc)}
+#extabs{background:#F1ECE6;border-radius:14px}
+#extabs button{border-radius:11px}
+.rows .qi{background:var(--accc);color:var(--acc)}
+.rows .cb i,.cgrp .rows .cb i{background:var(--acc)}
+.tip{color:#5A2A0C}
+.pill{color:var(--accd)}
+/* barre d'onglets mobile : flottante et claire */
+@media (max-width:759px){
+ #tabbar{background:#fff!important;border:1px solid var(--line)!important;border-radius:22px;left:12px!important;right:12px!important;bottom:calc(10px + var(--safe))!important;height:70px!important;padding:7px!important;box-shadow:0 10px 30px rgba(30,27,46,.12)}
+ #tabbar button{font-size:11.5px!important;gap:2px!important;color:#9A96A8!important;margin:0!important;border-radius:16px!important}
+ #tabbar button.on{background:var(--accc)!important;color:var(--accd)!important}
+ #tabbar button.on svg.ic{color:var(--acc)!important}
+}
+</style>
 </head>
 <body data-view="home">
 <a class="skip" href="#wrap">Aller au contenu</a>
@@ -455,7 +524,7 @@ b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:
 <aside id="side" aria-label="Navigation du cours">
   <div class="brand"><span class="logo"><span data-i="zap"></span></span><span><b>Électrocinétique</b><small>Nodale et mailles · Révision Joëlle</small></span><button id="sclose" class="ib" aria-label="Fermer le menu"><span data-i="x"></span></button></div>
   <div class="sscroll">
-    <a class="hubl" href="../">← Révision Joëlle · tableau de bord</a>
+    <a class="hubl" href="../">← Tableau de bord</a>
     <nav class="dest" id="dest" aria-label="Destinations"></nav>
     <div id="prog"></div>
     <div id="menu"></div>
@@ -1847,5 +1916,6 @@ paintIcons();bindReset();
   if(hm&&hm[2]&&SC&&SC.steps&&!PAGES[id]&&!VIEWS[id]){step=Math.min(+hm[2],SC.steps.length-1);renderStep()}
 })();
 </script>
+<script src="../assets/track.js"></script>
 </body>
 </html>

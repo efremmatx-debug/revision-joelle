@@ -1,10 +1,10 @@
 # Révision Joëlle
 
-Un seul site pour réviser : tableau de bord, cours et soutenances.
+Un seul site pour réviser : tableau de bord, cours et soutenances, avec une identité commune (Poppins, pêche et lavande).
 
-- `index.html` : tableau de bord, « Mes cours », « Mes soutenances » (la liste des cours et des soutenances est en haut du script).
-- `electrocinetique/` : cours d'électrocinétique (nodale et mailles).
-- `soutenances/soutenance-1/` : Soutenance n°1 (projet Drone) : `meo.html` et `eee.html`.
-- `assets/site.css` : styles communs.
+- `index.html` : tableau de bord (temps de révision, activité de la semaine, progression, recherche), « Mes cours », « Mes soutenances », « Soutenance n°1 ».
+- `electrocinetique/` : cours d'électrocinétique (nodale et mailles), habillé avec le thème commun.
+- `soutenances/soutenance-1/` : `meo.html` et `eee.html`, chacun avec trois modes : Parcours (ordre du rapport), Oral blanc (minuteurs, ordre jury / inversé / du plus dur au plus simple), Pratique (exercices chronométrés).
+- `assets/site.css` : design system ; `assets/track.js` : temps de révision et dernière activité (stockés sur l'appareil).
 
 Chaque modification poussée sur `main` est mise en ligne automatiquement (GitHub Pages).
