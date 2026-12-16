@@ -101,6 +101,7 @@ aside#side{position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--side);bac
 #crumb b{color:var(--ink);font-weight:600}
 #wrap{padding:24px;max-width:1240px}
 #tabbar{display:none}
+iframe.qz{display:block;width:100%;height:80vh;border:0;background:transparent}
 
 /* ===== lecteur ===== */
 main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "panel" "player";gap:16px;align-items:start}
@@ -395,6 +396,9 @@ b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:
  #tabbar{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(var(--tab) + var(--safe));padding:0 4px var(--safe);background:var(--ink2);border-top:1px solid #2A2D4A}
  #tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--onink2);font-size:clamp(13px,3.9vw,16px);font-weight:600;letter-spacing:-.01em;cursor:pointer;border-radius:10px;margin:6px 0;padding:0 2px}
  #tabbar button svg.ic{width:22px;height:22px}
+ #tabbar button{font-size:clamp(10.5px,2.9vw,15px);letter-spacing:-.02em}
+ #tabbar button:nth-child(5){flex:1.4}
+ #tabbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  #tabbar button.on{background:var(--ink3);color:#fff}
  #tabbar button.on svg.ic{color:var(--acc)}
  body[data-view=scene] .stepnav,body[data-view=ex][data-tab=corr] .stepnav{position:fixed;z-index:29;left:0;right:0;bottom:calc(var(--tab) + var(--safe));height:64px;padding:10px 16px;background:var(--cream);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(21,23,42,.06)}
@@ -450,7 +454,7 @@ b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:
 <a class="skip" href="#wrap">Aller au contenu</a>
 <div id="app">
 <aside id="side" aria-label="Navigation du cours">
-  <div class="brand"><span class="logo"><span data-i="zap"></span></span><span><b>Révision Joëlle</b><small>Électrocinétique · nodale et mailles</small></span><button id="sclose" class="ib" aria-label="Fermer le menu"><span data-i="x"></span></button></div>
+  <div class="brand"><span class="logo"><span data-i="zap"></span></span><span><b>Révision Joëlle</b><small>Électrocinétique · soutenance drone</small></span><button id="sclose" class="ib" aria-label="Fermer le menu"><span data-i="x"></span></button></div>
   <div class="sscroll">
     <nav class="dest" id="dest" aria-label="Destinations"></nav>
     <div id="prog"></div>
@@ -1340,6 +1344,9 @@ LS({id:'e10',title:'Exercice 10 · Inspection des mailles 3×3',
 /* =====================  PAGES : PLAN, FICHE MÉMO, QCM  ===================== */
 const LK=(id,t)=>`<a class="lnk" href="#s=${id}" onclick="goto('${id}');return false">${t}</a>`;
 const PAGES={};
+const QZ=(src,t)=>`<iframe class="qz" src="${src}" title="${t}" loading="lazy"></iframe>`;
+PAGES.eee={title:'Questionnaire EEE du drone',html(){return QZ('soutenance-eee.html','Questionnaire de soutenance EEE')}};
+window.addEventListener('message',e=>{const d=e.data||{};document.querySelectorAll('iframe.qz').forEach(f=>{if(f.contentWindow!==e.source)return;if(d.rjH)f.style.height=Math.ceil(d.rjH)+'px';if(d.rjTop)f.scrollIntoView({block:'start'})})});
 
 /* ---------- Plan de révision ---------- */
 const PLAN_FULL=[
@@ -1671,7 +1678,8 @@ const GROUPS=[
  {h:'8 · Nodale ou mailles ?',items:[['choix','Choisir la bonne méthode']]},
  {h:'9 · Fiche mémo',items:[['memo','Tout sur une page']]},
  {h:'10 · Exercices',items:[['e1','E1 · Nodale, sources de I'],['e2','E2 · Mailles, sources de V'],['e3','E3 · Nodale, V à la masse'],['e4','E4 · Supernœud'],['e5','E5 · Mailles, I sur le bord'],['e6','E6 · Supermaille'],['e7','E7 · Nodale + dépendante'],['e8','E8 · Mailles + dépendante'],['e9','E9 · Inspection nodale 3×3'],['e10','E10 · Inspection mailles 3×3']]},
- {h:'11 · Auto-test et défis',items:[['qcm','QCM (10 questions)'],['exam','Examen blanc (chrono)'],['badges','Points et badges']]}
+ {h:'11 · Auto-test et défis',items:[['qcm','QCM (10 questions)'],['exam','Examen blanc (chrono)'],['badges','Points et badges']]},
+ {h:'12 · Soutenance EEE (drone)',items:[['eee','Questionnaire EEE du drone']]}
 ];
 const ORDER=[],NAME={},GRP={},GIDX={};
 GROUPS.forEach((g,gi)=>g.items.forEach(([id,n])=>{ORDER.push(id);NAME[id]=n;GRP[id]=g.h;GIDX[id]=gi}));
@@ -1688,8 +1696,8 @@ function isDone(id){return !!store('get','done:'+id)}
 function markDone(id){if(isDone(id))return;store('set','done:'+id,1);renderMenu()}
 
 /* ---------- destinations et vues ---------- */
-const DEST=[['home','Accueil','house'],['cours','Cours','book-open'],['exos','Exercices','pencil-line'],['tests','Tests','clipboard-check'],['badges','Badges','award']];
-function destOf(id){if(!id)return 'home';if(id==='home'||id==='cours'||id==='exos'||id==='tests'||id==='badges')return id;
+const DEST=[['home','Accueil','house'],['cours','Cours','book-open'],['exos','Exercices','pencil-line'],['tests','Tests','clipboard-check'],['sout','Soutenance','graduation-cap'],['badges','Badges','award']];
+function destOf(id){if(!id)return 'home';if(id==='home'||id==='cours'||id==='exos'||id==='tests'||id==='badges'||id==='sout')return id;
   if(EXIDS.includes(id))return 'exos';if(id==='qcm'||id==='exam')return 'tests';return 'cours'}
 const stH=id=>`<span class="st${isDone(id)?' done':''}">${isDone(id)?IC('check'):''}</span>`;
 const nDone=items=>items.filter(([id])=>isDone(id)).length;
@@ -1715,6 +1723,7 @@ const VIEWS={
 <div style="margin-top:24px;max-width:360px"><div id="reset2"><button class="btn sec" data-reset style="width:100%"></button></div></div>`}},
  exos:{title:'Exercices',html(){
   return `<h2>Exercices</h2><p class="lead">Chaque exercice a un énoncé, un défi chrono et une correction pas à pas, puis un mini-QCM.</p><ul class="rows">${EXIDS.map(id=>{const u=chalUsed(id);return `<li><button onclick="goto('${id}')">${stH(id)}<span class="ct">${NAME[id]}<span class="sub">Limite ${EXLIM[id]} min · Meilleur temps ${u===null?'non réalisé':fmtT(u)} · Mini-QCM ${qOK(id)} / 3</span></span>${IC('chevron-right','chev')}</button></li>`}).join('')}</ul>`}},
+ sout:{title:'Soutenance',html(){return QZ('soutenance-meo.html','Questionnaire de soutenance MEO')}},
  tests:{title:'Tests',html(){const b=store('get','exam:best');
   return `<h2>Tests</h2><ul class="rows"><li><button onclick="goto('qcm')">${stH('qcm')}<span class="ct">QCM d’auto-test<span class="sub">10 questions, une à la fois, correction immédiate</span></span>${IC('chevron-right','chev')}</button></li><li><button onclick="goto('exam')">${stH('exam')}<span class="ct">Examen blanc<span class="sub">10 questions, 12 minutes · Meilleur score ${b===undefined?'—':(b||0)+' / 10'}</span></span>${IC('chevron-right','chev')}</button></li><li><button onclick="goto('badges')">${stH('badges')}<span class="ct">Points et badges<span class="sub">${points()} points · ${nBadges()} / ${BADGES.length} badges</span></span>${IC('chevron-right','chev')}</button></li></ul>`}}
 };
