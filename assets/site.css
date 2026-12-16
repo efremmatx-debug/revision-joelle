@@ -1,0 +1,39 @@
+/* Révision Joëlle — styles communs (tableau de bord, cours, soutenances) */
+:root{--ink:#15172A;--ink2:#1F2238;--ink3:#2B2F52;--cream:#F4F3EF;--paper:#fff;--line:#E4E2DA;--line2:#EDEBE4;--acc:#FFB020;--accd:#8A5200;--accc:#FFF4DC;--azur:#3B3FA8;--azurc:#ECEBFF;--vert:#1F8A55;--vert2:#3BB273;--vertc:#E1F5EA;--rouge:#C0392B;--rougec:#FDECEA;--mut:#55546A;--onink2:#C3C2D8;--fh:"Bricolage Grotesque",Inter,system-ui,sans-serif;--fb:Inter,"Segoe UI",system-ui,sans-serif;--tab:68px;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--fb);color:var(--ink);background:var(--cream);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fh);letter-spacing:-.02em;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* en-tête commun */
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:40}
+.top .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:0 20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
+.logo i{width:36px;height:36px;border-radius:9px;background:var(--ink3);display:grid;place-items:center}
+.logo b{font-family:var(--fh);font-size:20px;font-weight:800}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--onink2);font-weight:600;padding:8px 14px;border-radius:9px}
+.nav a:hover{color:#fff;background:var(--ink2)}
+.nav a.on{color:#fff;background:var(--ink3)}
+.nav a.on svg{color:var(--acc)}
+.nav svg,.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:none}
+.crumb{max-width:1080px;margin:0 auto;padding:16px 20px 0;font-size:14px;color:var(--mut)}
+.crumb a{color:var(--mut);text-decoration:none;font-weight:600}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.crumb b{color:var(--ink);font-weight:600}
+.page{max-width:1080px;margin:0 auto;padding:20px 20px 56px}
+@media (max-width:720px){
+ .nav{display:none}
+ .top .in{height:56px;padding:0 16px}
+ .tabs{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;height:calc(var(--tab) + var(--safe));padding:0 6px var(--safe);background:var(--ink2);border-top:1px solid #2A2D4A}
+ .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--onink2);font-size:13px;font-weight:600;border-radius:10px;margin:6px 2px}
+ .tabs a.on{background:var(--ink3);color:#fff}
+ .tabs a.on svg{color:var(--acc)}
+ body{padding-bottom:calc(var(--tab) + var(--safe))}
+ .crumb,.page{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

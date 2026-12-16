@@ -1,5 +1,10 @@
 # Révision Joëlle
 
-Site de révision d'électrocinétique (analyse nodale et analyse des mailles) : cours animé, exercices avec chrono et mini-QCM, examen blanc, points et badges.
+Un seul site pour réviser : tableau de bord, cours et soutenances.
 
-Tout le site tient dans un seul fichier : `index.html`. Pour le modifier, remplacer ce fichier : la mise en ligne se met à jour toute seule (GitHub Pages).
+- `index.html` : tableau de bord, « Mes cours », « Mes soutenances » (la liste des cours et des soutenances est en haut du script).
+- `electrocinetique/` : cours d'électrocinétique (nodale et mailles).
+- `soutenances/soutenance-1/` : Soutenance n°1 (projet Drone) : `meo.html` et `eee.html`.
+- `assets/site.css` : styles communs.
+
+Chaque modification poussée sur `main` est mise en ligne automatiquement (GitHub Pages).
