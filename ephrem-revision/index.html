@@ -77,6 +77,28 @@ nav button{padding:6px 10px;font-size:14px}nav .done{margin-left:auto;color:var(
 .ex .row>p{margin:0;padding:12px 16px}.ex .row>pre{margin:10px 12px;white-space:pre-wrap}.ex pre.out{background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line))}
 @media(max-width:760px){.ex .row{grid-template-columns:1fr}.ex .row>span{padding:8px 14px}}
 .gen{border-left:4px solid var(--acc)}.gen .r{min-height:22px}.gen .opts .opt{margin:4px 0}
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.bit{flex-direction:column;width:56px;padding:6px 0;font:700 20px ui-monospace,monospace;gap:2px}.bit small{font:11px system-ui;color:var(--mut)}.bit.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}.bit.on small{color:var(--bg)}
+.path{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0 18px}.path ol{margin:8px 0;padding-left:20px;line-height:1.8}
+.art table{margin:6px 0 10px}.art td,.art th{vertical-align:top}
+.ptcard{padding:10px}.ptsvg{border:1px solid #c9d2da;border-radius:8px;background:#fff}
+.ptsvg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.ptsvg .ptn{fill:#111;font:700 11px Arial,sans-serif;text-anchor:middle}.ptsvg .pts{fill:#444;font:10px Arial,sans-serif;text-anchor:middle}
+.ptsvg .halo{fill:#ffb347;opacity:0;transition:opacity .3s}.ptsvg .n.hi .halo{opacity:.35}
+.pttag{float:right;font:600 11px Arial;background:#1d5a9c;color:#fff;padding:3px 8px;border-radius:4px}
+.topo .n{cursor:pointer}.topo .n:hover .halo{opacity:.25}.topo .n.sel .halo{opacity:.45}
+.dev{display:grid;grid-template-columns:1fr;gap:4px}.dev pre{margin:6px 0 0}
+.qbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}.grow{flex:1}.qbar label{display:inline-flex;gap:6px;align-items:center}
+.timed .tline{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.tlab{font:700 18px ui-monospace,monospace;color:var(--hot)}.tbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 8px}.tbar i{display:block;height:100%;background:var(--hot);transition:width 1s linear}.timed.late .tlab{color:var(--ko)}.timed.late .tbar i{background:var(--ko)}
+.why{border-radius:10px;padding:10px 14px;margin-top:10px;border:1px solid var(--line)}.why.good{border-left:4px solid var(--ok)}.why.bad{border-left:4px solid var(--ko)}
+.because{display:flex;gap:10px;align-items:flex-start;margin-top:8px;background:color-mix(in srgb,var(--hot) 9%,var(--card));border-left:4px solid var(--hot);border-radius:0 8px 8px 0;padding:9px 12px}.because>.ic{color:var(--hot);width:20px;height:20px;flex:none;margin-top:2px}.because ul{margin:4px 0 0;padding-left:18px}
+.nots{margin-top:8px;font-size:14.5px}.nots ul{margin:4px 0 0;padding-left:18px}.nots li{margin:3px 0}.nots li.picked{color:var(--ko)}
+.oq textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0}
+.relance{margin-top:10px;border:1px dashed var(--hot);border-radius:10px;padding:10px 14px}.relance .ra{font-weight:500;margin-top:4px}
+.grade{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.num{color:var(--hot)!important}.art h2{border-bottom:2px solid color-mix(in srgb,var(--hot) 35%,transparent);padding-bottom:6px}
+.opt:disabled{opacity:1;cursor:default}
+[hidden]{display:none!important}
+.tips{margin:12px 0;background:color-mix(in srgb,var(--hot) 9%,var(--card));border:1px solid color-mix(in srgb,var(--hot) 35%,var(--line));border-radius:12px;padding:12px 16px}.tips b{color:var(--hot);display:flex;gap:8px;align-items:center}.tips ul{margin:6px 0 0;padding-left:20px}.tips li{margin:4px 0}
+.anex{margin-top:10px}.anex .quiz{margin-top:6px}
 </style>
 </head>
 <body>
@@ -86,7 +108,10 @@ nav button{padding:6px 10px;font-size:14px}nav .done{margin-left:auto;color:var(
 <script src="content.js"></script>
 <script src="extra.js"></script>
 <script src="extra2.js"></script>
+<script src="extra4.js"></script>
 <script src="extra3.js"></script>
+<script src="extra5.js"></script>
+<script src="extra6.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

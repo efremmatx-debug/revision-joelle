@@ -1,4 +1,4 @@
-const STAR={fai:[320,35,'R-FAI','203.0.113.2'],yde:[320,140,'R-YDE','Yaoundé'],dla:[80,140,'R-DLA','Douala'],bfs:[320,260,'R-BFS','Bafoussam'],gar:[560,140,'R-GAR','Garoua'],srv:[510,45,'Serveurs','DNS DHCP MAIL']};
+const STAR={fai:[320,50,'R-FAI','203.0.113.2'],yde:[320,185,'R-YDE','Yaoundé'],dla:[90,185,'R-DLA','Douala'],bfs:[320,320,'R-BFS','Bafoussam'],gar:[550,185,'R-GAR','Garoua'],srv:[540,60,'Serveurs','DNS DHCP MAIL']};
 const SL=[['yde','fai'],['yde','dla'],['yde','bfs'],['yde','gar'],['yde','srv']];
 const MODULES=[
 {id:'arch',n:'Architecture',t:'La vue d’ensemble',sub:'4 sites en étoile',
@@ -8,8 +8,8 @@ blocks:[['anim',{nodes:STAR,links:SL,steps:[
 ['gar','yde','R-GAR envoie le paquet sur son seul lien : vers Yaoundé.','Lien 10.20.1.140/30'],
 ['yde','bfs','R-YDE consulte sa table de routage et repart vers Bafoussam.','Lien 10.20.1.136/30'],
 ['yde','srv','Les services communs (DNS, DHCP, mail, web) sont au siège.','VLAN 20 et 30'],
-['yde','fai','La seule sortie Internet part aussi du siège.','Route par défaut → 203.0.113.2']]}],
-['h','Les sites'],['html','<table><tr><th>Site</th><th>Utilisateurs</th><th>Rôle</th></tr><tr><td>Yaoundé</td><td>60</td><td>Centre, serveurs, DMZ, sortie FAI</td></tr><tr><td>Douala</td><td>90</td><td>Agence, VPN IPsec</td></tr><tr><td>Bafoussam</td><td>35</td><td>Agence, VPN bonus</td></tr><tr><td>Garoua</td><td>20</td><td>Agence</td></tr></table>'],
+['yde','fai','La seule sortie Internet part aussi du siège.','Route par défaut → 203.0.113.2']],h:390}],
+['h','La topologie complète (cliquable)'],['w','topo'],['h','Les sites'],['html','<table><tr><th>Site</th><th>Utilisateurs</th><th>Rôle</th></tr><tr><td>Yaoundé</td><td>60</td><td>Centre, serveurs, DMZ, sortie FAI</td></tr><tr><td>Douala</td><td>90</td><td>Agence, VPN IPsec</td></tr><tr><td>Bafoussam</td><td>35</td><td>Agence, VPN bonus</td></tr><tr><td>Garoua</td><td>20</td><td>Agence</td></tr></table>'],
 ['h','Vérifie-toi'],['quiz',[
 ['Combien d’utilisateurs au total ?',['205','190','250'],'60 + 90 + 35 + 20 = 205.'],
 ['Inconvénient de l’étoile ?',['Le siège est un point critique','Il faut un câble entre chaque agence','OSPF ne fonctionne pas'],'Si R-YDE tombe, les agences ne se parlent plus.'],
@@ -57,8 +57,8 @@ blocks:[['anim',{nodes:{pc:[80,150,'PC','VLAN 10'],web:[80,50,'WEB','VLAN 30'],s
 idea:'Le PC n’a pas d’adresse : il crie dans son LAN. Le routeur entend et <b>relaie</b> au serveur du siège (<code>ip helper-address</code>).',
 blocks:[['anim',{nodes:{pc:[80,100,'PC Garoua','sans IP'],r:[320,100,'R-GAR','relais .1.65'],s:[560,100,'DHCP','10.20.1.99']},links:[['pc','r'],['r','s']],h:170,steps:[
 ['pc','r','D — Discover : « Y a-t-il un serveur ? » (diffusion)','0.0.0.0 → 255.255.255.255  UDP 68→67'],
-['r','s','Le relais transforme la diffusion en envoi direct.','giaddr = 10.20.1.65 → 10.20.1.99'],
-['s','r','O — Offer : le serveur choisit le pool GAR grâce à giaddr.','Offre 10.20.1.66/27'],
+['r','s','Le relais transforme la diffusion en envoi direct.','relais 10.20.1.65 → serveur 10.20.1.99'],
+['s','r','O — Offer : le serveur choisit le pool GAR grâce à l’adresse du relais (.65).','Offre 10.20.1.66/27'],
 ['pc','s','R — Request : « Je prends cette adresse. »','via le relais'],
 ['s','pc','A — ACK : bail accordé, avec passerelle et DNS.','IP .66, GW .65, DNS 10.20.1.98']]}],
 ['code','interface g0/0.10\n encapsulation dot1Q 10\n ip address 10.20.1.65 255.255.255.224\n ip helper-address 10.20.1.99'],
