@@ -72,6 +72,11 @@ nav .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:va
 nav button{padding:6px 10px;font-size:14px}nav .done{margin-left:auto;color:var(--ok);opacity:1}
 @media(max-width:1180px){.read{grid-template-columns:minmax(0,820px)}.toc{display:none}}
 @media(max-width:760px){main{padding:14px}nav .grp{display:none}.art h1{font-size:23px}dl.voc{grid-template-columns:1fr}.voc dt{border-bottom:0;padding-bottom:2px}}
+.ex{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:14px 0;overflow:hidden}.ex h3{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-size:16px}
+.ex .row{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line)}.ex .row:last-child{border:0}.ex .row>span{padding:12px 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:color-mix(in srgb,var(--line) 35%,var(--card))}
+.ex .row>p{margin:0;padding:12px 16px}.ex .row>pre{margin:10px 12px;white-space:pre-wrap}.ex pre.out{background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line))}
+@media(max-width:760px){.ex .row{grid-template-columns:1fr}.ex .row>span{padding:8px 14px}}
+.gen{border-left:4px solid var(--acc)}.gen .r{min-height:22px}.gen .opts .opt{margin:4px 0}
 </style>
 </head>
 <body>
@@ -80,6 +85,8 @@ nav button{padding:6px 10px;font-size:14px}nav .done{margin-left:auto;color:var(
 <main id="main"></main></div>
 <script src="content.js"></script>
 <script src="extra.js"></script>
+<script src="extra2.js"></script>
+<script src="extra3.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

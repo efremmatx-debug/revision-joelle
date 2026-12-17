@@ -33,6 +33,9 @@ play:'<path d="M6 3l14 9-14 9z"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
 left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
 ok:'<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/>',
 ko:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+parcours:'<path d="M3 6h4l3 12h4l3-12h4"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/>',
+examen:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
 reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
 const hIcon=t=>/mots/i.test(t)?'list':/Comment/.test(t)?'wrench':/Pratique/.test(t)?'term':/Chronom/.test(t)?'timer':/Planning|Ressources|choix|sites|Carte/i.test(t)?'table':/Vérifie|Exercice|Dépannage|Entraîne|Cartes|Simulateur|corriger/.test(t)?'help':'list';
@@ -74,7 +77,7 @@ function quiz(id,qs){
     c.lastChild.textContent=why;if(seen===qs.length){st.score[id]=good+'/'+qs.length;save();res.textContent=`Score : ${good}/${qs.length}`}};
    c.children[1].appendChild(b)});
   box.appendChild(c)});
- const res=$('<p><b></b></p>');box.appendChild(res);return box;
+ const res=$('<p><b></b></p>');box.prepend($(`<p class="mut">${qs.length} questions</p>`));box.appendChild(res);return box;
 }
 
 /* ---------- pratique : taper la commande ---------- */
@@ -141,6 +144,50 @@ const WIDGETS={
   const b=$('<div><input placeholder="Rechercher un mot…" style="width:100%"><p class="mut"></p><div class="defs"></div></div>');const [i,c,g]=b.children;
   const draw=()=>{const q=i.value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');g.innerHTML='';let n=0;all.forEach(([t,d,m])=>{if(q&&!(t+' '+d).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes(q))return;n++;const e=$('<div class="card"><b></b> <span class="mut"></span><div></div></div>');e.children[0].textContent=t;e.children[1].textContent='· '+m;e.children[2].textContent=d;g.appendChild(e)});c.textContent=n+' mot(s)'};
   i.oninput=draw;draw();return b},
+
+ samenet(){const b=$('<div class="card gen"><b></b><p><button class="go">Même réseau</button> <button>Réseaux différents</button> <button class="nx">Autre</button></p><p class="r"></p></div>');
+  const q=b.querySelector('b'),[y,n,nx]=b.querySelectorAll('button'),r=b.querySelector('.r');let A,B,P,same;
+  const rnd=k=>Math.floor(Math.random()*k);
+  const gen=()=>{P=24+rnd(7);const sz=2**(32-P),base=rnd(256/sz|0||1)*sz;A=base+1+rnd(sz-2);B=rnd(2)?base+1+rnd(sz-2):(A+sz)%256;same=Math.floor(A/sz)===Math.floor(B/sz);q.textContent=`10.20.1.${A} et 10.20.1.${B}, préfixe /${P} : même réseau ?`;r.textContent=''};
+  const ans=v=>{const sz=2**(32-P),ok=v===same;r.className='r '+(ok?'ok-t':'ko-t');r.textContent=`${ok?'Correct.':'Faux.'} Blocs de ${sz} : .${A} est dans .${Math.floor(A/sz)*sz} – .${Math.floor(A/sz)*sz+sz-1}, .${B} dans .${Math.floor(B/sz)*sz} – .${Math.floor(B/sz)*sz+sz-1}.`};
+  y.onclick=()=>ans(true);n.onclick=()=>ans(false);nx.onclick=gen;gen();return b},
+ netcalc(){const b=$('<div class="card gen"><b></b><p>Adresse réseau : 10.20.1.<input size="4" inputmode="numeric"> &nbsp; Diffusion : 10.20.1.<input size="4" inputmode="numeric"> &nbsp; Utilisables : <input size="4" inputmode="numeric"></p><p><button class="go">Vérifier</button> <button>Autre</button></p><p class="r"></p></div>');
+  const q=b.querySelector('b'),ins=b.querySelectorAll('input'),[v,n]=b.querySelectorAll('button'),r=b.querySelector('.r');let A,P;
+  const gen=()=>{P=25+Math.floor(Math.random()*6);A=Math.floor(Math.random()*254)+1;q.textContent=`Un hôte a l’adresse 10.20.1.${A}/${P}. Trouve le réseau, la diffusion et le nombre d’adresses utilisables.`;ins.forEach(i=>i.value='');r.textContent=''};
+  v.onclick=()=>{const sz=2**(32-P),net=Math.floor(A/sz)*sz,bc=net+sz-1,ok=+ins[0].value===net&&+ins[1].value===bc&&+ins[2].value===sz-2;r.className='r '+(ok?'ok-t':'ko-t');r.textContent=`${ok?'Correct.':'Faux.'} /${P} → blocs de ${sz}. ${A} ÷ ${sz} → bloc qui commence à .${net}. Diffusion .${bc}. Utilisables ${sz}−2 = ${sz-2}.`};
+  n.onclick=gen;gen();return b},
+ wildcard(){const b=$('<div class="card gen"><b></b><p><input size="16" placeholder="0.0.0.0"> <button class="go">Vérifier</button> <button>Autre</button></p><p class="r"></p></div>');
+  const q=b.querySelector('b'),i=b.querySelector('input'),[v,n]=b.querySelectorAll('button'),r=b.querySelector('.r');let P,m,w;
+  const gen=()=>{P=[8,16,24,25,26,27,28,29,30][Math.floor(Math.random()*9)];m=[0,1,2,3].map(k=>{const bits=Math.max(0,Math.min(8,P-8*k));return 256-2**(8-bits)});w=m.map(x=>255-x);q.textContent=`Masque inverse (wildcard) du préfixe /${P} (${m.join('.')}) ?`;i.value='';r.textContent=''};
+  v.onclick=()=>{const ok=i.value.trim()===w.join('.');r.className='r '+(ok?'ok-t':'ko-t');r.textContent=`${ok?'Correct.':'Faux.'} 255.255.255.255 − ${m.join('.')} = ${w.join('.')}`};
+  i.onkeydown=e=>{if(e.key==='Enter')v.click()};n.onclick=gen;gen();return b},
+ ports(){const L=[['HTTP','TCP 80'],['HTTPS','TCP 443'],['DNS','UDP 53'],['SMTP','TCP 25'],['POP3','TCP 110'],['SSH','TCP 22'],['Telnet','TCP 23'],['DHCP (serveur)','UDP 67'],['IKE / ISAKMP','UDP 500'],['ESP','IP protocole 50'],['OSPF','IP protocole 89']];
+  const b=$('<div class="card gen"><b></b><div class="opts"></div><p class="r"></p><button>Autre</button></div>');const q=b.querySelector('b'),o=b.querySelector('.opts'),r=b.querySelector('.r');
+  const gen=()=>{const k=Math.floor(Math.random()*L.length),[s,p]=L[k];q.textContent=`Quel port ou protocole pour ${s} ?`;r.textContent='';o.innerHTML='';const c=[p,...L.filter(x=>x[1]!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1])].sort(()=>Math.random()-.5);
+   c.forEach(x=>{const bt=document.createElement('button');bt.className='opt';bt.textContent=x;bt.onclick=()=>{const ok=x===p;r.className='r '+(ok?'ok-t':'ko-t');r.textContent=ok?'Correct.':`Faux : ${s} = ${p}.`};o.appendChild(bt)})};
+  b.lastChild.onclick=gen;gen();return b},
+ vlanq(){const P=[['Fa0/1','10','Utilisateurs'],['Fa0/2','10','Utilisateurs'],['Fa0/3','20','Serveurs'],['Fa0/4','20','Serveurs'],['Fa0/5','20','Serveurs'],['Fa0/6','30','DMZ'],['Fa0/24','99','Gestion']];
+  const b=$('<div class="card gen"><b></b><p><button>10</button> <button>20</button> <button>30</button> <button>99</button></p><p class="r"></p><button class="nx">Autre</button></div>');const q=b.querySelector('b'),r=b.querySelector('.r');let k;
+  const gen=()=>{k=P[Math.floor(Math.random()*P.length)];q.textContent=`Sur SW-YDE, dans quel VLAN est le port ${k[0]} ?`;r.textContent=''};
+  b.querySelectorAll('p button').forEach(x=>x.onclick=()=>{const ok=x.textContent===k[1];r.className='r '+(ok?'ok-t':'ko-t');r.textContent=`${ok?'Correct.':'Faux.'} ${k[0]} → VLAN ${k[1]} (${k[2]}).`});b.querySelector('.nx').onclick=gen;gen();return b},
+ aclq(){const S=[['Douala','10.20.0.0',127,'101'],['Bafoussam','10.20.1.0',63,'102'],['Garoua','10.20.1.64',31,'103']];
+  const D=[['DNS 10.20.1.98','10.20.1.98'],['DHCP 10.20.1.99','10.20.1.99'],['MAIL 10.20.1.100','10.20.1.100'],['WEB-DMZ 10.20.1.146','10.20.1.146'],['PC du siège 10.20.0.130','10.20.0.130'],['Passerelle serveurs 10.20.1.97','10.20.1.97'],['PC Bafoussam 10.20.1.3','10.20.1.3'],['PC Garoua 10.20.1.67','10.20.1.67'],['Web public 198.51.100.2','198.51.100.2']];
+  const V=[['HTTPS','tcp',443],['HTTP','tcp',80],['DNS','udp',53],['SMTP','tcp',25],['POP3','tcp',110],['ping','icmp',0],['Telnet','tcp',23]];
+  const inN=(ip,n,w)=>ip2n(ip)>=ip2n(n)&&ip2n(ip)<=ip2n(n)+w;
+  const decide=(s,d,v)=>{const [,net,w,num]=s,[,pr,po]=v,R=[];
+   [['udp',53,'10.20.1.98'],['tcp',53,'10.20.1.98'],['udp',67,'10.20.1.99'],['tcp',443,'10.20.1.146'],['tcp',25,'10.20.1.100'],['tcp',110,'10.20.1.100']].forEach(([p,n,h])=>R.push([`permit ${p} … host ${h} eq ${n}`,pr===p&&po===n&&d===h,1]));
+   if(num==='101')R.push(['permit icmp … host 10.20.1.97 echo',pr==='icmp'&&d==='10.20.1.97',1]);
+   if(num==='102')R.push(['permit icmp … 10.20.1.64 0.0.0.31',pr==='icmp'&&inN(d,'10.20.1.64',31),1]);
+   if(num==='103')R.push(['permit icmp … 10.20.1.0 0.0.0.63',pr==='icmp'&&inN(d,'10.20.1.0',63),1]);
+   R.push(['deny ip any 10.20.0.0 0.0.255.255',inN(d,'10.20.0.0',65535),0]);R.push(['permit ip … any',true,1]);return R.find(x=>x[1])};
+  const b=$('<div class="card gen"><b></b><p><button class="go">Autorisé</button> <button>Refusé</button> <button class="nx">Autre</button></p><p class="r"></p></div>');
+  const q=b.querySelector('b'),[ok,ko,nx]=b.querySelectorAll('button'),r=b.querySelector('.r');let s,d,v,res;
+  const gen=()=>{do{s=S[Math.floor(Math.random()*3)];d=D[Math.floor(Math.random()*D.length)];v=V[Math.floor(Math.random()*V.length)]}while(inN(d[1],s[1],s[2]));res=decide(s,d[1],v);q.textContent=`Un PC de ${s[0]} envoie ${v[0]} vers ${d[0]}. Passe-t-il l’ACL ${s[3]} de R-YDE ?`;r.textContent=''};
+  const ans=a=>{const good=a===!!res[2];r.className='r '+(good?'ok-t':'ko-t');r.textContent=`${good?'Correct.':'Faux.'} Première règle qui correspond : « ${res[0]} » → ${res[2]?'AUTORISÉ':'REFUSÉ'}.`};
+  ok.onclick=()=>ans(true);ko.onclick=()=>ans(false);nx.onclick=gen;gen();return b},
+ examen(){const all=[];MODULES.forEach(m=>m.blocks.forEach(([k,v])=>{if(k==='quiz')v.forEach(x=>all.push(x))}));
+  const b=$('<div></div>');const go=()=>{b.innerHTML='';const pick=all.slice().sort(()=>Math.random()-.5).slice(0,20);b.appendChild(quiz('examen',pick));const r=$(`<p><button class="go">${ic('reset')} Nouvel examen</button></p>`);r.firstChild.onclick=go;b.appendChild(r)};go();
+  const w=$('<div></div>');w.append($(`<p class="mut">${all.length} questions dans la banque.</p>`),b);return w},
  chrono(){
   const b=$('<div class="card"><b style="font-size:30px;font-variant-numeric:tabular-nums">03:20</b><p><button class="go">Démarrer mon passage</button> <button>Remettre à zéro</button></p><p></p></div>');
   const d=b.querySelector('b'),[go,rz]=b.querySelectorAll('button'),out=b.lastChild;let s=200,t=null;
@@ -161,7 +208,7 @@ function page(id){
   main.append(g,r)}
  else{
   const i=MODULES.findIndex(m=>m.id===id),m=MODULES[i];
-  const S=[['essentiel','L’essentiel','bulb'],['mots','Vocabulaire','list'],['cours','Le cours en détail','bases'],['real','Comment on l’a réalisé','wrench'],['pratique','Pratique','term'],['quiz','Testez-vous','help']];
+  const S=[['essentiel','L’essentiel','bulb'],['mots','Vocabulaire','list'],['cours','Le cours en détail','bases'],['real','Comment on l’a réalisé','wrench'],['exemple','Exemple pratique','eye'],['pratique','Pratique','term'],['quiz','Testez-vous','help']];
   const box={};S.forEach(([k])=>box[k]=[]);
   box.essentiel.push($(`<div class="idea">${ic('bulb')}<div>${m.idea}</div></div>`));
   let pend=null;const generic=/^(Les mots|Comment on|Pratique|Vérifie-toi|Exercice$)/;
@@ -173,9 +220,11 @@ function page(id){
      const sw=$(`<button class="ghost">${ic('help')} Mode test : cacher les définitions</button>`);let on=false;sw.onclick=()=>{on=!on;dl.querySelectorAll('dd').forEach(e=>e.classList.toggle('hid',on));sw.lastChild.textContent=on?' Tout afficher':' Mode test : cacher les définitions'};
      return put('mots',$('<div></div>')),box.mots.pop(),box.mots.push(sw,dl)}
    if(k==='steps'){const o=$('<ol class="steps"></ol>');v.forEach(([t,d,c])=>{const li=$(`<li><b></b><div></div></li>`);li.firstChild.textContent=t;li.children[1].textContent=d;if(c){const p=document.createElement('pre');p.textContent=c;li.appendChild(p)}o.appendChild(li)});return put('real',o)}
+   if(k==='ex'){v.forEach(x=>{const c=$(`<div class="ex"><h3></h3><div class="row"><span>Situation</span><p></p></div><div class="row"><span>Ce qu’on fait</span><pre></pre></div><div class="row"><span>Ce qu’on voit</span><pre class="out"></pre></div><div class="row"><span>Ce que ça veut dire</span><p></p></div></div>`);
+     c.querySelector('h3').textContent=x.t;const f=c.querySelectorAll('.row>p,.row>pre');f[0].textContent=x.sit;f[1].textContent=x.faire;f[2].textContent=x.voir;f[3].textContent=x.sens;box.exemple.push(c)});pend=null;return}
    if(k==='cli')return put('pratique',cli(v));
    if(k==='quiz')return put('quiz',quiz(m.id,v));
-   if(k==='w')return put(['vlsmgen','acl','chrono','cards'].includes(v)?'pratique':'cours',WIDGETS[v]());
+   if(k==='w')return put(['vlsmgen','acl','chrono','cards','samenet','netcalc','wildcard','ports','vlanq','aclq','examen'].includes(v)?'pratique':'cours',WIDGETS[v]());
    if(k==='anim')return put('cours',anim(v));
    if(k==='html')return put('cours',$(`<div class="scroll">${v}</div>`));
    if(k==='code'){const p=document.createElement('pre');p.textContent=v;return put('cours',p)}
@@ -197,7 +246,7 @@ function page(id){
  }
  window.scrollTo(0,0);
 }
-const GROUPS=[['Démarrer',['home','bases','arch']],['Ta partie',['chef']],['Adressage et routage',['vlsm','vlan','dhcp','ospf','pat']],['Sécurité',['secu','vpn']],['Services',['svc','tls']],['Préparer l’oral',['jury','glossaire']]];
+const GROUPS=[['Démarrer',['home','bases','arch','parcours']],['Ta partie',['chef']],['Adressage et routage',['vlsm','vlan','dhcp','ospf','pat']],['Sécurité',['secu','vpn']],['Services',['svc','tls']],['Préparer l’oral',['jury','examen','glossaire']]];
 let cur='home';
 function drawNav(){nav.innerHTML='';GROUPS.forEach(([g,ids])=>{nav.appendChild($(`<p class="grp">${g}</p>`));ids.forEach(id=>{const m=MODULES.find(x=>x.id===id);const n=id==='home'?'Accueil':m.n;const b=$(`<button data-id="${id}">${ic(id)}<span>${n}</span>${st.done[id]?ic('ok','done'):''}</button>`);b.classList.toggle('on',id===cur);b.onclick=()=>page(id);nav.appendChild(b)})})}
 drawNav();
