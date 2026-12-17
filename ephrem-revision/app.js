@@ -149,9 +149,10 @@ const WIDGETS={
 };
 
 /* ---------- pages ---------- */
+let spy=null;
 function page(id){
- clearInterval(timer);main.innerHTML='';
- [...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+ clearInterval(timer);spy?.disconnect();main.innerHTML='';cur=id;
+ [...nav.querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.id===id));
  if(id==='home'){
   main.append($('<h1>Projet CEP : apprendre tout, maîtriser ta partie</h1>'),$('<p class="mut">Pour chaque module : lis l’idée, lance l’animation, fais les exercices, puis marque-le comme maîtrisé.</p>'));
   const g=$('<div class="grid"></div>');
@@ -160,32 +161,51 @@ function page(id){
   main.append(g,r)}
  else{
   const i=MODULES.findIndex(m=>m.id===id),m=MODULES[i];
-  main.append($(`<h1>${ic(m.id,'big')} ${m.t}</h1>`),$(`<div class="card idea">${ic('bulb')}<div>${m.idea}</div></div>`));
+  const S=[['essentiel','L’essentiel','bulb'],['mots','Vocabulaire','list'],['cours','Le cours en détail','bases'],['real','Comment on l’a réalisé','wrench'],['pratique','Pratique','term'],['quiz','Testez-vous','help']];
+  const box={};S.forEach(([k])=>box[k]=[]);
+  box.essentiel.push($(`<div class="idea">${ic('bulb')}<div>${m.idea}</div></div>`));
+  let pend=null;const generic=/^(Les mots|Comment on|Pratique|Vérifie-toi|Exercice$)/;
+  const put=(k,el)=>{if(pend&&!generic.test(pend))box[k].push($(`<h3>${pend}</h3>`));pend=null;box[k].push(el)};
   m.blocks.forEach(([k,v])=>{
-   if(k==='h')main.append($(`<h2>${ic(hIcon(v))} ${v}</h2>`));
-   else if(k==='html')main.append($(`<div class="scroll">${v}</div>`));
-   else if(k==='code'){const p=document.createElement('pre');p.textContent=v;main.append(p)}
-   else if(k==='anim')main.append(anim(v));
-   else if(k==='quiz')main.append(quiz(m.id,v));
-   else if(k==='cli')main.append(cli(v));
-   else if(k==='w')main.append(WIDGETS[v]())
-   else if(k==='simple')main.append($(`<div class="card simple"><b>${ic('chat')} En simple</b><br>${v}</div>`))
-   else if(k==='def'){const g=$('<div class="defs"></div>');v.forEach(([t,d])=>{const c=$(`<details class="def"><summary>${t}</summary><div></div></details>`);c.lastChild.textContent=d;c.open=true;g.appendChild(c)});
-     const sw=$('<p><button>Mode test : cacher les définitions</button></p>');sw.firstChild.onclick=()=>{const o=g.querySelector('.def').open;g.querySelectorAll('.def').forEach(e=>e.open=!o);sw.firstChild.textContent=o?'Tout afficher':'Mode test : cacher les définitions'};main.append(sw,g)}
-   else if(k==='steps'){const o=$('<ol class="steps"></ol>');v.forEach(([t,d,c])=>{const li=$(`<li><b></b><div></div></li>`);li.firstChild.textContent=t;li.children[1].textContent=d;if(c){const p=document.createElement('pre');p.textContent=c;li.appendChild(p)}o.appendChild(li)});main.append(o)}});
-  const d=$(`<p><button class="go">${st.done[id]?ic('ok')+' Maîtrisé (annuler)':'Je maîtrise ce module'}</button> <button>${i<MODULES.length-1?'Module suivant '+ic('right'):'Retour à l’accueil'}</button></p>`);
-  const [a,n]=d.querySelectorAll('button');
-  a.onclick=()=>{st.done[id]=!st.done[id];save();a.innerHTML=st.done[id]?ic('ok')+' Maîtrisé (annuler)':'Je maîtrise ce module'};
-  n.onclick=()=>page(i<MODULES.length-1?MODULES[i+1].id:'home');
-  main.append(d)}
+   if(k==='h'){pend=v;return}
+   if(k==='simple')return put('essentiel',$(`<div class="simple"><b>${ic('chat')} En simple</b><div>${v}</div></div>`));
+   if(k==='def'){const dl=$('<dl class="voc"></dl>');v.forEach(([t,d])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=t;dd.textContent=d;dd.onclick=()=>dd.classList.remove('hid');dl.append(dt,dd)});
+     const sw=$(`<button class="ghost">${ic('help')} Mode test : cacher les définitions</button>`);let on=false;sw.onclick=()=>{on=!on;dl.querySelectorAll('dd').forEach(e=>e.classList.toggle('hid',on));sw.lastChild.textContent=on?' Tout afficher':' Mode test : cacher les définitions'};
+     return put('mots',$('<div></div>')),box.mots.pop(),box.mots.push(sw,dl)}
+   if(k==='steps'){const o=$('<ol class="steps"></ol>');v.forEach(([t,d,c])=>{const li=$(`<li><b></b><div></div></li>`);li.firstChild.textContent=t;li.children[1].textContent=d;if(c){const p=document.createElement('pre');p.textContent=c;li.appendChild(p)}o.appendChild(li)});return put('real',o)}
+   if(k==='cli')return put('pratique',cli(v));
+   if(k==='quiz')return put('quiz',quiz(m.id,v));
+   if(k==='w')return put(['vlsmgen','acl','chrono','cards'].includes(v)?'pratique':'cours',WIDGETS[v]());
+   if(k==='anim')return put('cours',anim(v));
+   if(k==='html')return put('cours',$(`<div class="scroll">${v}</div>`));
+   if(k==='code'){const p=document.createElement('pre');p.textContent=v;return put('cours',p)}
+  });
+  const used=S.filter(([k])=>box[k].length);
+  const art=$(`<article class="art"><p class="crumb">Module ${i+1} / ${MODULES.length}</p><h1>${ic(m.id,'big')} ${m.t}</h1></article>`);
+  const toc=$('<aside class="toc"><p class="crumb">Sur cette page</p></aside>');
+  used.forEach(([k,t,icn],n)=>{
+   const sec=$(`<section id="s-${k}"><h2><span class="num">${String(n+1).padStart(2,'0')}</span>${t}</h2></section>`);box[k].forEach(e=>sec.appendChild(e));art.appendChild(sec);
+   const l=$(`<a href="#s-${k}">${ic(icn)}<span>${t}</span></a>`);l.onclick=e=>{e.preventDefault();sec.scrollIntoView({behavior:'smooth',block:'start'})};toc.appendChild(l)});
+  const d=$(`<div class="endbar"><button class="go">${st.done[id]?ic('ok')+' Maîtrisé (annuler)':'Je maîtrise ce module'}</button><span></span>${i>0?`<button class="prev">${ic('left')} ${MODULES[i-1].n}</button>`:''}<button class="next">${i<MODULES.length-1?MODULES[i+1].n+' '+ic('right'):'Accueil'}</button></div>`);
+  const a=d.querySelector('.go');
+  a.onclick=()=>{st.done[id]=!st.done[id];save();a.innerHTML=st.done[id]?ic('ok')+' Maîtrisé (annuler)':'Je maîtrise ce module';drawNav()};
+  d.querySelector('.next').onclick=()=>page(i<MODULES.length-1?MODULES[i+1].id:'home');
+  d.querySelector('.prev')?.addEventListener('click',()=>page(MODULES[i-1].id));
+  art.appendChild(d);
+  const wrap=$('<div class="read"></div>');wrap.append(art,toc);main.appendChild(wrap);
+  if(window.IntersectionObserver){const links=[...toc.querySelectorAll('a')];spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});art.querySelectorAll('section').forEach(x=>spy.observe(x))}
+ }
  window.scrollTo(0,0);
 }
-[{id:'home',n:'Accueil'},...MODULES.map(m=>({id:m.id,n:m.n}))].forEach(x=>{const b=$(`<button data-id="${x.id}">${ic(x.id)}<span>${x.n}</span></button>`);b.onclick=()=>page(x.id);nav.appendChild(b)});
+const GROUPS=[['Démarrer',['home','bases','arch']],['Ta partie',['chef']],['Adressage et routage',['vlsm','vlan','dhcp','ospf','pat']],['Sécurité',['secu','vpn']],['Services',['svc','tls']],['Préparer l’oral',['jury','glossaire']]];
+let cur='home';
+function drawNav(){nav.innerHTML='';GROUPS.forEach(([g,ids])=>{nav.appendChild($(`<p class="grp">${g}</p>`));ids.forEach(id=>{const m=MODULES.find(x=>x.id===id);const n=id==='home'?'Accueil':m.n;const b=$(`<button data-id="${id}">${ic(id)}<span>${n}</span>${st.done[id]?ic('ok','done'):''}</button>`);b.classList.toggle('on',id===cur);b.onclick=()=>page(id);nav.appendChild(b)})})}
+drawNav();
 IC.sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 IC.moon='<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>';
 const tb=document.getElementById('theme');
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
-const drawT=()=>{tb.innerHTML=isDark()?ic('sun')+' Mode clair':ic('moon')+' Mode sombre'};
+const drawT=()=>{tb.innerHTML=isDark()?ic('sun'):ic('moon');tb.title=tb.ariaLabel=isDark()?'Passer en mode clair':'Passer en mode sombre'};
 tb.onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ephrem-theme',t)}catch(e){}drawT()};
 drawT();
 bar();page('home');
