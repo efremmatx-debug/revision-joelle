@@ -1,0 +1,185 @@
+(()=>{
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+let st={done:{},score:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('ephrem-rev')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ephrem-rev',JSON.stringify(st))}catch(e){}bar()};
+function bar(){const n=MODULES.filter(m=>st.done[m.id]).length;document.getElementById('pb').style.width=100*n/MODULES.length+'%';document.getElementById('pt').textContent=n+'/'+MODULES.length+' maîtrisés'}
+let timer=null;
+const IC={home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+bases:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+arch:'<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+chef:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M7 14h5M10 18h7"/>',
+vlsm:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+vlan:'<path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+dhcp:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/>',
+ospf:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+pat:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+secu:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+vpn:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+svc:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
+tls:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+jury:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+glossaire:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
+bulb:'<path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.4 2.5"/>',
+chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+term:'<path d="m4 17 6-6-6-6M12 19h8"/>',
+help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+play:'<path d="M6 3l14 9-14 9z"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',
+left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
+ok:'<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/>',
+ko:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'};
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const hIcon=t=>/mots/i.test(t)?'list':/Comment/.test(t)?'wrench':/Pratique/.test(t)?'term':/Chronom/.test(t)?'timer':/Planning|Ressources|choix|sites|Carte/i.test(t)?'table':/Vérifie|Exercice|Dépannage|Entraîne|Cartes|Simulateur|corriger/.test(t)?'help':'list';
+
+
+/* ---------- animation réseau ---------- */
+function anim(a){
+ const box=$('<div class="card"></div>');const N=a.nodes;
+ let s=`<svg viewBox="0 0 640 ${a.h||300}">`;
+ a.links.forEach(([x,y])=>s+=`<line class="l" x1="${N[x][0]}" y1="${N[x][1]}" x2="${N[y][0]}" y2="${N[y][1]}"/>`);
+ for(const k in N){const [x,y,l,sub]=N[k];s+=`<g class="n" data-k="${k}"><rect x="${x-52}" y="${y-20}" width="104" height="40" rx="8"/><text x="${x}" y="${sub?y-2:y+4}">${l}</text>${sub?`<text class="s" x="${x}" y="${y+13}">${sub}</text>`:''}</g>`}
+ s+='<g class="pk"><circle r="11"/></g></svg>';
+ box.innerHTML=s+`<div class="cap" aria-live="polite"></div><div class="hdr"></div><p><button data-a="p" aria-label="Étape précédente">${ic('left')}</button> <button class="go" data-a="l">${ic('play')} Lancer</button> <button data-a="n" aria-label="Étape suivante">${ic('right')}</button> <span class="mut"></span></p>`;
+ const pk=box.querySelector('.pk'),cap=box.querySelector('.cap'),hdr=box.querySelector('.hdr'),ct=box.querySelector('p span'),play=box.querySelector('[data-a=l]');
+ let i=0,t=null;
+ const move=(k)=>pk.style.transform=`translate(${N[k][0]}px,${N[k][1]-26}px)`;
+ function show(j,animate){
+  i=(j+a.steps.length)%a.steps.length;const [f,to,c,h]=a.steps[i];
+  cap.textContent=c;hdr.textContent=h||'';ct.textContent=`étape ${i+1}/${a.steps.length}`;
+  box.querySelectorAll('.n').forEach(g=>g.classList.toggle('hi',g.dataset.k===f||g.dataset.k===to));
+  if(animate){pk.style.transition='none';move(f);pk.getBoundingClientRect();pk.style.transition='';}
+  move(to);
+ }
+ const stop=()=>{clearInterval(t);t=null;play.innerHTML=ic('play')+' Lancer'};
+ box.onclick=e=>{const k=e.target.closest('[data-a]')?.dataset.a;if(!k)return;
+  if(k==='l'){if(t)return stop();play.innerHTML=ic('pause')+' Pause';show(0,true);t=timer=setInterval(()=>{if(i===a.steps.length-1)return stop();show(i+1,true)},2600);return}
+  stop();show(i+(k==='n'?1:-1),true)};
+ show(0,false);return box;
+}
+
+/* ---------- QCM ---------- */
+function quiz(id,qs){
+ const box=$('<div></div>');let good=0,seen=0;
+ qs.forEach(([q,opts,why],n)=>{
+  const c=$(`<div class="card"><b>${n+1}. ${q}</b><div></div><div class="mut"></div></div>`);
+  const order=opts.map((o,k)=>[o,k===0]).sort(()=>Math.random()-.5);
+  order.forEach(([o,right])=>{const b=$('<button class="opt"></button>');b.textContent=o;b.dataset.r=right?1:0;
+   b.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;seen++;if(right){good++;b.classList.add('ok')}else{b.classList.add('ko');c.querySelector('[data-r="1"]').classList.add('ok')}
+    c.lastChild.textContent=why;if(seen===qs.length){st.score[id]=good+'/'+qs.length;save();res.textContent=`Score : ${good}/${qs.length}`}};
+   c.children[1].appendChild(b)});
+  box.appendChild(c)});
+ const res=$('<p><b></b></p>');box.appendChild(res);return box;
+}
+
+/* ---------- pratique : taper la commande ---------- */
+function cli(list){
+ const box=$('<div class="card"></div>');
+ list.forEach(([task,re,sol])=>{
+  const r=$(`<div style="margin-bottom:12px"><div>${task}</div><input style="width:min(420px,100%);font-family:monospace" placeholder="tape la commande"> <button>Vérifier</button> <button>Solution</button> <span></span></div>`);
+  const inp=r.querySelector('input'),[v,s]=r.querySelectorAll('button'),out=r.querySelector('span');
+  const check=()=>{const ok=new RegExp('^'+re+'$','i').test(inp.value.trim().replace(/\s+/g,' '));out.className=ok?'ok-t':'ko-t';out.innerHTML=ok?ic('ok')+' Correct':ic('ko')+' Essaie encore'};
+  v.onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};s.onclick=()=>{out.className='mut';out.textContent=sol};
+  box.appendChild(r)});
+ return box;
+}
+
+/* ---------- outils spéciaux ---------- */
+const ip2n=s=>s.split('.').reduce((a,b)=>a*256+ +b,0);
+const WIDGETS={
+ blocks(){
+  const L=[['Douala',128,'10.20.0.0/25','#0f7b6c'],['Yaoundé',128,'10.20.0.128/25','#1c7ed6'],['Bafoussam',64,'10.20.1.0/26','#d9480f'],['Garoua',32,'10.20.1.64/27','#9c36b5'],['Serveurs',32,'10.20.1.96/27','#5c7cfa'],['Liens+gestion+DMZ',64,'.132 à .191','#666']];
+  const b=$('<div class="card"><p class="mut">Le bloc est découpé du plus grand au plus petit. Touche un bloc.</p><div class="blocks"></div><p></p></div>');
+  const bl=b.querySelector('.blocks'),out=b.lastChild;
+  L.forEach(([n,s,net,c],k)=>{const d=$(`<div style="flex:0 1 0;background:${c}">${n}</div>`);d.onclick=()=>out.textContent=`${n} : ${net} — ${s} adresses`+(k<5?`, dont ${s-2} utilisables (réseau et diffusion retirés).`:'.');bl.appendChild(d);setTimeout(()=>{d.style.transition='flex-grow 1s';d.style.flexGrow=s},150+k*350)});
+  return b},
+ vlsmgen(){
+  const b=$('<div class="card"><b></b><p>Préfixe : /<input size="3" inputmode="numeric"> &nbsp; Adresses utilisables : <input size="5" inputmode="numeric"></p><button class="go">Vérifier</button> <button>Autre exercice</button><p></p></div>');
+  const q=b.querySelector('b'),[p,u]=b.querySelectorAll('input'),[v,n]=b.querySelectorAll('button'),out=b.lastChild;let H,need,h;
+  const gen=()=>{H=3+Math.floor(Math.random()*240);need=Math.ceil(H*1.25);h=2;while(2**h-2<need)h++;q.textContent=`Un LAN a ${H} utilisateurs, avec 25 % de marge. Quel masque ?`;p.value=u.value='';out.textContent=''};
+  v.onclick=()=>{const ok=+p.value===32-h&&+u.value===2**h-2;out.className=ok?'ok-t':'ko-t';out.textContent=(ok?'Correct. ':'Faux. ')+`${H} × 1,25 → ${need}. 2^${h} − 2 = ${2**h-2} ≥ ${need}, donc /${32-h}.`};
+  n.onclick=gen;gen();return b},
+ acl(){
+  const SRC={'Douala (10.20.0.2)':['101','10.20.0.2','10.20.0.0',127],'Bafoussam (10.20.1.2)':['102','10.20.1.2','10.20.1.0',63],'Garoua (10.20.1.66)':['103','10.20.1.66','10.20.1.64',31]};
+  const DST={'DNS 10.20.1.98':'10.20.1.98','DHCP 10.20.1.99':'10.20.1.99','MAIL 10.20.1.100':'10.20.1.100','WEB-DMZ 10.20.1.146':'10.20.1.146','PC du siège 10.20.0.130':'10.20.0.130','Passerelle serveurs 10.20.1.97':'10.20.1.97','PC Douala 10.20.0.3':'10.20.0.3','PC Bafoussam 10.20.1.3':'10.20.1.3','PC Garoua 10.20.1.67':'10.20.1.67','Web public 198.51.100.2':'198.51.100.2'};
+  const SVC={'HTTPS (tcp 443)':['tcp',443],'HTTP (tcp 80)':['tcp',80],'DNS (udp 53)':['udp',53],'SMTP (tcp 25)':['tcp',25],'POP3 (tcp 110)':['tcp',110],'Ping (icmp echo)':['icmp',0],'Telnet (tcp 23)':['tcp',23]};
+  const b=$('<div class="card"><p><select></select> → <select></select> <select></select> <button class="go">Envoyer le paquet</button></p><pre></pre></div>');
+  const sel=b.querySelectorAll('select');[SRC,DST,SVC].forEach((o,k)=>Object.keys(o).forEach(x=>sel[k].add(new Option(x))));
+  b.querySelector('button').onclick=()=>{
+   const [num,sip,net,w]=SRC[sel[0].value],d=DST[sel[1].value],[pr,port]=SVC[sel[2].value];
+   const inNet=(ip,n,wc)=>ip2n(ip)>=ip2n(n)&&ip2n(ip)<=ip2n(n)+wc;
+   const me=`${net} 0.0.0.${w}`,R=[];
+   const add=(txt,m)=>R.push([txt,m]);
+   [['udp',53,'10.20.1.98'],['tcp',53,'10.20.1.98'],['udp',67,'10.20.1.99'],['tcp',443,'10.20.1.146'],['tcp',25,'10.20.1.100'],['tcp',110,'10.20.1.100']].forEach(([p,n,h])=>add(`permit ${p} ${me} host ${h} eq ${n}`,pr===p&&port===n&&d===h));
+   if(num==='101')add(`permit icmp ${me} host 10.20.1.97 echo`,pr==='icmp'&&d==='10.20.1.97');
+   if(num==='102')add(`permit icmp ${me} 10.20.1.64 0.0.0.31`,pr==='icmp'&&inNet(d,'10.20.1.64',31));
+   if(num==='103')add(`permit icmp ${me} 10.20.1.0 0.0.0.63`,pr==='icmp'&&inNet(d,'10.20.1.0',63));
+   add('deny ip any 10.20.0.0 0.0.255.255',inNet(d,'10.20.0.0',65535));
+   add(`permit ip ${me} any`,true);
+   const out=b.querySelector('pre');
+   if(inNet(d,net,w)){out.textContent='Même LAN : le paquet ne traverse pas le routeur du siège, cette ACL ne le voit pas.';return}
+   const hit=R.findIndex(r=>r[1]);
+   out.textContent=`ACL ${num} (entrée sur R-YDE), source ${sip}\n\n`+R.slice(0,hit+1).map((r,k)=>(k===hit?'>> ':'   ')+r[0]).join('\n')+`\n\nVERDICT : ${R[hit][0].startsWith('permit')?'AUTORISÉ':'REFUSÉ'}\n(La première règle qui correspond gagne.)`};
+  return b},
+ gantt(){
+  const row=(n,d,r)=>`<div>${n}</div>`+[1,2,3,4].map(k=>`<div${k===d?` class="b${r?' r':''}"`:''}></div>`).join('');
+  const head='<div></div><div>J1 · 14/12</div><div>J2 · 15/12</div><div>J3 · 16/12</div><div>J4 · 17/12</div>';
+  return $(`<div class="card scroll"><b>Prévisionnel</b><div class="gantt">${head}${row('Architecture et VLSM',1)}${row('OSPF, VLAN, DHCP',2)}${row('Sécurité et services',3)}${row('Recette et restitution',4)}</div><br><b>Réel (relevé du 15/12)</b><div class="gantt">${head}${row('Maquette et routage',1,1)}${row('Services simulés',1,1)}${row('Comparaison au sujet, plan cible',2,1)}${row('Migration Cisco, essais IPsec',2,1)}${row('Rapport, recette, soutenance',2,1)}${row('Ubuntu, HTTPS, captures',2,1)}</div></div>`)},
+ cards(){
+  const b=$('<div class="card"><p class="mut"></p><h3></h3><p></p><button class="go">Voir la réponse</button> <button>Question suivante</button></div>');
+  const m=b.querySelector('.mut'),q=b.querySelector('h3'),a=q.nextSibling,[see,nx]=b.querySelectorAll('button');
+  const order=JURY.map((_,i)=>i).sort(()=>Math.random()-.5);let i=0;
+  const show=()=>{const [x]=JURY[order[i]];m.textContent=`Question ${i+1}/${order.length} — réponds à voix haute d’abord`;q.textContent=x;a.textContent=''};
+  see.onclick=()=>a.textContent=JURY[order[i]][1];nx.onclick=()=>{i=(i+1)%order.length;show()};show();return b},
+ gloss(){
+  const all=[];MODULES.forEach(m=>(EXTRA[m.id]?.defs||[]).forEach(([t,d])=>all.push([t,d,m.n])));all.sort((a,b)=>a[0].localeCompare(b[0],'fr'));
+  const b=$('<div><input placeholder="Rechercher un mot…" style="width:100%"><p class="mut"></p><div class="defs"></div></div>');const [i,c,g]=b.children;
+  const draw=()=>{const q=i.value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');g.innerHTML='';let n=0;all.forEach(([t,d,m])=>{if(q&&!(t+' '+d).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes(q))return;n++;const e=$('<div class="card"><b></b> <span class="mut"></span><div></div></div>');e.children[0].textContent=t;e.children[1].textContent='· '+m;e.children[2].textContent=d;g.appendChild(e)});c.textContent=n+' mot(s)'};
+  i.oninput=draw;draw();return b},
+ chrono(){
+  const b=$('<div class="card"><b style="font-size:30px;font-variant-numeric:tabular-nums">03:20</b><p><button class="go">Démarrer mon passage</button> <button>Remettre à zéro</button></p><p></p></div>');
+  const d=b.querySelector('b'),[go,rz]=b.querySelectorAll('button'),out=b.lastChild;let s=200,t=null;
+  const draw=()=>{const x=Math.abs(s);d.textContent=(s<0?'+':'')+String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0');d.className=s<0?'ko-t':'';out.textContent=s>140?'Diapo 1-2 : le besoin de CEP et l’étoile autour de Yaoundé.':s>70?'Diapo 2 : siège, DMZ, FAI, trajet Garoua → Yaoundé → Bafoussam.':s>0?'Diapo 3 : planning prévu contre réel, sommaire, passe la parole.':'Temps dépassé.'};
+  go.onclick=()=>{if(t)return;t=timer=setInterval(()=>{s--;draw()},1000)};rz.onclick=()=>{clearInterval(t);t=null;s=200;draw()};draw();return b},
+};
+
+/* ---------- pages ---------- */
+function page(id){
+ clearInterval(timer);main.innerHTML='';
+ [...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+ if(id==='home'){
+  main.append($('<h1>Projet CEP : apprendre tout, maîtriser ta partie</h1>'),$('<p class="mut">Pour chaque module : lis l’idée, lance l’animation, fais les exercices, puis marque-le comme maîtrisé.</p>'));
+  const g=$('<div class="grid"></div>');
+  MODULES.forEach((m,i)=>{const b=$(`<button><b>${ic(m.id)} ${m.t}</b>${st.done[m.id]?' <span class="ok-t">'+ic('ok')+'</span>':''}<br><span class="mut">${m.sub}${st.score[m.id]?' · quiz '+st.score[m.id]:''}</span></button>`);b.onclick=()=>page(m.id);g.appendChild(b)});
+  const r=$(`<p><button>${ic('reset')} Recommencer à zéro</button></p>`);r.onclick=()=>{st={done:{},score:{}};save();page('home')};
+  main.append(g,r)}
+ else{
+  const i=MODULES.findIndex(m=>m.id===id),m=MODULES[i];
+  main.append($(`<h1>${ic(m.id,'big')} ${m.t}</h1>`),$(`<div class="card idea">${ic('bulb')}<div>${m.idea}</div></div>`));
+  m.blocks.forEach(([k,v])=>{
+   if(k==='h')main.append($(`<h2>${ic(hIcon(v))} ${v}</h2>`));
+   else if(k==='html')main.append($(`<div class="scroll">${v}</div>`));
+   else if(k==='code'){const p=document.createElement('pre');p.textContent=v;main.append(p)}
+   else if(k==='anim')main.append(anim(v));
+   else if(k==='quiz')main.append(quiz(m.id,v));
+   else if(k==='cli')main.append(cli(v));
+   else if(k==='w')main.append(WIDGETS[v]())
+   else if(k==='simple')main.append($(`<div class="card simple"><b>${ic('chat')} En simple</b><br>${v}</div>`))
+   else if(k==='def'){const g=$('<div class="defs"></div>');v.forEach(([t,d])=>{const c=$(`<details class="def"><summary>${t}</summary><div></div></details>`);c.lastChild.textContent=d;c.open=true;g.appendChild(c)});
+     const sw=$('<p><button>Mode test : cacher les définitions</button></p>');sw.firstChild.onclick=()=>{const o=g.querySelector('.def').open;g.querySelectorAll('.def').forEach(e=>e.open=!o);sw.firstChild.textContent=o?'Tout afficher':'Mode test : cacher les définitions'};main.append(sw,g)}
+   else if(k==='steps'){const o=$('<ol class="steps"></ol>');v.forEach(([t,d,c])=>{const li=$(`<li><b></b><div></div></li>`);li.firstChild.textContent=t;li.children[1].textContent=d;if(c){const p=document.createElement('pre');p.textContent=c;li.appendChild(p)}o.appendChild(li)});main.append(o)}});
+  const d=$(`<p><button class="go">${st.done[id]?ic('ok')+' Maîtrisé (annuler)':'Je maîtrise ce module'}</button> <button>${i<MODULES.length-1?'Module suivant '+ic('right'):'Retour à l’accueil'}</button></p>`);
+  const [a,n]=d.querySelectorAll('button');
+  a.onclick=()=>{st.done[id]=!st.done[id];save();a.innerHTML=st.done[id]?ic('ok')+' Maîtrisé (annuler)':'Je maîtrise ce module'};
+  n.onclick=()=>page(i<MODULES.length-1?MODULES[i+1].id:'home');
+  main.append(d)}
+ window.scrollTo(0,0);
+}
+[{id:'home',n:'Accueil'},...MODULES.map(m=>({id:m.id,n:m.n}))].forEach(x=>{const b=$(`<button data-id="${x.id}">${ic(x.id)}<span>${x.n}</span></button>`);b.onclick=()=>page(x.id);nav.appendChild(b)});
+bar();page('home');
+})();
