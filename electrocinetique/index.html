@@ -527,6 +527,7 @@ aside#side{background:#fff;color:var(--ink);border-right:1px solid var(--line)}
   <div class="brand"><span class="logo"><span data-i="zap"></span></span><span><b>Électrocinétique</b><small>Nodale et mailles · Révision Joëlle</small></span><button id="sclose" class="ib" aria-label="Fermer le menu"><span data-i="x"></span></button></div>
   <div class="sscroll">
     <a class="hubl" href="../">← Tableau de bord</a>
+    <a class="hubl" href="lot-2/">Lot 2 : Haute tension →</a>
     <nav class="dest" id="dest" aria-label="Destinations"></nav>
     <div id="prog"></div>
     <div id="menu"></div>
@@ -1783,7 +1784,7 @@ const VIEWS={
   return `<h2 class="sr">Accueil</h2>${res}<div class="dash">
 <section class="quick"><h3>Accès rapides</h3><ul class="rows">${Q.map(([id,l,ic])=>`<li><button onclick="goto('${id}')"><span class="qi">${IC(ic)}</span><span class="ct">${l}</span>${IC('chevron-right','chev')}</button></li>`).join('')}</ul></section>
 <section class="chaps"><h3>Progression par chapitre</h3><ul class="rows">${GROUPS.map((g,gi)=>{if(gi===0)return '';const [num,t]=splitH(g.h),d=nDone(g.items),T=g.items.length;return `<li><button onclick="openGroup(${gi})"><span class="cn">${num}</span><span class="ct">${t}</span><span class="cc">${d} / ${T}</span><span class="cb" aria-hidden="true"><i style="width:${Math.round(100*d/T)}%"></i></span></button></li>`}).join('')}</ul></section>
-<section class="sum"><h3>Résumé</h3><ul class="rows"><li><span>Scènes terminées</span><b>${n} / ${tot}</b></li><li><span>Points</span><b>${points()}</b></li><li><span>Badges</span><b>${nBadges()} / ${BADGES.length}</b></li></ul><button class="btn sec" onclick="goto('badges')">${IC('award')}Voir les badges</button></section>
+<section class="sum"><h3>Résumé</h3><ul class="rows"><li><span>Scènes terminées</span><b>${n} / ${tot}</b></li><li><span>Points</span><b>${points()}</b></li><li><span>Badges</span><b>${nBadges()} / ${BADGES.length}</b></li></ul><button class="btn sec" onclick="goto('badges')">${IC('award')}Voir les badges</button><a class="btn sec" style="text-decoration:none" href="lot-2/">Lot 2 : Haute tension →</a></section>
 </div>`}},
  cours:{title:'Cours',html(){const open=GIDX[(lastPos()||{}).id]??1;
   return `<h2>Cours</h2>${GROUPS.map((g,gi)=>`<details class="cgrp"${gi===open?' open':''}><summary><span class="ct">${g.h}</span><span class="cc">${nDone(g.items)} / ${g.items.length}</span>${IC('chevron-down')}</summary><ul class="rows">${g.items.map(([id,nm])=>`<li><button onclick="goto('${id}')">${stH(id)}<span class="ct">${nm}</span>${IC('chevron-right','chev')}</button></li>`).join('')}</ul></details>`).join('')}
