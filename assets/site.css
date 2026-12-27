@@ -185,6 +185,8 @@ button{cursor:pointer}
 .crs.p .pb i{background:var(--pu)}
 .crs.b .pb i{background:var(--bl)}
 .crs.g .pb i{background:var(--gr)}
+.crs.t .pb i{background:#18A999}
+.crs.r .pb i{background:#E0457B}
 .crs .ft{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
 .crs .ft b{color:var(--text)}
 .soon{border:1.5px dashed var(--line);border-radius:var(--r);display:grid;place-items:center;text-align:center;color:var(--mut2);font-size:14px;padding:24px;min-height:180px}
