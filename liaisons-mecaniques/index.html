@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="fr" data-rj-sec="liaisons" data-rj-title="Liaisons mécaniques" data-rj-sub="Lire un mécanisme" data-rj-href="liaisons-mecaniques/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liaisons mécaniques : lire un mécanisme — Révision Joëlle</title>
+<meta name="theme-color" content="#FBF8F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2315172A'/%3E%3Cpath d='M36 8 18 36h11l-3 20 20-30H34z' fill='%23FFB020'/%3E%3C/svg%3E">
+<style>
+:root{
+ --ink:#15172A;--ink2:#1F2238;--ink3:#2B2F52;--cream:#F4F3EF;--paper:#FFFFFF;--line:#E4E2DA;--line2:#EDEBE4;--sand:#ECEAE2;
+ --acc:#FFB020;--accd:#8A5200;--accc:#FFF4DC;
+ --azur:#3B3FA8;--azurc:#ECEBFF;--vert:#1F8A55;--vert2:#3BB273;--vertc:#E1F5EA;--rouge:#C0392B;--rougec:#FDECEA;--violet:#6B3FA8;--violetc:#F1EAFB;
+ --orange:#B86E00;--orangec:#FFF4DC;--gris:#55546A;--mut:#55546A;--bg:#F4F3EF;
+ --onink:#E8E7F2;--onink2:#C3C2D8;
+ --side:288px;--top:64px;--tab:72px;--safe:env(safe-area-inset-bottom,0px);
+ --fh:"Bricolage Grotesque",Inter,system-ui,sans-serif;--fb:Inter,"Segoe UI",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+ --r-l:12px;--r-b:8px;--r-f:6px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fb);font-size:16px;line-height:1.6;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.noscroll{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.2;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-b)}
+.skip:focus{left:8px}
+svg.ic{width:20px;height:20px;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+[hidden]{display:none!important}
+
+/* ===== boutons ===== */
+.btn,.ctrl button,.nx button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-b);border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover,.ctrl button:hover,.nx button:hover{background:var(--ink3);border-color:var(--ink3)}
+.btn.sec,.ctrl button.sec,.nx button.sec{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.sec:hover,.ctrl button.sec:hover,.nx button.sec:hover{border-color:var(--ink);background:var(--paper)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.btn.acc:hover{background:#FFC04D;border-color:#FFC04D}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--azur);padding:0 8px}
+.btn.ghost:hover{background:var(--azurc)}
+.btn.lg{min-height:52px;padding:0 24px;font-size:17px}
+.btn:disabled,.ctrl button:disabled,.nx button:disabled{background:var(--line);border-color:var(--line);color:#6E6D80;cursor:default}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;border-radius:var(--r-b);border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;padding:0 10px}
+.ib:hover{border-color:var(--ink)}
+
+/* ===== structure ===== */
+#app{min-height:100vh}
+aside#side{position:fixed;z-index:40;left:0;top:0;bottom:0;width:var(--side);background:var(--ink);color:var(--onink);display:flex;flex-direction:column;overflow:hidden}
+.brand{display:flex;align-items:center;gap:12px;padding:20px 20px 16px}
+.brand .logo{width:40px;height:40px;border-radius:10px;background:var(--ink3);display:grid;place-items:center;color:var(--acc);flex:none}
+.brand .logo svg.ic{width:22px;height:22px}
+.brand b{display:block;font-family:var(--fh);font-size:20px;font-weight:800;color:#fff;line-height:1.15}
+.brand small{display:block;font-size:14px;color:var(--onink2);line-height:1.35;margin-top:2px}
+.brand #sclose{margin-left:auto;background:transparent;border-color:#3A3E62;color:var(--onink);display:none}
+.sscroll{flex:1;overflow-y:auto;padding:0 12px 16px;scrollbar-width:thin;scrollbar-color:#3A3E62 transparent}
+.dest{display:flex;flex-direction:column;gap:2px;padding:0 0 12px}
+.dbtn{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border:0;border-radius:var(--r-b);background:transparent;color:var(--onink);font-size:16px;font-weight:500;cursor:pointer;text-align:left}
+.dbtn:hover{background:var(--ink2)}
+.dbtn.on{background:var(--ink3);color:#fff;font-weight:600}
+.dbtn.on svg.ic{color:var(--acc)}
+#prog{background:var(--ink2);border-radius:var(--r-l);padding:16px;color:var(--onink2);font-size:15px;margin:4px 0 8px}
+#prog .pl{display:flex;justify-content:space-between;align-items:baseline}
+#prog .pl b{color:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+#prog .bar{height:8px;background:var(--ink3);border-radius:99px;margin-top:10px;overflow:hidden}
+#prog .bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+#pts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;color:var(--onink);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+#pts span{display:inline-flex;align-items:center;gap:6px}
+#pts svg.ic{width:18px;height:18px;color:var(--acc)}
+#menu{margin-top:8px}
+.grp{border-top:1px solid #2A2D4A}
+.grp:first-child{border-top:0}
+.gh{display:flex;width:100%;align-items:center;gap:8px;min-height:48px;padding:0 10px;border:0;background:none;color:var(--onink2);cursor:pointer;text-align:left;font-size:15px;font-weight:600}
+.gh:hover{color:#fff}
+.gh .t{flex:1}
+.gh .c{font-variant-numeric:tabular-nums;font-weight:500;color:#9C9BB8}
+.gh svg.ic{width:18px;height:18px;transition:transform .2s}
+.grp.open .gh svg.ic{transform:rotate(180deg)}
+.grp .items{display:none;padding:0 0 8px}
+.grp.open .items{display:block}
+.grp .items button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:10px 10px;min-height:44px;font-size:15.5px;line-height:1.35;color:var(--onink);cursor:pointer;border-radius:var(--r-b)}
+.grp .items button:hover{background:var(--ink2)}
+.grp .items button.on{background:var(--ink3);color:#fff;font-weight:600}
+.st{width:20px;height:20px;border-radius:50%;border:2px solid #5A5E85;flex:none;display:grid;place-items:center;color:#fff}
+.st svg.ic{width:13px;height:13px;stroke-width:3}
+.done>.st,.st.done{background:var(--vert2);border-color:var(--vert2)}
+.grp .items button.on .st{border-color:var(--acc)}
+.grp .items button.on.done .st{border-color:var(--vert2)}
+#reset{padding:12px;border-top:1px solid #2A2D4A}
+#reset button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:transparent;border:1px solid #3A3E62;color:var(--onink2);border-radius:var(--r-b);font-size:15px;cursor:pointer;padding:8px 12px;line-height:1.3}
+#reset button:hover{color:#fff;border-color:#5A5E85}
+#reset button.sure{background:#3A1E22;border-color:#E57373;color:#FFC9C9;font-weight:700}
+#scrim{position:fixed;inset:0;background:rgba(21,23,42,.55);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+
+#content{margin-left:var(--side);min-width:0;container-type:inline-size;padding-bottom:48px}
+#topbar{position:sticky;top:0;z-index:30;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 24px;background:rgba(244,243,239,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#burger{display:none}
+#burger span{font-weight:600}
+#crumb{font-size:16px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#crumb b{color:var(--ink);font-weight:600}
+#wrap{padding:24px;max-width:1240px}
+#tabbar{display:none}
+.hubl{display:block;margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--ink3);color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
+.hubl:hover{background:#363A63}
+.hubt{margin-left:auto;flex:none;font-size:14px;font-weight:600;color:var(--accd);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+
+/* ===== lecteur ===== */
+main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "panel" "player";gap:16px;align-items:start}
+@container (min-width:860px){main{grid-template-columns:minmax(0,600fr) minmax(0,480fr);grid-template-areas:"fig panel" "player panel";grid-template-rows:auto 1fr;gap:16px 24px}}
+.card{background:var(--paper);border-radius:var(--r-l);border:1px solid var(--line);overflow:hidden}
+.card h2{margin:0;padding:18px 20px;font-size:22px;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line2)}
+#figcard{grid-area:fig}
+#stitle{font-size:24px}
+.figwrap{position:relative}
+#svg{display:block;width:100%;height:auto}
+#zoombtn{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.92)}
+#panel{grid-area:panel}
+#ptitle{display:flex;align-items:center;gap:12px;border-bottom:0;padding:20px 20px 0;font-size:18px;font-weight:700}
+#ptitle .stp{color:var(--mut);font-family:var(--fb);font-weight:600;font-size:16px}
+.frac{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--fh);font-weight:800;font-variant-numeric:tabular-nums}
+.frac.sm{background:var(--ink);color:#fff;border-radius:var(--r-b);padding:4px 12px;font-size:20px;line-height:1.3}
+.frac.sm b:first-child{color:var(--acc)}
+.frac.sm i{font-style:normal;color:var(--onink2);font-weight:500}
+#stepbody{padding:12px 20px 24px;font-size:17px;line-height:1.65}
+#stepbody h3{margin:0 0 10px;font-size:22px;font-weight:800;color:var(--ink)}
+#stepbody p{margin:0 0 12px}
+#stepbody ul{padding-left:22px;margin:8px 0 12px}
+#player{grid-area:player;display:flex;flex-direction:column;gap:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepnav{display:flex;gap:8px}
+.dots{display:flex;flex-wrap:wrap;gap:0;margin:0 -4px}
+.dots i{display:grid;place-items:center;width:28px;height:44px;cursor:pointer}
+.dots i::before{content:"";width:10px;height:10px;border-radius:99px;background:#CFCCC1;transition:width .2s,background .2s}
+.dots i.done::before{background:var(--vert2)}
+.dots i.on::before{width:24px;background:var(--acc)}
+.dots i:hover::before{background:var(--ink3)}
+.nx{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ===== onglets d'exercice et chrono ===== */
+#extabs:empty{display:none}
+#extabs{display:flex;gap:4px;background:var(--sand);border-radius:10px;padding:4px;margin:0 0 16px;max-width:560px}
+#extabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:var(--r-b);background:transparent;color:var(--mut);font-weight:600;font-size:16px;cursor:pointer}
+#extabs button:hover:not(:disabled){color:var(--ink)}
+#extabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(21,23,42,.12)}
+#extabs button:disabled{cursor:not-allowed;color:#8B8A9C}
+#chal{margin:0 0 16px;padding:20px;border-radius:var(--r-l);background:var(--ink);color:var(--onink);font-size:16px}
+#chal[data-state=run],#chal[data-state=stopped]{position:sticky;top:calc(var(--top) + 8px);z-index:20;box-shadow:0 8px 24px rgba(21,23,42,.25)}
+#chal b{color:#fff}
+#chal .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#chal .row+.row{margin-top:12px}
+#chal .ch-t{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-size:20px;font-weight:800;color:#fff}
+#chal .ch-t svg.ic{color:var(--acc)}
+#chal .ch-lim{color:var(--onink2)}
+#chal .row .btn.acc:first-of-type{margin-left:auto}
+#chal .row.act .btn.acc{margin-left:0}
+#chal .tm{font-family:var(--fm);font-weight:700;font-size:40px;line-height:1;color:#fff;font-variant-numeric:tabular-nums;min-width:140px}
+#chal .tm.low{color:#FF8A80;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.5}}
+#chal .pb,.xbar .pb{flex:1;min-width:120px;height:8px;background:var(--ink3);border-radius:99px;overflow:hidden}
+#chal .pb i,.xbar .pb i{display:block;height:100%;background:var(--acc);border-radius:99px}
+#chal .note{margin-top:10px;color:var(--onink2);display:flex;gap:8px;align-items:flex-start}
+#chal .note svg.ic{width:18px;height:18px;margin-top:3px}
+#chal .note:empty{display:none}
+#chal .btn.sec{background:transparent;color:var(--onink);border-color:#4A4E75}
+#chal .btn.sec:hover{border-color:var(--onink)}
+#chal .ans{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+#chal .ans label{display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--onink);font-weight:600}
+#chal .ans input{width:140px;min-height:48px;padding:8px 12px;border:1px solid #4A4E75;background:var(--ink2);color:#fff;border-radius:var(--r-f);font:inherit;font-size:18px;font-variant-numeric:tabular-nums}
+#chal .ans input:focus{outline:3px solid var(--acc);outline-offset:1px}
+#chal .ans input.ok{border:2px solid var(--vert2);background:#173B2A}
+#chal .ans input.ko{border:2px solid #E57373;background:#3A1E22}
+#chal .won{display:inline-flex;align-items:center;gap:8px}
+#chal .won svg.ic{color:var(--vert2)}
+#qcmcard{margin-top:24px}
+#qcmcard .in{padding:8px 20px 20px}
+/* visibilité selon la vue */
+body[data-view=ex]:not([data-tab=defi]) #chal:not([data-state=run]):not([data-state=stopped]){display:none}
+body[data-view=ex]:not([data-tab=corr]) #player,body[data-view=ex]:not([data-tab=corr]) #ptitle{display:none}
+body[data-view=ex]:not([data-tab=corr]) #stepbody{padding-top:20px}
+body[data-view=ex][data-tab=enonce] #qcmcard{display:none}
+body[data-view=ex] .nx{margin-top:24px}
+body[data-view=home] .nx,body[data-view=hub] .nx{display:none}
+
+/* ===== laboratoires ===== */
+#labbox:empty{display:none}
+.lab{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:4px 16px;padding:16px 20px 8px;align-items:center;font-size:16px;border-top:1px solid var(--line2)}
+.lab span{display:flex;gap:12px;align-items:center}
+.lab input[type=range]{width:100%;height:44px;accent-color:var(--ink);cursor:pointer}
+.lab output{min-width:64px;text-align:right;font-weight:700;color:var(--azur);font-variant-numeric:tabular-nums}
+.res{display:flex;gap:8px;flex-wrap:wrap;padding:8px 20px 20px}
+.res div{background:var(--azurc);color:var(--ink);border-radius:var(--r-f);padding:10px 14px;font-size:16px}
+.res b{color:var(--azur)}
+
+/* ===== contenu pédagogique ===== */
+.eq{background:var(--azurc);color:var(--ink);padding:12px 16px;margin:10px 0;border-radius:var(--r-b);font-size:18px;overflow-x:auto}
+.good{background:var(--vertc);padding:12px 16px;margin:10px 0;border-radius:var(--r-b)}
+.warn{background:var(--rougec);padding:12px 16px;margin:10px 0;border-radius:var(--r-b)}
+.tip{background:var(--accc);color:#3A2600;padding:12px 16px;margin:10px 0;border-radius:var(--r-b)}
+.ex{background:var(--sand);padding:12px 16px;border-radius:var(--r-b);margin:8px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.9em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+b.r{color:var(--rouge)} b.g{color:var(--vert)} b.a{color:var(--azur)} b.o{color:var(--orange)}
+.mat{display:inline-grid;gap:2px 10px;padding:4px 10px;border-left:2px solid #333;border-right:2px solid #333;border-radius:6px;text-align:center;vertical-align:middle;font-size:17px}
+.mat span{padding:0 2px}
+/* SVG des circuits (inchangé) */
+.wire{stroke:#222;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sym{stroke:#222;stroke-width:2.4;fill:#fff}
+.lbl{font-size:15px;fill:#222}
+.cell{font-size:26px;fill:#1c2733;font-weight:600;text-anchor:middle}
+.cell.o{fill:#B86E00}.cell.g{fill:#9aa5b1}.cell.b{fill:#3B3FA8}.cell.r{fill:#B71C1C}
+.term{font-size:18px;fill:#1c2733;font-weight:600}.term.big{font-size:23px}.term.g{fill:#2E7D32}.term.r{fill:#B71C1C}
+.cap{font-size:14px;fill:#5F6B7A;text-anchor:middle}
+.big{font-size:19px;fill:#1c2733}
+.nodelbl{font-size:17px;font-weight:700;fill:#3B3FA8}
+.cur{font-size:15px;font-weight:700;fill:var(--rouge)}
+.grn{font-size:15px;font-weight:700;fill:var(--vert)}
+[data-s]{opacity:0;transition:opacity .6s;pointer-events:none}
+[data-s].show{opacity:1}
+.flow{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:0.1 15.9;animation:mv linear infinite}
+@keyframes mv{to{stroke-dashoffset:-16}}
+.halo{fill:none;stroke:#E59A00;stroke-width:3;stroke-dasharray:8 6;animation:hl 1.2s linear infinite}
+@keyframes hl{to{stroke-dashoffset:-28}}
+.box{fill:rgba(255,176,32,.08);stroke:#E59A00;stroke-width:3;stroke-dasharray:9 6;animation:hl 1.4s linear infinite}
+.hlp{fill:none;stroke:#E59A00;stroke-width:9;stroke-linecap:round;stroke-opacity:.45}
+.chip{fill:#fff;stroke:var(--rouge);stroke-width:1.5}
+.chipg{fill:#fff;stroke:var(--vert);stroke-width:1.5}
+.chipb{fill:#fff;stroke:var(--azur);stroke-width:1.5}
+
+/* ===== pages ===== */
+#page{font-size:17px;line-height:1.65}
+#page>h2{margin:0 0 12px;font-size:32px;font-weight:800;color:var(--ink)}
+#page h3{margin:32px 0 12px;font-size:22px;font-weight:800;color:var(--ink)}
+#page p{max-width:72ch}
+#page .lead{color:var(--mut);margin-top:0}
+.plan{border-collapse:collapse;width:100%;margin:8px 0;background:var(--paper);border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line)}
+.plan td,.plan th{border-bottom:1px solid var(--line2);padding:12px 14px;text-align:left;vertical-align:top;font-size:16px}
+.plan tr:last-child td{border-bottom:0}
+.plan th{background:var(--sand);color:var(--ink);font-weight:600}
+.plan a,.lnk{color:var(--azur);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.plan a:hover,.lnk:hover{text-decoration-thickness:2px}
+.plan input{width:24px;height:24px;accent-color:var(--vert);cursor:pointer;margin:0}
+.plan .intime{display:inline-flex;align-items:center;gap:6px;color:var(--vert);font-weight:700}
+.plan .intime svg.ic{width:18px;height:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:12px 0}
+.cd{border-radius:var(--r-l);padding:20px;font-size:16px;background:var(--paper);border:1px solid var(--line)}
+.cd h4{margin:0 0 8px;font-size:19px;font-weight:800}
+.cd.a{background:var(--azurc);border-color:transparent} .cd.a h4{color:var(--azur)}
+.cd.v{background:var(--vertc);border-color:transparent} .cd.v h4{color:var(--vert)}
+.cd.o{background:var(--accc);border-color:transparent} .cd.o h4{color:var(--ink)}
+.cd.r{background:var(--rougec);border-color:transparent} .cd.r h4{color:var(--rouge)}
+.cd.p{background:var(--violetc);border-color:transparent} .cd.p h4{color:var(--violet)}
+.cd.g{background:var(--paper);color:var(--mut)}
+.cd ul{margin:4px 0 0;padding-left:20px}
+.pill{display:inline-block;background:var(--accc);color:#5C3A00;border-radius:99px;padding:2px 10px;font-size:15px;font-weight:700;margin-left:6px}
+.score{font-family:var(--fh);font-size:24px;font-weight:800;color:var(--ink);margin:12px 0;font-variant-numeric:tabular-nums}
+
+/* ===== questions ===== */
+.q{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;margin:16px 0}
+.q>p{margin:0 0 14px;font-weight:600;font-size:18px;line-height:1.5}
+.q .qn{color:var(--mut);font-variant-numeric:tabular-nums}
+.q button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:8px 0;min-height:64px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-b);background:var(--paper);font-size:17px;line-height:1.4;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.q button .k{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mut);background:var(--cream)}
+.q button:hover:not(:disabled){border-color:var(--ink)}
+.q button:disabled{cursor:default;opacity:1}
+.q button.sel{border:2px solid var(--azur);background:var(--azurc)}
+.q button.sel .k{background:var(--azur);border-color:var(--azur);color:#fff}
+.q button.ok{border:2px solid var(--vert2);background:var(--vertc)}
+.q button.ok .k{background:var(--vert);border-color:var(--vert);color:#fff}
+.q button.ko{border:2px solid var(--rouge);background:var(--rougec)}
+.q button.ko .k{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.q button.ok::after,.q button.ko::after{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap;padding-left:8px}
+.q button.ok::after{content:"Bonne réponse";color:var(--vert)}
+.q button.ko::after{content:"Ta réponse";color:var(--rouge)}
+.q .ex{font-weight:400;display:none;margin-top:12px;font-size:16px;background:var(--cream);color:#2E2D40}
+.qone .q{display:none}
+.qone .q.cur{display:block}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px}
+.qhead #qpos{font-weight:600;font-variant-numeric:tabular-nums}
+.qhead .score{margin:0;font-size:20px}
+.qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.qbar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin:8px 0 16px}
+.qres{background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:24px;margin:16px 0}
+.qres .bignum b{color:#fff}
+.bignum{display:flex;flex-direction:column}
+.bignum b{font-family:var(--fh);font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.bignum span{margin-top:6px;color:inherit}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:16px 0 24px;padding:0}
+.facts div{display:flex;flex-direction:column}
+.facts dt{color:var(--mut);font-size:16px}
+.facts dd{margin:0;font-family:var(--fh);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.xbar{position:sticky;top:calc(var(--top) + 8px);z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:14px 16px;box-shadow:0 8px 24px rgba(21,23,42,.25)}
+.xbar .tm{font-family:var(--fm);font-weight:700;font-size:32px;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.xbar .tm.low{color:#FF8A80}
+.xbar .xpos{font-weight:600;font-variant-numeric:tabular-nums}
+.xh{margin-top:24px!important}
+.xmap{margin:8px 0 16px}
+.xmap summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-b);background:var(--paper);cursor:pointer;font-weight:600;list-style:none}
+.xmap summary::-webkit-details-marker{display:none}
+.xgrid{display:grid;grid-template-columns:repeat(5,minmax(44px,64px));gap:8px;margin-top:12px}
+.xgrid button{min-height:44px;border:1px solid var(--line);border-radius:var(--r-b);background:var(--paper);font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.xgrid button.ans{background:var(--azurc);border-color:var(--azur);color:var(--azur)}
+.xgrid button.on{outline:2px solid var(--ink);outline-offset:1px}
+.xres{background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:24px;margin-bottom:16px}
+.xres .bignum b{color:#fff}
+.xres .facts dt{color:var(--onink2)}
+.xres .facts dd{color:#fff}
+
+/* ===== accueil ===== */
+.resume{display:flex;align-items:center;gap:24px 32px;flex-wrap:wrap;background:var(--ink);color:var(--onink);border-radius:var(--r-l);padding:28px 28px;margin-bottom:24px;min-height:152px}
+.resume .r-txt{flex:1 1 280px;min-width:0}
+.resume h2{margin:0;font-family:var(--fb);font-size:16px;font-weight:600;color:var(--onink2);letter-spacing:0}
+.resume .r-title{margin:6px 0 4px;font-family:var(--fh);font-size:28px;font-weight:800;color:#fff;line-height:1.15}
+.resume .r-path{margin:0;color:var(--onink2)}
+.resume .frac{color:#fff;font-size:56px;line-height:1}
+.resume .frac b:first-child{color:var(--acc)}
+.resume .frac span{color:#6E6F96;font-weight:500}
+.resume .frac small{font-family:var(--fb);font-size:16px;font-weight:500;color:var(--onink2);margin-left:6px;align-self:flex-end}
+.dash{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"quick" "chaps" "sum";gap:24px}
+@container (min-width:860px){.dash{grid-template-columns:minmax(0,1fr) 304px;grid-template-areas:"chaps quick" "chaps sum";grid-template-rows:auto 1fr}}
+.dash h3{margin:0 0 8px!important;font-size:20px!important}
+.chaps{grid-area:chaps}
+.quick{grid-area:quick}
+.sum{grid-area:sum;align-self:start}
+.rows{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+.rows li+li{border-top:1px solid var(--line2)}
+.rows button,.rows a{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:10px 16px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font-size:16px;text-decoration:none}
+.rows button:hover,.rows a:hover{background:#FAF9F6}
+.rows .cn{width:28px;font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600;flex:none}
+.rows .ct{flex:1;min-width:0;font-weight:500}
+.rows .cc{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.rows .cb{width:88px;height:6px;background:var(--line);border-radius:99px;overflow:hidden;flex:none}
+.rows .cb i{display:block;height:100%;background:var(--vert2);border-radius:99px}
+.rows .chev{color:#9A99A8}
+.rows .qi{width:36px;height:36px;border-radius:var(--r-b);background:var(--cream);display:grid;place-items:center;flex:none}
+.quick .rows button{min-height:56px}
+.sum .rows li{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px}
+.sum .rows li b{font-family:var(--fh);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.sum .btn{margin-top:8px}
+.rows .st{border-color:#BDBAAE}
+.rows .sub{display:block;color:var(--mut);font-size:15px}
+.cgrp{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);margin:0 0 12px;overflow:hidden}
+.cgrp>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none;font-weight:600;font-size:17px}
+.cgrp>summary::-webkit-details-marker{display:none}
+.cgrp>summary .ct{flex:1}
+.cgrp>summary .cc{color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+.cgrp>summary svg.ic{transition:transform .2s;color:var(--mut)}
+.cgrp[open]>summary svg.ic{transform:rotate(180deg)}
+.cgrp .rows{border:0;border-top:1px solid var(--line2);border-radius:0}
+
+/* ===== badges ===== */
+.bighead{display:flex;gap:16px 48px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 16px}
+.bighead .bignum b{font-size:64px}
+.bighead .bignum.sm b{font-size:32px}
+.bighead .bignum span{color:var(--mut)}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@container (min-width:860px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bdg-c{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;display:flex;flex-direction:column;gap:6px}
+.bdg-c h4{margin:6px 0 0;font-size:18px;font-weight:800}
+.bdg-c p{margin:0;color:var(--mut);font-size:16px;line-height:1.45}
+.bdg-c .bdg{width:44px;height:44px;border-radius:10px;background:var(--cream);display:grid;place-items:center;color:var(--mut)}
+.bdg-c .bdg svg.ic{width:24px;height:24px}
+.bdg-c .stt{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
+.bdg-c.got{background:var(--vertc);border-color:transparent}
+.bdg-c.got .bdg{background:var(--paper);color:var(--vert)}
+.bdg-c.got .stt{color:var(--vert)}
+.bdg-c.master{flex-direction:row;align-items:center;gap:16px;margin:4px 0 8px}
+.bdg-c.master h4{margin:0}
+.bdg-c.master.got{background:var(--ink);color:#fff}
+.bdg-c.master.got p{color:var(--onink2)}
+.bdg-c.master.got .bdg{background:var(--ink3);color:var(--acc)}
+
+/* ===== agrandissement ===== */
+#zoom{position:fixed;inset:0;z-index:60;background:rgba(21,23,42,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+#zoom .zin{background:var(--paper);border-radius:var(--r-l);width:min(1400px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(21,23,42,.35)}
+#zoom .zhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line2);font-weight:600}
+#zoom .zbody{overflow:auto;-webkit-overflow-scrolling:touch}
+#zoom .zbody svg{display:block;width:100%;height:auto;min-width:880px}
+
+/* ===== tablette : menu repliable ===== */
+@media (max-width:1099px){
+ aside#side{width:320px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:none}
+ aside#side.open{transform:none;box-shadow:0 0 40px rgba(21,23,42,.35)}
+ aside#side.open~#scrim{opacity:1;pointer-events:auto}
+ .brand #sclose{display:inline-flex}
+ #content{margin-left:0}
+ #burger{display:inline-flex}
+}
+/* ===== mobile : barre d'onglets ===== */
+@media (max-width:759px){
+ :root{--top:56px}
+ #topbar{padding:0 16px}
+ #burger{display:none}
+ aside#side{width:100%}
+ aside#side .dest{display:none}
+ #wrap{padding:16px 16px calc(var(--tab) + var(--safe) + 24px)}
+ #tabbar{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(var(--tab) + var(--safe));padding:0 4px var(--safe);background:var(--ink2);border-top:1px solid #2A2D4A}
+ #tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--onink2);font-size:clamp(13px,3.9vw,16px);font-weight:600;letter-spacing:-.01em;cursor:pointer;border-radius:10px;margin:6px 0;padding:0 2px}
+ #tabbar button svg.ic{width:22px;height:22px}
+ #tabbar button.on{background:var(--ink3);color:#fff}
+ #tabbar button.on svg.ic{color:var(--acc)}
+ body[data-view=scene] .stepnav,body[data-view=ex][data-tab=corr] .stepnav{position:fixed;z-index:29;left:0;right:0;bottom:calc(var(--tab) + var(--safe));height:64px;padding:10px 16px;background:var(--cream);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(21,23,42,.06)}
+ .stepnav button{flex:1}
+ body[data-view=scene] #wrap,body[data-view=ex][data-tab=corr] #wrap{padding-bottom:calc(var(--tab) + var(--safe) + 64px + 16px)}
+ #stitle{font-size:20px;padding:14px 16px}
+ #ptitle{padding:16px 16px 0}
+ #stepbody{padding:10px 16px 20px}
+ .lab{grid-template-columns:1fr;padding:12px 16px 4px}
+ .lab label{margin-top:8px;font-weight:600}
+ #chal{padding:16px}
+ #chal[data-state=run] .tm,#chal[data-state=stopped] .tm{font-size:32px;min-width:0}
+ #chal .row.act .btn{flex:1}
+ #chal .row .btn.acc:first-of-type{margin-left:0}
+ .nx{flex-direction:column}
+ .nx button{width:100%}
+ #page>h2{font-size:28px}
+ .resume{padding:20px;gap:16px;min-height:176px}
+ .resume .r-title{font-size:24px}
+ .resume .frac{font-size:44px}
+ .resume .btn{width:100%}
+ .rows .cb{width:56px}
+ .plan.chk tr{display:grid;grid-template-columns:40px 1fr;gap:4px 8px;padding:12px 14px;border-bottom:1px solid var(--line2)}
+ .plan.chk tr:last-child{border-bottom:0}
+ .plan.chk th,.plan.chk tr:first-child{display:none}
+ #chal[data-state=run] .row.act{flex-wrap:nowrap}
+ #chal .row.act .btn{padding:0 12px;min-width:0;white-space:normal;text-align:center;line-height:1.25}
+ #chal[data-state=stopped] .row.act .btn{flex:1 1 100%}
+ #chal .ans label{flex:1 1 120px}
+ #chal .ans input{width:100%}
+ #chal[data-state=run] .note{display:none}
+ #chal[data-state=run] .row+.row{margin-top:12px}
+ .plan.chk td{border:0;padding:0}
+ .plan.chk td:first-child{grid-row:span 2;padding-top:2px}
+ .plan.chk td:last-child{color:var(--mut)}
+ .q{padding:16px}
+ .qnav .btn{flex:1}
+ .xbar{gap:10px 12px}
+ .xbar .pb{order:3;flex-basis:100%}
+ .xbar .btn{margin-left:auto}
+ #zoom{padding:0}
+ #zoom .zin{border-radius:0;height:100%}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important}
+ #chal .tm.low{animation:none}
+}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
+</style>
+
+
+
+<link id="rj-font" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="rj-theme">/* ===== Thème Révision Joëlle (identité commune) ===== */
+:root{
+ --ink:#1E1B2E;--ink2:#2B2550;--ink3:#3A3270;--cream:#FBF8F4;--paper:#FFFFFF;--line:#EEE8E1;--line2:#F5F0EA;--sand:#F6EFE8;--bg:#FBF8F4;
+ --acc:#E98A52;--accd:#B4561F;--accc:#FDEBDF;
+ --azur:#5A49D6;--azurc:#EFEBFF;--violet:#5A49D6;--violetc:#EFEBFF;--vert:#138A4C;--vert2:#1DB563;--vertc:#E3F6EB;--rouge:#C83B3B;--rougec:#FDECEC;
+ --orange:#B4561F;--orangec:#FDEBDF;--mut:#6E6A80;--gris:#6E6A80;--onink:#EDEAFB;--onink2:#C9C3EA;
+ --fh:"Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif;
+ --r-l:20px;--r-b:12px;--r-f:10px;--side:272px
+}
+body{font-size:15.5px}
+h1,h2,h3,h4{letter-spacing:-.01em}
+/* barre latérale claire */
+aside#side{background:#fff;color:var(--ink);border-right:1px solid var(--line)}
+.brand .logo{background:var(--accc);color:var(--acc)}
+.brand b{color:var(--ink);font-weight:700}
+.brand small{color:var(--mut)}
+.brand #sclose{border-color:var(--line);color:var(--ink)}
+.sscroll{scrollbar-color:var(--line) transparent}
+.hubl{background:var(--azurc)!important;color:var(--azur)!important;border-radius:12px!important}
+.hubl:hover{background:#E2DCFF!important}
+.dbtn{color:var(--mut);border-radius:12px}
+.dbtn:hover{background:var(--line2);color:var(--ink)}
+.dbtn.on{background:var(--accc);color:var(--accd)}
+.dbtn.on svg.ic{color:var(--acc)}
+#prog{background:var(--accc);border:1.5px solid #F2B48E;color:var(--mut)}
+#prog .pl b{color:var(--ink)}
+#prog .bar{background:#FFF6F0}
+#pts{color:var(--ink)}
+.grp{border-top:1px solid var(--line2)}
+.gh{color:var(--mut)}
+.gh:hover{color:var(--ink)}
+.gh .c{color:#9A96A8}
+.grp .items button{color:var(--ink)}
+.grp .items button:hover{background:var(--line2)}
+.grp .items button.on{background:var(--azurc);color:var(--azur)}
+.st{border-color:#CFC9D9;color:#fff}
+#reset{border-top:1px solid var(--line2)}
+#reset button{border-color:var(--line);color:var(--mut);border-radius:12px}
+#reset button:hover{color:var(--ink);border-color:#CFC9D9}
+#reset button.sure{background:var(--rougec);border-color:var(--rouge);color:var(--rouge)}
+/* barre du haut */
+#topbar{background:rgba(251,248,244,.92)}
+.hubt{border-radius:12px!important;color:var(--azur)!important;background:var(--azurc);border-color:transparent!important}
+/* cartes et boutons */
+.card,.rows,.cgrp,.plan,.cd,.q,.bdg-c{border-radius:var(--r-l)}
+.card{box-shadow:0 1px 2px rgba(30,27,46,.04),0 8px 28px rgba(30,27,46,.06)}
+.btn,.ctrl button,.nx button{border-radius:14px;font-weight:600}
+.btn.acc{color:#fff}
+.btn.acc:hover{background:#DD7A40;border-color:#DD7A40}
+.resume{background:linear-gradient(135deg,#2B2550,#4A3C9A);border-radius:24px}
+.resume .frac b:first-child{color:#FFC7A6}
+#chal,.xbar,.qres,.xres{background:#2B2550}
+.dots i.on::before{background:var(--acc)}
+#extabs{background:#F1ECE6;border-radius:14px}
+#extabs button{border-radius:11px}
+.rows .qi{background:var(--accc);color:var(--acc)}
+.rows .cb i,.cgrp .rows .cb i{background:var(--acc)}
+.tip{color:#5A2A0C}
+.pill{color:var(--accd)}
+/* barre d'onglets mobile : flottante et claire */
+@media (max-width:759px){
+ #tabbar{background:#fff!important;border:1px solid var(--line)!important;border-radius:22px;left:12px!important;right:12px!important;bottom:calc(10px + var(--safe))!important;height:70px!important;padding:7px!important;box-shadow:0 10px 30px rgba(30,27,46,.12)}
+ #tabbar button{font-size:11.5px!important;gap:2px!important;color:#9A96A8!important;margin:0!important;border-radius:16px!important}
+ #tabbar button.on{background:var(--accc)!important;color:var(--accd)!important}
+ #tabbar button.on svg.ic{color:var(--acc)!important}
+}
+
+/* ===== Liaisons mécaniques ===== */
+#gl{display:none;position:relative;background:linear-gradient(180deg,#FBF9FF,#F1EDFB);min-height:180px}
+body[data-fig=gl] #gl,body[data-fig=both] #gl{display:block}
+body[data-fig=gl] #svg,body[data-fig=gl] #zoombtn,body[data-fig=both] #zoombtn{display:none}
+.gl3{display:block;width:100%;cursor:grab;touch-action:pan-y}.gl3:active{cursor:grabbing}
+.hint3d{position:absolute;right:10px;top:8px;font-size:12.5px;color:#6E6985;background:rgba(255,255,255,.8);border-radius:99px;padding:2px 10px;pointer-events:none}
+.no3d{padding:32px 20px;margin:0;color:var(--mut)}
+.gnode{font-size:24px;font-weight:700;fill:#fff}
+.gl1{font-size:15px;font-weight:700;fill:#2A2540}.gl2{font-size:14px;fill:#55506B;font-weight:600}
+.schl{font-size:22px;font-weight:700}.schn{font-size:14px;fill:#55506B;font-style:italic}
+.pc{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:99px;color:#fff;font-weight:700;font-size:15px;padding:0 6px;vertical-align:middle}
+.v1{color:#6A64A0}.v2{color:#C2571B}
+/* tableau T/R */
+.tr{border-collapse:separate;border-spacing:4px;margin:8px 0}
+.tr th{font-weight:700;padding:4px 8px;font-size:15px;color:var(--mut)}
+.tr td{min-width:46px;height:34px;text-align:center;border-radius:8px;font-weight:700;font-size:15px}
+.tr td.y{background:#D9F5E4;color:#0B6B37}.tr td.n{background:#F1EEEA;color:#77738A}
+.tr.big{width:100%;border-spacing:6px;table-layout:fixed;margin:4px 0}.tr.big th:first-child{width:44px;font-size:20px}
+.tr.big td{padding:0;height:auto}
+.tr.big button{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);font-weight:700;font-size:17px;cursor:pointer;color:var(--ink);transition:background .15s,transform .1s}
+.tr.big button:active{transform:scale(.97)}.tr.big button.y{background:#D9F5E4;border-color:#1DB563;color:#0B6B37}.tr.big button.n{background:#FBE4E6;border-color:#E9A5AC;color:#A32231}
+.tr.big button.act{box-shadow:0 0 0 3px rgba(124,108,224,.35)}.tr.big button.ko{outline:3px solid var(--rouge);outline-offset:1px}
+.tr.ct th:first-child{width:84px;font-size:15px}.tr.ct button{font-size:14px;padding:4px;line-height:1.2}
+.mob{padding:14px 20px 20px;border-top:1px solid var(--line2)}.mobt{margin:0 0 6px}.mobm{min-height:28px;margin:8px 0}
+.mobm b.g{color:var(--vert)}.mobm b.r{color:var(--rouge)}
+.lmod{color:var(--mut);margin-top:-6px!important}.lone{font-size:19px;line-height:1.5}
+.lfi{margin:0 0 12px;display:grid;gap:8px}.lfi dt{font-size:14px;color:var(--mut)}.lfi dd{margin:0;font-weight:500}
+.lh{margin:16px 0 4px;font-size:18px}
+.syms{display:flex;gap:10px;flex-wrap:wrap}.syms figure{margin:0;flex:1 1 90px;max-width:150px;text-align:center}.syms figcaption{font-size:13px;color:var(--mut)}
+.sy{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sy.one{max-width:190px}.sy.xl{max-width:300px;margin:0 auto;border:0}
+.lkey{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lkey span{width:14px;height:14px;border-radius:4px;margin-left:6px}
+.lrow{display:flex;gap:6px;margin-bottom:8px}
+.cmpr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.cmpr figure{margin:0;max-width:170px}.cmpr figcaption{font-size:13.5px;line-height:1.3;color:var(--mut)}.cmpr .op{font-size:26px}
+.segb{display:flex;gap:8px;padding:12px 20px 4px;flex-wrap:wrap}#page .segb{padding:0;margin:12px 0}
+.segb button{flex:1 1 100px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:600;cursor:pointer}
+.segb button.on{background:var(--accc);border-color:var(--acc);color:var(--accd)}
+.duo{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:8px 0}.duo .cd{height:100%}.ou{color:var(--mut);font-weight:600}
+@media (max-width:640px){.duo{grid-template-columns:1fr}.ou{text-align:center}}
+.memt .ms{min-width:300px}.memt .ms .sy{display:inline-block;width:92px;margin-right:6px}.big2{font-size:22px}.tw{overflow-x:auto}
+/* jeux */
+#page .rows+.btn,#page .rows+p,#page .rows+div{margin-top:14px}
+.gcard{padding:0;margin:12px 0}.gcard .glb{position:relative;background:linear-gradient(180deg,#FBF9FF,#F1EDFB)}.gcard .qf{padding:18px}.gcard .tr{padding:0 12px 14px}
+.qq{margin:0;padding:14px 18px;font-weight:600;font-size:18px}.qq.big{font-size:22px;line-height:1.35}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.opts button{min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);font-weight:600;font-size:16px;cursor:pointer;padding:8px}
+.opts button.ok{background:#D9F5E4;border-color:#1DB563;color:#0B6B37}.opts button.ko{background:#FBE4E6;border-color:#D93A4A;color:#A32231}
+.clr li{display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}.clr li .ct{flex:1 1 150px}.clr li.ok{background:#EAF9F0}.clr li.ko{background:#FDEEEF}
+.num{min-width:34px;height:30px;border:2px solid var(--ink);border-radius:99px;display:grid;place-items:center;font-weight:700;font-size:14px;padding:0 6px}
+.cbs{display:flex;gap:8px}.cbs button{width:44px;height:44px;border-radius:12px;border:2.5px solid var(--c);background:#fff;font-weight:700;cursor:pointer}.cbs button.on{background:var(--c);color:#fff}
+.sels{display:flex;gap:8px;flex-wrap:wrap}.sels select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:#fff;max-width:170px}
+.g2c{display:grid;gap:12px;grid-template-columns:1fr}@container (min-width:860px){.g2c{grid-template-columns:1fr 1fr}}.ggr{display:block;width:100%}
+#qfb .btn{margin-top:4px}
+.qnav .btn{min-width:0;padding:0 12px}
+@media (max-width:759px){.memt .ms{min-width:0;width:78px}.memt .ms .sy{display:block;width:66px;margin:0 0 4px}.memt td,.memt th{padding-left:8px;padding-right:8px}.qnav .btn{font-size:15px;padding:0 8px;gap:6px}}
+</style>
+</head>
+<body data-view="home">
+<a class="skip" href="#wrap">Aller au contenu</a>
+<div id="app">
+<aside id="side" aria-label="Navigation du cours">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 5V2M12 22v-3M5 12H2M22 12h-3M7.050 7.050 4.900 4.900M19.100 19.100l-2.150-2.150M7.050 16.950 4.900 19.100M19.100 4.900l-2.150 2.150"/></svg></span><span><b>Liaisons mécaniques</b><small>Lire un mécanisme</small></span><button id="sclose" class="ib" aria-label="Fermer le menu"><span data-i="x"></span></button></div>
+  <div class="sscroll">
+    <a class="hubl" href="../">← Tableau de bord</a>
+    <nav class="dest" id="dest" aria-label="Destinations"></nav>
+    <div id="prog"></div>
+    <div id="menu"></div>
+  </div>
+  <div id="reset"><button id="rbtn" data-reset></button></div>
+</aside>
+<div id="scrim"></div>
+<div id="content">
+  <header id="topbar"><button id="burger" class="ib" aria-label="Ouvrir le menu" aria-controls="side" aria-expanded="false"><span data-i="menu"></span><span>Menu</span></button><span id="crumb"></span><a class="hubt" href="../" aria-label="Retour au tableau de bord Révision Joëlle">← Tableau de bord</a></header>
+  <div id="wrap" tabindex="-1">
+  <div id="extabs" role="tablist" aria-label="Exercice"></div>
+  <div id="chal" style="display:none" aria-live="polite"></div>
+  <main id="main">
+    <section class="card" id="figcard"><h2 id="stitle"></h2><div class="figwrap"><div id="gl"></div><svg id="svg" viewBox="0 0 780 340"></svg><button id="zoombtn" class="ib" aria-label="Agrandir le schéma"><span data-i="maximize-2"></span></button></div><div id="labbox"></div></section>
+    <section class="card" id="panel" aria-live="polite">
+      <h2 id="ptitle">Explication</h2>
+      <div id="stepbody"></div>
+    </section>
+    <div id="player">
+      <div class="ctrl"><div class="stepnav"><button id="prev" class="sec"><span data-i="arrow-left"></span>Précédent</button><button id="next">Suivant<span data-i="arrow-right"></span></button></div><button id="replay" class="sec"><span data-i="rotate-ccw"></span>Recommencer</button><button id="auto" class="sec"></button></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </main>
+  <div id="page" style="display:none"></div>
+  <div id="qcmcard" class="card" style="display:none"></div>
+  <div class="nx"><button id="sprev" class="sec"><span data-i="arrow-left"></span>Scène précédente</button><button id="snext">Scène suivante<span data-i="arrow-right"></span></button></div>
+  </div>
+</div>
+<nav id="tabbar" aria-label="Navigation principale"></nav>
+</div>
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Schéma agrandi"><div class="zin"><div class="zhead"><span>Schéma agrandi</span><button class="ib" id="zclose" aria-label="Fermer"><span data-i="x"></span></button></div><div class="zbody"></div></div></div>
+<script src="../assets/three-rj.js"></script>
+<script>
+
+/* ---------- icônes au trait (Lucide) ---------- */
+const ICONS={
+ 'house':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ 'book-open':'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+ 'pencil-line':'<path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+ 'clipboard-check':'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ 'award':'<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>',
+ 'menu':'<path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/>',
+ 'x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ 'chevron-right':'<path d="m9 18 6-6-6-6"/>',
+ 'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+ 'arrow-left':'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+ 'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ 'play':'<polygon points="6 3 20 12 6 21 6 3"/>',
+ 'pause':'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+ 'rotate-ccw':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+ 'maximize-2':'<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+ 'lock':'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ 'check':'<path d="M20 6 9 17l-5-5"/>',
+ 'circle-check':'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+ 'circle-x':'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+ 'timer':'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+ 'zap':'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+ 'target':'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ 'flag':'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+ 'graduation-cap':'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+ 'rocket':'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+ 'layers':'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+ 'network':'<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+ 'repeat':'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+ 'trophy':'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+ 'star':'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+ 'triangle-alert':'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ 'calendar-check':'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+ 'file-text':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+ 'list-checks':'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+ 'list':'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>'
+};
+const IC=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[n]||''}</svg>`;
+function paintIcons(root){(root||document).querySelectorAll('span[data-i]').forEach(e=>{e.outerHTML=IC(e.dataset.i)})}
+
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("svg");
+let SC=null, step=0, timer=null;
+
+/* ---------- petites fonctions de dessin ---------- */
+function mk(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!==undefined)e.textContent=txt;return e}
+function add(node,range){ // range "a-b" ou "a" : étapes où l'élément est visible
+  if(range!==undefined&&range!==null){node.dataset.s=range;}
+  svg.appendChild(node);return node}
+function inRange(r,s){const p=String(r).split("-");const a=+p[0],b=p.length>1?+p[1]:a;return s>=a&&s<=b}
+function wire(pts,range){return add(mk("path",{class:"wire",d:"M"+pts.map(p=>p.join(",")).join(" L")}),range)}
+function dot(x,y,range){return add(mk("circle",{cx:x,cy:y,r:4.5,fill:"#111"}),range)}
+function text(x,y,s,cls,range,anchor){return add(mk("text",{x,y,class:cls||"lbl","text-anchor":anchor||"middle"},s),range)}
+function zig(x1,y1,x2,y2,body=58){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,lead=(L-body)/2;
+  const P=[[x1,y1],[x1+ux*lead,y1+uy*lead]];const n=6;
+  for(let i=0;i<n;i++){const t=lead+body*(i+.5)/n,a=(i%2?-1:1)*9;P.push([x1+ux*t+nx*a,y1+uy*t+ny*a])}
+  P.push([x2-ux*lead,y2-uy*lead],[x2,y2]);return P}
+function resistor(x1,y1,x2,y2,label,side,range){wire(zig(x1,y1,x2,y2),range);
+  const mx=(x1+x2)/2,my=(y1+y2)/2;
+  if(y1===y2)text(mx,my-18,label,"lbl",range);
+  else text(mx+(side==="l"?-18:18),my+5,label,"lbl",range,side==="l"?"end":"start")}
+function vsrc(cx,cy,vert,plusFirst,label,side,range){ // plusFirst : borne + vers le haut (vert) / la gauche (horiz)
+  add(mk("circle",{class:"sym",cx,cy,r:17}),range);
+  const o=7;
+  if(vert){text(cx,cy+(plusFirst?-o:o)+5,"+","lbl",range);text(cx,cy+(plusFirst?o:-o)+5,"−","lbl",range)}
+  else{text(cx+(plusFirst?-o:o),cy+5,"+","lbl",range);text(cx+(plusFirst?o:-o),cy+5,"−","lbl",range)}
+  if(label){ if(vert)text(cx+(side==="l"?-26:26),cy+5,label,"lbl",range,side==="l"?"end":"start"); else text(cx,cy-26,label,"lbl",range)}}
+function isrc(cx,cy,dir,label,side,range){ // dir : "up" ou "down"
+  add(mk("circle",{class:"sym",cx,cy,r:17}),range);
+  const s=dir==="up"?1:-1;
+  add(mk("path",{d:`M${cx},${cy+11*s} L${cx},${cy-11*s} M${cx-6},${cy-5*s} L${cx},${cy-11*s} L${cx+6},${cy-5*s}`,stroke:"#222","stroke-width":2.4,fill:"none","stroke-linecap":"round"}),range);
+  if(label)text(cx+(side==="l"?-26:26),cy+5,label,"lbl",range,side==="l"?"end":"start")}
+function ground(x,y,range){const g=[mk("path",{class:"wire",d:`M${x},${y} L${x},${y+10} M${x-14},${y+10} L${x+14},${y+10} M${x-9},${y+16} L${x+9},${y+16} M${x-4},${y+22} L${x+4},${y+22}`})];g.forEach(n=>add(n,range))}
+function flow(pts,amps,color,range,w){ // pts dans le sens du courant ; vitesse ∝ amps
+  const p=add(mk("path",{class:"flow",d:"M"+pts.map(q=>q.join(",")).join(" L"),stroke:color||"#E65100","stroke-width":w||5}),range);
+  const sp=Math.max(10,20*Math.abs(amps));p.style.animationDuration=(16/sp)+"s";return p}
+function chip(x,y,s,cls,range,w){const wd=w||s.length*8.6+14;
+  add(mk("rect",{x:x-wd/2,y:y-15,width:wd,height:24,rx:7,class:cls||"chip"}),range);
+  return text(x,y+2,s,"cur",range)}
+function arrow(x1,y1,x2,y2,col,range){const a=Math.atan2(y2-y1,x2-x1),h=9;return add(mk('path',{d:`M${x1},${y1} L${x2},${y2} M${x2-h*Math.cos(a-0.5)},${y2-h*Math.sin(a-0.5)} L${x2},${y2} L${x2-h*Math.cos(a+0.5)},${y2-h*Math.sin(a+0.5)}`,stroke:col,'stroke-width':4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}),range)}
+function clear(){while(svg.firstChild)svg.removeChild(svg.firstChild)}
+function F(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`}
+
+const SCENES=[];
+/* =====================  MOTEUR 3D  ===================== */
+const T=window.T3||null;
+const COL={s1:'#A8A4C8',s2:'#E98A52',ok:'#1DB563',ko:'#D93A4A',hot:'#FFC53D'};
+const CALM=(()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}})();
+/* repères du cours : Z vers le haut (contacts) ou Y vers le haut (arbres) */
+const FR={Z:{X:[0,0,1],Y:[1,0,0],Z:[0,1,0]},Y:{X:[1,0,0],Y:[0,1,0],Z:[0,0,1]}};
+const AXC={X:'#E0503F',Y:'#1DA35A',Z:'#4B6FE8'};
+const M3=(()=>{
+  let rd=null,cv=null,ok=!!T,cur=null,raf=0,last=0,giz=null;
+  function init(){if(rd||!ok)return ok;
+    try{cv=document.createElement('canvas');cv.className='gl3';cv.setAttribute('role','img');cv.setAttribute('aria-label','Vue 3D : fais glisser pour tourner');
+      rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.autoClear=false;drag()}
+    catch(e){ok=false;rd=null}return ok}
+  function drag(){let p=null;
+    cv.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);if(cur)cur.idle=false});
+    cv.addEventListener('pointermove',e=>{if(!p||!cur)return;cur.th-=(e.clientX-p[0])*.009;cur.ph=Math.max(.12,Math.min(1.5,cur.ph-(e.pointerType==='touch'?0:(e.clientY-p[1])*.008)));p=[e.clientX,e.clientY];if(CALM)frame(performance.now())});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(k=>cv.addEventListener(k,()=>p=null))}
+  function label(txt,col,size){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+    if(size==='num'){x.beginPath();x.arc(64,64,52,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=8;x.strokeStyle=col;x.stroke();x.fillStyle='#2A2540';x.font='700 62px Poppins,sans-serif'}
+    else{x.fillStyle=col;x.font='700 88px Poppins,sans-serif'}
+    x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,68);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;
+    const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.renderOrder=30;return s}
+  function gizmo(fr){const s=new T.Scene(),c=new T.PerspectiveCamera(30,1,.1,50);
+    Object.keys(FR[fr]).forEach(k=>{const d=new T.Vector3(...FR[fr][k]),m=new T.MeshBasicMaterial({color:AXC[k]}),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d);
+      const a=new T.Mesh(new T.CylinderGeometry(.05,.05,1,10),m);a.position.copy(d).multiplyScalar(.5);a.quaternion.copy(q);
+      const h=new T.Mesh(new T.ConeGeometry(.15,.34,16),m);h.position.copy(d).multiplyScalar(1.12);h.quaternion.copy(q);
+      const l=label(k,AXC[k]);l.position.copy(d).multiplyScalar(1.62);l.scale.set(.72,.72,1);s.add(a,h,l)});return {s,c}}
+  function show(box,def){if(!init()){box.innerHTML='<p class="no3d">La vue 3D n’est pas disponible sur cet appareil. Les tableaux et les symboles restent complets.</p>';return null}
+    stop();box.innerHTML='';box.appendChild(cv);const h=document.createElement('span');h.className='hint3d';h.textContent='Glisse pour tourner';box.appendChild(h);
+    const s=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
+    s.add(new T.HemisphereLight('#ffffff','#cfc6e8',1.9));const L=new T.DirectionalLight('#fff',2.1);L.position.set(4,8,6);L.castShadow=true;L.shadow.mapSize.set(1024,1024);const z=def.sh||5;Object.assign(L.shadow.camera,{left:-z,right:z,top:z,bottom:-z,near:1,far:24});L.shadow.bias=-.0006;L.shadow.normalBias=.03;L.shadow.radius=5;s.add(L);
+    const fl=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.13}));fl.rotation.x=-Math.PI/2;fl.position.y=def.floor===undefined?-1.6:def.floor;fl.receiveShadow=true;s.add(fl);
+    const g=new T.Group();s.add(g);
+    cur={def,s,cam,g,box,th:def.cam?def.cam[0]:.7,ph:def.cam?def.cam[1]:1.12,r:def.cam?def.cam[2]:9,ty:def.ty||0,t0:performance.now(),idle:true,w:0};
+    cur.ctx=def.build(g)||{};giz=gizmo(def.frame||'Y');last=0;raf=requestAnimationFrame(frame);return cur.ctx}
+  function frame(now){if(!cur)return;if(!cv.isConnected){stop();return}
+    const w=cur.box.clientWidth,h=Math.round(w*(cur.def.ratio||.62));if(w&&(w!==cur.w)){cur.w=w;rd.setSize(w,h,false);cv.style.height=h+'px';cur.cam.aspect=w/h;cur.cam.updateProjectionMatrix()}
+    const t=(now-cur.t0)/1000,dt=Math.min(.05,last?(now-last)/1000:0);last=now;
+    if(cur.def.tick)cur.def.tick(t,cur.ctx,dt);
+    const {cam,ph}=cur,th=cur.th+(cur.idle&&!CALM&&cur.def.sway!==0?Math.sin(t*.5)*(cur.def.sway||.09):0),r=cur.r*(w<420?1.08:1)*(1+.42*(cur.ctx.ex||0));
+    cam.position.set(r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph)+cur.ty,r*Math.sin(ph)*Math.cos(th));cam.lookAt(0,cur.ty,0);
+    rd.setViewport(0,0,w,h);rd.setScissorTest(false);rd.clear();rd.render(cur.s,cam);
+    if(cur.def.axes!==false){const q=Math.round(Math.max(72,w*.16));rd.setViewport(4,4,q,q);rd.setScissor(4,4,q,q);rd.setScissorTest(true);rd.clearDepth();giz.c.position.copy(cam.position).sub(new T.Vector3(0,cur.ty,0)).normalize().multiplyScalar(8.2);giz.c.lookAt(0,0,0);rd.render(giz.s,giz.c);rd.setScissorTest(false)}
+    cur.n=(cur.n||0)+1;raf=requestAnimationFrame(frame)}
+  function stop(){cancelAnimationFrame(raf);if(cur){cur.s.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});cur=null}}
+  return {show,stop,label,get ok(){return ok},get cur(){return cur}}
+})();
+/* ---------- fabrique de pièces ---------- */
+const mat=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.52,metalness:.08,side:T.DoubleSide},o||{}));
+function part(g,geo,c,o){o=o||{};const m=new T.Mesh(geo,mat(c,o.op?{transparent:true,opacity:o.op,depthWrite:false}:{}));m.castShadow=!o.op;m.receiveShadow=!o.op;
+  if(o.p)m.position.set(...o.p);if(o.r)m.rotation.set(...o.r);
+  if(o.e!==0){const l=new T.LineSegments(new T.EdgesGeometry(geo,o.e||28),new T.LineBasicMaterial({color:'#2A2540',transparent:true,opacity:o.op?.5:.55}));m.add(l)}
+  g.add(m);return m}
+const box=(x,y,z)=>new T.BoxGeometry(x,y,z);
+const cylY=(r,h,n)=>new T.CylinderGeometry(r,r,h,n||48);
+const cylX=(r,h,n)=>cylY(r,h,n).rotateZ(-Math.PI/2);
+const cylZ=(r,h,n)=>cylY(r,h,n).rotateX(Math.PI/2);
+const sph=(r)=>new T.SphereGeometry(r,48,32);
+function poly(pts,holes){const s=new T.Shape(pts.map(p=>new T.Vector2(...p)));(holes||[]).forEach(h=>s.holes.push(h));return s}
+/* extrusion le long de X (section dans le plan z,y) ou de Z */
+const exZ=(s,d,z0)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:40}).translate(0,0,z0===undefined?-d/2:z0);
+const exX=(s,d)=>exZ(s,d).rotateY(-Math.PI/2);
+class Helix extends (T?T.Curve:Object){constructor(r,p,n){super();this.a=r;this.p=p;this.n=n}getPoint(t){const a=t*this.n*2*Math.PI;return new T.Vector3((t-.5)*this.n*this.p,this.a*Math.cos(a),this.a*Math.sin(a))}}
+const helix=(r,p,n,w)=>new T.TubeGeometry(new Helix(r,p,n),Math.round(n*28),w||.045,8,false);
+/* bloc percé dont on enlève un quart pour voir dedans */
+function cutBlock(w,r,sq){const a=w/2,s=new T.Shape();s.moveTo(-a,-a);s.lineTo(a,-a);s.lineTo(a,0);
+  if(sq){s.lineTo(r,0);s.lineTo(r,-r);s.lineTo(-r,-r);s.lineTo(-r,r);s.lineTo(0,r)}else{s.lineTo(r,0);s.absarc(0,0,r,0,Math.PI/2,true)}
+  s.lineTo(0,a);s.lineTo(-a,a);s.closePath();return s}
+/* flèches de mouvement */
+function moveArrow(g,kind,dir,col){const G=new T.Group(),m=new T.MeshBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.95}),d=new T.Vector3(...dir),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d);
+  const add=(geo,p,r)=>{const o=new T.Mesh(geo,m);if(p)o.position.set(...p);if(r)o.rotation.set(...r);o.renderOrder=20;G.add(o)};
+  if(kind==='T'){add(new T.CylinderGeometry(.05,.05,4,12));add(new T.ConeGeometry(.17,.42,20),[0,2.15,0]);add(new T.ConeGeometry(.17,.42,20),[0,-2.15,0],[Math.PI,0,0])}
+  else{const R=1.72,A=4.4,U=new T.Vector3(0,1,0);add(new T.TorusGeometry(R,.05,10,60,A).rotateX(Math.PI/2));
+    [[0,[0,0,-1]],[A,[-Math.sin(A),0,Math.cos(A)]]].forEach(([a,v])=>{const c=new T.Mesh(new T.ConeGeometry(.17,.42,20),m),V=new T.Vector3(...v);c.quaternion.setFromUnitVectors(U,V);c.position.set(R*Math.cos(a),0,R*Math.sin(a)).addScaledVector(V,.12);c.renderOrder=20;G.add(c)})}
+  G.quaternion.copy(q);g.add(G);return G}
+
+/* =====================  LES 11 LIAISONS  ===================== */
+const DOF=['TX','TY','TZ','RX','RY','RZ'];
+const HP=.55; /* pas de la vis (animation) */
+const LI={
+ enc:{n:'Encastrement',m:'aussi dite « fixe » ou « complète »',fr:'Y',d:'',ct:'Plusieurs surfaces, serrées, soudées ou collées',
+  one:'Rien ne bouge. Les deux pièces n’en font plus qu’une.',ex:'Pièces soudées, collées, boulonnées, emmanchées en force.',tip:'0 mouvement → 0 degré de liberté. Dans la méthode, deux pièces encastrées reçoivent la <b>même couleur</b>.',
+  b(a,b){part(a,box(4.2,.5,2.2),COL.s1,{p:[0,-1,0]});part(b,box(.55,2.6,1.7),COL.s2,{p:[0,.55,0]});part(b,box(2.1,.3,1.7),COL.s2,{p:[0,-.6,0]});[-.72,.72].forEach(x=>[-.5,.5].forEach(z=>part(b,new T.CylinderGeometry(.16,.16,.2,6),'#5B5676',{p:[x,-.36,z]})));return {c:[0,-.75,0]}}},
+ piv:{n:'Pivot',m:'d’axe X',fr:'Y',d:'RX',ct:'Cylindre / cylindre + plan / plan (les épaulements)',
+  one:'Ça tourne autour d’un axe, et c’est tout.',ex:'Une porte sur ses gonds, une roue sur son axe, l’articulation en chape du cours.',tip:'Les deux <b>collerettes</b> de chaque côté empêchent l’arbre de glisser. Sans elles, ce serait un pivot glissant.',
+  b(a,b){part(a,exX(cutBlock(2.5,.62),2),COL.s1);part(b,cylX(.6,5),COL.s2);part(b,cylX(.95,.32),COL.s2,{p:[1.18,0,0]});part(b,cylX(.95,.32),COL.s2,{p:[-1.18,0,0]});part(b,box(.5,.14,.14),'#fff',{p:[2.3,.58,0],e:0})}},
+ gli:{n:'Glissière',m:'d’axe X',fr:'Y',d:'TX',ct:'Plans / plans (section carrée ou rainure)',
+  one:'Ça coulisse tout droit, sans tourner.',ex:'Un tiroir, le coulisseau du pied à coulisse.',tip:'La forme <b>carrée</b> empêche de tourner. Pense « glissière » = « ça glisse, point final ».',
+  b(a,b){part(a,exX(cutBlock(2.5,.62,true),2),COL.s1);part(b,box(4.4,1.2,1.2),COL.s2)}},
+ hel:{n:'Hélicoïdale',m:'d’axe X',fr:'Y',d:'TX RX',link:true,ct:'Hélice / hélice (filetage dans taraudage)',
+  one:'Elle avance <b>parce qu’elle</b> tourne. Un seul mouvement, en deux morceaux.',ex:'Une vis dans son écrou, le bouchon d’une bouteille.',tip:'Le piège de l’examen : tu vois TX <b>et</b> RX dans le tableau, mais ils sont <b>liés</b> (Tx = f(Rx)). Donc <b>1 seul</b> degré de liberté, pas 2.',
+  b(a,b){part(a,exX(cutBlock(2.5,.66),1.7),COL.s1);part(b,cylX(.52,5.4),COL.s2,{e:60});part(b,helix(.55,HP,9.4,.085),'#C9632A',{e:0})}},
+ pgl:{n:'Pivot glissant',m:'d’axe X',fr:'Y',d:'TX RX',ct:'Cylindre / cylindre (long)',
+  one:'Ça tourne et ça glisse sur le même axe, <b>chacun librement</b>.',ex:'La tige d’une pompe à vélo, le levier de l’étau dans la tête de vis.',tip:'Même tableau que l’hélicoïdale, mais ici les deux mouvements sont <b>indépendants</b> : tu peux glisser sans tourner. Donc 2 degrés de liberté.',
+  b(a,b){part(a,exX(cutBlock(2.5,.62),2),COL.s1);part(b,cylX(.6,5),COL.s2);part(b,box(.5,.14,.14),'#fff',{p:[2.1,.58,0],e:0})}},
+ doi:{n:'Sphérique à doigt',m:'une rotule qu’on a privée d’une rotation',fr:'Z',d:'RX RY',ct:'Sphère / sphère + un doigt dans une rainure',
+  one:'Une rotule avec un doigt coincé dans une fente : une rotation en moins.',ex:'Rotule + ponctuelle, comme dans le joint de cardan du cours.',tip:'Le <b>doigt</b> (la petite tige) coulisse dans la rainure. Il interdit à la bille de tourner autour de la verticale.',
+  b(a,b){cup(a);[.2,-.2].forEach(x=>part(a,box(.2,1.75,.5),COL.s1,{p:[x,.05,1.42]}));part(a,box(.6,.25,.5),COL.s1,{p:[0,-.85,1.42]});part(b,sph(.98),COL.s2,{e:0});part(b,cylY(.24,1.9),COL.s2,{p:[0,1.7,0]});part(b,cylZ(.085,.9),'#C9632A',{p:[0,0,1.3]})},amp:{R:.36}},
+ rot:{n:'Rotule',m:'ou liaison sphérique',fr:'Z',d:'RX RY RZ',ct:'Sphère / sphère',
+  one:'Ça tourne dans tous les sens, mais ça ne se sauve pas.',ex:'Ton épaule, la boule d’attelage d’une remorque.',tip:'La bille est <b>prisonnière</b> : 0 translation, 3 rotations.',
+  b(a,b){cup(a);part(b,sph(.98),COL.s2,{e:0});part(b,cylY(.24,1.9),COL.s2,{p:[0,1.7,0]});part(b,box(.75,.16,.16),COL.s2,{p:[.3,2.5,0]})},amp:{R:.42}},
+ app:{n:'Appui plan',m:'de normale Z',fr:'Z',d:'TX TY RZ',ct:'Plan / plan',
+  one:'Ça se balade sur la table et ça pivote à plat, mais ça ne décolle pas.',ex:'Un livre sur une table, le poussoir sur la rampe de la bride.',tip:'On le nomme avec sa <b>normale</b> (la direction perpendiculaire au plan), pas avec un axe.',
+  b(a,b){part(a,box(5,.35,4.2),COL.s1,{p:[0,-1.1,0]});part(b,box(2,.75,1.6),COL.s2,{p:[0,-.55,0]});part(b,cylY(.2,1.2),COL.s2,{p:[0,.4,0]})},c:[0,-.92,0],flat:[2,1.6]},
+ ann:{n:'Linéaire annulaire',m:'ou sphère-cylindre, d’axe Y',fr:'Z',d:'TY RX RY RZ',ct:'Sphère / cylindre : une ligne en forme d’anneau',
+  one:'Une rotule qui a le droit de glisser dans un tube.',ex:'Une bille dans une gouttière.',tip:'« Annulaire » comme <b>anneau</b> : le contact est un cercle autour de la bille. Rotule + 1 translation = 4.',
+  b(a,b){const s=new T.Shape(),r=1;s.moveTo(-1.35,-1.35);s.lineTo(1.35,-1.35);s.lineTo(1.35,.62);s.lineTo(r*Math.cos(.62),.62);s.absarc(0,0,r,.67,Math.PI-.67,true);s.lineTo(-1.35,.62);s.closePath();part(a,exX(s,4.4),COL.s1);part(b,sph(.97),COL.s2,{e:0});part(b,cylY(.22,1.9),COL.s2,{p:[0,1.7,0]});part(b,box(.7,.15,.15),COL.s2,{p:[.28,2.5,0]})},amp:{R:.36},cam:[.95,1.02,10]},
+ rec:{n:'Linéaire rectiligne',m:'ou cylindre-plan, de normale Z',fr:'Z',d:'TX TY RY RZ',ct:'Cylindre / plan : une ligne droite',
+  one:'Un rouleau posé sur une table : il touche sur une <b>ligne</b>.',ex:'Un crayon rond posé sur ton bureau.',tip:'Elle perd deux choses : décoller (TZ) et <b>basculer</b> en levant un bout (RX).',
+  b(a,b){part(a,box(5,.35,4.2),COL.s1,{p:[0,-1.1,0]});part(b,cylX(.62,2.6),COL.s2,{p:[0,-.3,0]});part(b,box(.14,.5,.14),'#fff',{p:[1.26,-.02,0],e:0})},c:[0,-.92,0],piv:[0,-.3,0]},
+ pon:{n:'Ponctuelle',m:'ou sphère-plan, de normale Z',fr:'Z',d:'TX TY RX RY RZ',ct:'Sphère / plan : un seul point',
+  one:'La liaison la plus libre : une bille sur une table. Un seul interdit, décoller.',ex:'La boule de souris du cours, une bille sur le sol.',tip:'5 libertés, <b>1 seul</b> blocage (TZ). C’est la liaison qui bloque le moins.',
+  b(a,b){part(a,box(5,.35,4.2),COL.s1,{p:[0,-1.1,0]});part(b,sph(.85),COL.s2,{e:0,p:[0,-.07,0]});part(b,cylY(.2,1.6),COL.s2,{p:[0,1.35,0]});part(b,box(.6,.14,.14),COL.s2,{p:[.24,2,0]})},c:[0,-.92,0],piv:[0,-.07,0]}
+};
+const LID=['enc','piv','gli','hel','pgl','doi','rot','app','ann','rec','pon'];
+function cup(a){const p=[],r0=1,r1=1.28;for(let i=0;i<=26;i++){const t=.0+1.92*i/26;p.push(new T.Vector2(r1*Math.sin(t),-r1*Math.cos(t)))}for(let i=26;i>=0;i--){const t=1.92*i/26;p.push(new T.Vector2(r0*Math.sin(t),-r0*Math.cos(t)))}
+  part(a,new T.LatheGeometry(p,44,Math.PI*.42,Math.PI*1.62).rotateY(-Math.PI*.23+Math.PI*.42),COL.s1,{e:50});part(a,cylY(.3,.4),COL.s1,{p:[0,-1.42,0]})}
+const has=(id,k)=>LI[id].d.split(' ').includes(k);
+const nDDL=id=>LI[id].link?1:LI[id].d?LI[id].d.split(' ').length:0;
+/* scène 3D d'une liaison, pilotée par play('TX') */
+function liDef(id,o){o=o||{};const L=LI[id];return {frame:L.fr,floor:-1.62,cam:L.cam||(L.fr==='Z'?[.62,1.08,10]:[.55,1.12,10]),ty:L.fr==='Z'?.35:0,
+  build(g){const a=new T.Group(),h=new T.Group(),b=new T.Group();g.add(a);g.add(h);const pv=L.piv||[0,0,0];h.position.set(...pv);b.position.set(-pv[0],-pv[1],-pv[2]);h.add(b);L.b(a,b);
+    return {g,h,pv,a,b,mode:null,t:0,ar:null,q:o.auto?L.d.split(' ').filter(Boolean):null,qi:0}},
+  tick(t,c,dt){if(!c.mode){if(c.q&&c.q.length&&t>.6){liPlay(c,id,c.q[c.qi++%c.q.length],o.quiet)}else return}
+    c.t+=dt;const D=c.free?3.2:.75,u=c.t/D;if(u>=1){liReset(c);return}
+    const k=c.mode,ax=FR[L.fr][k[1]],amp=k[0]==='T'?1.05:((L.amp&&L.amp.R)||(k==='RX'&&L.fr==='Y'?Math.PI:.7));
+    let v=c.free?Math.sin(u*2*Math.PI)*amp:Math.sin(u*Math.PI*6)*(1-u)*.055;
+    const A=new T.Vector3(...ax);c.h.position.set(...c.pv);c.h.quaternion.identity();
+    if(L.link&&c.free){const th=Math.sin(u*2*Math.PI)*Math.PI*2;c.h.quaternion.setFromAxisAngle(new T.Vector3(1,0,0),th);c.h.position.x+=HP*th/(2*Math.PI)*1}
+    else if(k[0]==='T')c.h.position.addScaledVector(A,v);else c.h.quaternion.setFromAxisAngle(A,v)}}}
+function liReset(c){c.mode=null;if(c.ar){c.ar.forEach(x=>c.g.remove(x));c.ar=null}c.h.position.set(...c.pv);c.h.quaternion.identity()}
+function liPlay(c,id,k,quiet){if(!c)return;liReset(c);const L=LI[id];c.mode=k;c.free=has(id,k);c.t=0;
+  if(!quiet){const col=c.free?COL.ok:COL.ko;c.ar=(L.link&&c.free?['TX','RX']:[k]).map(q=>{const G=moveArrow(c.g,q[0],FR[L.fr][q[1]],col);G.position.set(...(L.piv||[0,0,0]));return G})}}
+
+/* =====================  SYMBOLES NORMALISÉS (SVG)  ===================== */
+const K1='#5A49D6',K2='#E0672B';
+const SYM=(()=>{
+  const L=(d,c,f)=>`<path d="${d}" fill="${f||'none'}" stroke="${c}"/>`,C=(x,y,r,c,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f||'none'}" stroke="${c}"/>`;
+  const cyl=(a,in_)=>`<g transform="rotate(-24 60 45)">${in_||''}<path d="M34 31A6 14 0 0 0 34 59L86 59A6 14 0 0 0 86 31Z" fill="#fff" stroke="${a}"/><ellipse cx="86" cy="45" rx="6" ry="14" fill="#fff" stroke="${a}"/></g>`;
+  const plate=(c,y)=>L(`M18 ${y+12}L44 ${y-8}L104 ${y-8}L78 ${y+12}Z`,c,'#fff');
+  return {
+  enc:{a:(a,b)=>L('M12 66H108',a)+L('M60 66V16',b)+`<path d="M60 66L76 66L60 50Z" fill="${b}" stroke="${b}"/>`,
+       p:(a,b)=>L('M20 32L62 54L104 34',a)+L('M62 54V84',b)+`<path d="M62 54L74 48L62 68Z" fill="${b}" stroke="${b}"/>`},
+  piv:{a:(a,b)=>L('M8 48H112',b)+L('M32 34H88V62H32Z',a,'#fff')+L('M32 48H88',b)+L('M24 36V60M96 36V60',b)+L('M60 34V10',a),
+       b:(a,b)=>L('M60 48V84',b)+C(60,48,16,a,'#fff')+C(60,48,2.5,b,b)+L('M60 32V10',a),
+       p:(a,b)=>cyl(a,L('M6 45H114',b)+L('M24 33V57M100 33V57',b))+L('M54 33L46 8',a)},
+  gli:{a:(a,b)=>L('M8 48H112',b)+L('M30 34H90V62H30Z',a,'#fff')+L('M60 34V10',a),
+       b:(a,b)=>L('M44 32H76V64H44Z',a,'#fff')+L('M44 32L76 64M76 32L44 64',b)+L('M60 32V10',a),
+       p:(a,b)=>`<g transform="rotate(-24 60 45)">${L('M8 45H112',b)}${L('M30 34L38 28H96L88 34Z',a,'#fff')}${L('M30 34H88V60H30Z',a,'#fff')}${L('M88 34L96 28V54L88 60Z',a,'#fff')}${L('M88 34L96 54M96 28L88 60',b)}</g>`+L('M56 32L48 8',a)},
+  hel:{a:(a,b)=>L('M8 48H112',b)+L('M30 34H90V62H30Z',a,'#fff')+L('M30 48q5 -16 10 0t10 0t10 0t10 0t10 0t10 0',b)+L('M60 34V10',a),
+       b:(a,b)=>C(60,48,16,a,'#fff')+C(60,48,10,b)+L('M60 32V10',a),
+       p:(a,b)=>cyl(a,L('M6 45H114',b))+`<g transform="rotate(-24 60 45)">${L('M36 58C50 52 66 40 78 31.500',b)}</g>`+L('M54 33L46 8',a)},
+  pgl:{a:(a,b)=>L('M30 34H90V62H30Z',a,'#fff')+L('M8 48H112',b)+L('M60 34V10',a),
+       b:(a,b)=>C(60,48,16,a,'#fff')+C(60,48,3,b,b)+L('M60 32V10',a),
+       p:(a,b)=>cyl(a,L('M6 45H114',b))+L('M54 33L46 8',a)},
+  doi:{a:(a,b)=>L('M66 27.800A21 21 0 1 0 74.900 62.900',a)+L('M39 48H8',a)+C(60,48,14,b,'#fff')+L('M71 57L98 78',b)+L('M60 34V14',b)+L('M54 27.900L54 18M66 27.800L66 18',a),
+       p:(a,b)=>L('M42 58A22 22 0 1 0 78 34',a)+L('M44 60L14 78',a)+C(60,46,14,b,'#fff')+L('M72 38L104 18',b)+L('M50 36L40 22',b)},
+  rot:{a:(a,b)=>L('M74.900 33.200A21 21 0 1 0 74.900 62.900',a)+L('M39 48H8',a)+C(60,48,14,b,'#fff')+L('M71 57L98 78',b),
+       p:(a,b)=>L('M42 58A22 22 0 1 0 78 34',a)+L('M44 60L14 78',a)+C(60,46,14,b,'#fff')+L('M72 38L104 18',b)},
+  app:{a:(a,b)=>L('M18 52H102M60 52V82',a)+L('M18 42H102M60 42V12',b),
+       p:(a,b)=>L('M60 60V86',a)+plate(a,58)+plate(b,42)+L('M60 42V10',b)+C(60,42,2.500,b,b)},
+  ann:{a:(a,b)=>L('M38 44A22 22 0 0 0 82 44',a)+L('M60 66V86',a)+C(60,44,14.500,b,'#fff')+L('M60 29.500V8',b),
+       b:(a,b)=>L('M22 34H98V62H22Z',a,'#fff')+L('M60 62V86',a)+C(60,48,13.500,b,'#fff')+L('M60 34.500V8',b),
+       p:(a,b)=>`<g transform="rotate(-24 60 48)">${L('M28 40A16 16 0 0 0 28 68L88 68A16 16 0 0 1 88 40',a,'#fff')}${L('M28 40A8 14 0 0 1 28 68',a)}</g>`+L('M66 62V86',a)+C(60,46,13,b,'#fff')+L('M60 33V8',b)},
+  rec:{a:(a,b)=>L('M18 66H102M60 66V86',a)+L('M60 64L46 38H74Z',b,'#fff')+L('M60 38V10',b),
+       b:(a,b)=>L('M12 66H108M60 66V86',a)+L('M38 64L26 38H94L82 64Z',b,'#fff')+L('M60 38V10',b),
+       p:(a,b)=>L('M60 66V88',a)+plate(a,64)+L('M40 64L32 48L48 40Z',b,'#fff')+L('M40 64L80 50L88 26L48 40Z',b,'#fff')+L('M32 48L72 34L88 26',b)+L('M62 32V8',b)},
+  pon:{a:(a,b)=>L('M18 66H102M60 66V86',a)+C(60,51,13.500,b,'#fff')+L('M60 37.500V8',b),
+       p:(a,b)=>L('M60 66V88',a)+plate(a,64)+C(60,49,13.500,b,'#fff')+L('M60 35.500V8',b)}
+  }})();
+const symS=(id,v,a,b,cls)=>`<svg class="sy ${cls||''}" viewBox="0 0 120 92" role="img" aria-label="Symbole ${LI[id]?LI[id].n:''}">${SYM[id][v](a||K1,b||K2)}</svg>`;
+const symSet=(id,cls)=>`<div class="syms">${[['a','vue de face'],['b','vue de bout'],['p','perspective']].filter(([v])=>SYM[id][v]).map(([v,l])=>`<figure>${symS(id,v,null,null,cls)}<figcaption>${id==='ann'||id==='rec'?({a:'vue de face',b:'vue de côté',p:'perspective'})[v]:l}</figcaption></figure>`).join('')}</div>`;
+
+/* =====================  LES DEUX MÉCANISMES EN 3D  ===================== */
+const CA='#4B8FE2',CB='#2FA866',CC='#E0503F',CD='#F0B429';
+const R1='#E0503F',J2='#F0B429',B3='#35AECF',V4='#2FA866';
+const BRP={1:['Corps inférieur','A'],2:['Corps supérieur','A'],3:['Fourreau','B'],4:['Plaque guide','A'],5:['Axe poussoir','C'],6:['Molette','D'],7:['Vis C M6-18 (× 2)','A'],8:['Vis C M6-15 (× 3)','A']};
+const BRC={A:CA,B:CB,C:CC,D:CD};
+const RAW={1:'#8F9BD0',2:'#C9CCE0',3:'#C3A0D8',4:'#D9CFA0',5:'#D99A94',6:'#9CCBB2',7:'#A9A7B8',8:'#A9A7B8'};
+const TANB=.778;
+function brideDef(o){o=o||{};return {frame:'Y',floor:-2.15,sh:7,cam:o.cam||[.42,1.18,14.5],ty:.05,ratio:.6,sway:.05,
+ build(g){const P={};for(let i=1;i<=8;i++){P[i]=new T.Group();g.add(P[i])}const c=i=>RAW[i];
+  part(P[1],exZ(poly([[-3,-1.6],[.2,-1.6],[.2,-1.35],[.9,-1.35],[.9,-1.6],[3.9,-1.6],[3.9,-.7],[-3,-.7]]),1.15,-1.15),c(1));
+  part(P[2],exZ(poly([[-3,.7],[1.08,.7],[1.08,1.95],[.35,1.95],[.35,1.5],[-3,1.5]]),1.15,-1.15),c(2));
+  part(P[2],exZ(poly([[2.32,.7],[2.95,.7],[2.95,-.7],[3.9,-.7],[3.9,1.95],[2.32,1.95]]),1.15,-1.15),c(2));
+  part(P[2],exZ(poly([[-3,-.7],[3.9,-.7],[3.9,.7],[-3,.7]]),.3,-1.15),c(2));part(P[2],exZ(poly([[1.08,.7],[2.32,.7],[2.32,1.95],[1.08,1.95]]),.45,-1.15),c(2));
+  part(P[3],exZ(poly([[-2.35,-.7],[2.5,-.7],[.7,.7],[-2.35,.7],[-2.35,.24],[-.6,.24],[-.35,0],[-.6,-.24],[-2.35,-.24]]),.8,-.83),c(3));
+  part(P[4],exZ(poly([[-3.36,-1.6],[-3,-1.6],[-3,-.27],[-3.36,-.27]]),1.15,-1.15),c(4));part(P[4],exZ(poly([[-3.36,.27],[-3,.27],[-3,1.5],[-3.36,1.5]]),1.15,-1.15),c(4));part(P[4],exZ(poly([[-3.36,-.27],[-3,-.27],[-3,.27],[-3.36,.27]]),.8,-1.15),c(4),{e:0});
+  const h=3.1,cg=new T.CylinderGeometry(.6,.6,h,56,1),ps=cg.attributes.position;for(let i=0;i<ps.count;i++)if(ps.getY(i)<0)ps.setY(i,ps.getY(i)-TANB*ps.getX(i));cg.computeVertexNormals();
+  part(P[5],cg,c(5),{p:[1.7,-.078+h/2,0],e:40});part(P[5],new T.CylinderGeometry(.46,.6,.16,56),c(5),{p:[1.7,-.078+h+.08,0]});
+  part(P[6],cylX(.78,1),c(6),{p:[-4.75,0,0]});part(P[6],cylX(.42,.88),c(6),{p:[-3.81,0,0]});part(P[6],cylX(.24,.6),c(6),{p:[-3.1,0,0],e:0});part(P[6],cylX(.4,.18),c(6),{p:[-2.88,0,0]});part(P[6],cylX(.19,1.9),c(6),{p:[-1.85,0,0],e:0});part(P[6],helix(.2,.2,9,.045),c(6),{p:[-1.85,0,0],e:0});part(P[6],box(.9,.16,.2),'#fff',{p:[-4.75,.74,0],e:0});
+  [[0],[-.75]].forEach(([z])=>{part(P[7],cylX(.24,.28),c(7),{p:[-3.5,1.1,z]});part(P[7],cylX(.13,1.5),c(7),{p:[-2.6,1.1,z],e:0})});
+  [[3.42,0],[-2.3,-.98],[.1,-.98]].forEach(([x,z])=>{part(P[8],cylY(.24,.24),c(8),{p:[x,-1.55,z]});part(P[8],cylY(.13,1.7),c(8),{p:[x,-.62,z],e:0})});
+  const N={},np={1:[-1.2,-1.15,.35],2:[-1.3,1.12,.35],3:[-.05,-.1,.35],4:[-3.18,-1.1,.35],5:[1.7,2.4,.75],6:[-4.75,0,.95],7:[-2.2,1.12,.4],8:[3.42,-.3,.4]};
+  Object.keys(np).forEach(i=>{const s=M3.label(i,'#2A2540','num');s.scale.set(.62,.62,1);s.position.set(...np[i]);P[i].add(s);N[i]=s});
+  const ctx={P,N,s:0,ex:0,exT:0,turn:0,home:{}};Object.assign(ctx,o.init||{});ctx.set=brSet(ctx);if(o.start)o.start(ctx);return ctx},
+ tick(t,c,dt){c.ex+=(c.exT-c.ex)*Math.min(1,dt*4);if(o.auto)c.turn=3+3*Math.sin(t*.9);if(o.loop)o.loop(t,c);
+  const e=c.ex,s=-.3+.65*c.turn/6,EX={1:[0,-1.1*e,0],2:[0,1.5*e,0],3:[0,0,1.5*e],4:[-.9*e,0,0],5:[0,2.1*e,0],6:[-1.7*e,0,0],7:[-1.6*e,.35*e,0],8:[0,-2*e,0]};
+  for(let i=1;i<=8;i++)c.P[i].position.set(...EX[i]);c.P[3].position.x+=s;c.P[5].position.y+=s*TANB;c.P[6].rotation.x=c.turn*2*Math.PI}}}
+const PAINT=(grp,col,op)=>grp.traverse(m=>{if(m.isMesh&&m.material&&m.material.color&&m.userData.fix!==1){if(m.userData.c0===undefined)m.userData.c0='#'+m.material.color.getHexString();if(m.userData.c0==='#ffffff')return;m.material.color.set(col||m.userData.c0);m.material.transparent=op<1;m.material.opacity=op;m.material.depthWrite=op>.5;m.castShadow=op>.5;m.renderOrder=op<1?5:0;m.children.forEach(l=>{if(l.material)l.material.opacity=op<1?.18:.55})}});
+/* set({col:{1:'#..'},op:{2:.2},num:true,ex:0..1}) */
+const brSet=c=>o=>{for(const i in c.P){PAINT(c.P[i],(o.col||{})[i]||null,(o.op||{})[i]===undefined?1:o.op[i]);if(c.N[i])c.N[i].visible=o.num===true||(Array.isArray(o.num)&&o.num.includes(+i));c.P[i].visible=(o.op||{})[i]!==0}if(o.ex!==undefined)c.exT=o.ex};
+const colBr=(...cl)=>{const r={};for(const i in BRP)if(!cl.length||cl.includes(BRP[i][1]))r[i]=BRC[BRP[i][1]];return r};
+const opBr=(cl,v)=>{const r={};for(const i in BRP)r[i]=cl.includes(BRP[i][1])?1:v;return r};
+
+/* ---------- étau ---------- */
+const ETG={1:['rouge',R1,"4′, 5, 6, 8′, 11"],2:['jaune',J2,'3, 4, 7, 7′, 8, 9'],3:['bleu',B3,'1, 10'],4:['vert',V4,'2']};
+const ETP=[['1','Vis de manœuvre',3],['2','Levier',4],['3','Mors mobile',2],['4','Mordache du mors mobile',2],['4′','Mordache du mors fixe',1],['5','Mors fixe',1],['6','Semelle',1],['7, 7′','Colonnes de guidage',2],['8','Vis de la mordache 4',2],['8′','Vis de la mordache 4′',1],['9','Vis qui bloque la colonne',2],['10','Bague de la vis',3],['11','Vis de la semelle',1]];
+function etauDef(o){o=o||{};return {frame:'Y',floor:-2.5,sh:7,cam:o.cam||[.5,1.16,15],ty:-.05,ratio:.6,sway:.05,
+ build(g){const G={1:new T.Group(),2:new T.Group(),3:new T.Group(),4:new T.Group()};for(const i in G)g.add(G[i]);const grey='#B9B6CC',op=.42;
+  const jaw=(g_,x0,x1,m)=>{const s=m>0?[[x0,-1.35],[x1,-1.35],[x1,1.45],[x0+.55,2.1],[x0,2.1]]:[[x0,-1.35],[x1,-1.35],[x1,2.1],[x1-.55,2.1],[x0,1.45]];return part(g_,exZ(poly(s),2.2),grey,{op})};
+  G.jawR=jaw(G[1],1.2,2.4,1);part(G[1],box(3.6,.4,3),grey,{p:[2.6,-1.75,0]});part(G[1],box(.7,.25,1.4),grey,{p:[1.8,-1.45,0]});part(G[1],box(.4,.8,2.2),grey,{p:[1,1.65,0]});part(G[1],cylX(.13,.8),grey,{p:[1.35,1.65,.5],e:0});[[1.3,1.1],[1.3,-1.1],[4,1.1],[4,-1.1]].forEach(([x,z])=>part(G[1],cylY(.17,.06),'#5B5676',{p:[x,-1.53,z]}));
+  G.jawJ=jaw(G[2],-2.4,-1.2,-1);part(G[2],box(.4,.8,2.2),grey,{p:[-1,1.65,0]});part(G[2],cylX(.13,.8),grey,{p:[-1.35,1.65,.5],e:0});[.62,-.62].forEach(z=>part(G[2],cylX(.21,6.1),grey,{p:[.65,-.8,z]}));part(G[2],cylY(.12,.5),grey,{p:[-1.8,-1.15,.62],e:0});
+  part(G[3],cylX(.55,1.7),grey,{p:[-3.25,0,0]});part(G[3],cylX(.32,6),grey,{p:[.6,0,0],e:0});part(G[3],helix(.33,.24,12.5,.055),grey,{p:[2.1,0,0],e:0});part(G[3],cylX(.5,.16),grey,{p:[-1.11,0,0]});
+  part(G[4],cylY(.2,3.6),grey);[1.8,-1.8].forEach(y=>part(G[4],new T.CylinderGeometry(.34,.28,.42,32),grey,{p:[0,y,0]}));
+  const h=new T.Group();h.position.set(-3.4,0,0);g.remove(G[4]);h.add(G[4]);const ctx={G,h,s:0,turn:0,slide:0};g.add(h);ctx.set=etSet(ctx);if(o.start)o.start(ctx);return ctx},
+ tick(t,c){if(o.auto){c.turn=3+3*Math.sin(t*.8)}if(o.loop)o.loop(t,c);const s=1.55*c.turn/6,a=c.turn*2*Math.PI;c.G[2].position.x=s;c.G[3].position.x=s;c.G[3].rotation.x=a;c.h.position.x=-3.4+s;c.h.rotation.x=a;c.G[4].position.y=c.slide}}}
+const etSet=c=>o=>{for(let i=1;i<=4;i++){const on=!o.on||o.on.includes(i);c.G[i].visible=on||o.dim!==0;c.G[i].traverse(m=>{if(!m.isMesh||m.type==='Sprite')return;if(m.userData.c0===undefined)m.userData.c0='#'+m.material.color.getHexString();const jaw=m===c.G.jawR||m===c.G.jawJ,op=on?(jaw?.42:1):.1;m.material.color.set((o.raw&&!(o.lit||[]).includes(i))?m.userData.c0:ETG[i][1]);m.material.transparent=op<1;m.material.opacity=op;m.material.depthWrite=op===1;m.castShadow=op===1;m.children.forEach(l=>{if(l.material)l.material.opacity=on?.5:.12})})}};
+
+/* =====================  GRAPHES ET SCHÉMAS (SVG)  ===================== */
+const RADM=Math.PI/180;let LN=0;
+function aloop(fn){const n=++LN,id=CUR;if(CALM){fn(1.2);return}const t0=performance.now();const k=t=>{if(n!==LN||CUR!==id)return;fn((t-t0)/1000);requestAnimationFrame(k)};requestAnimationFrame(k)}
+const pth=(d,c,w,rg,o)=>add(mk('path',Object.assign({d,stroke:c,'stroke-width':w||4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},o||{})),rg);
+const rct=(x,y,w,h,c,rg,f)=>add(mk('rect',{x,y,width:w,height:h,stroke:c,'stroke-width':4,fill:f||'#fff','stroke-linejoin':'round'}),rg);
+function node(x,y,l,c,rg,r){add(mk('circle',{cx:x,cy:y,r:r||28,fill:c,stroke:'#fff','stroke-width':4}),rg);const t=text(x,y+8,l,'gnode',rg);return t}
+function ground(x,y,c,rg){pth(`M${x-34} ${y}H${x+34}`,c,4,rg);let d='';for(let i=0;i<5;i++)d+=`M${x-28+i*14} ${y}l-9 12`;pth(d,c,3,rg)}
+const tl=(x,y,s,rg,cls,a)=>text(x,y,s,cls||'glab',rg,a||'middle');
+/* schéma cinématique de la bride : S(s, tours) redessine les parties mobiles */
+function schBride(rg,o){o=o||{};const g=(r)=>{const n=mk('g',{});add(n,r);return n};const R=k=>rg?rg[k]:undefined;
+ const into=(G,f)=>{const old=svg.childNodes.length;f();[...svg.childNodes].slice(old).forEach(n=>G.appendChild(n))};
+ const gB=g(R('B')),gB2=g(R('B')),gD=g(R('D')),gC=g(R('C')),gA=g(R('A'));
+ /* fourreau vert, derrière la glissière */
+ into(gB,()=>{pth('M330 130V84H466V150H672',CB);pth('M642 128L706 178',CB,5)});
+ into(gA,()=>{pth('M150 170V276H566V170',CA);ground(350,276,CA);pth('M566 130V56H650',CA);rct(94,130,112,40,CA);rct(510,130,112,40,CA);rct(650,28,40,68,CA)});
+ const gX=g(R('D'));into(gX,()=>{pth('M206 150H424',CD)});svg.insertBefore(gX,gA);
+ into(gB2,()=>{rct(270,130,120,40,CB)});
+ into(gD,()=>{pth('M44 150H94',CD);pth('M80 126V174M220 126V174',CD)});
+ const sine=add(mk('path',{fill:'none',stroke:CD,'stroke-width':4,'stroke-linecap':'round'}),R('D')),rot=add(mk('path',{fill:'none',stroke:CD,'stroke-width':3}),R('D')),mk1=add(mk('circle',{r:5,fill:CD}),R('D'));
+ into(gC,()=>{pth('M670 -4V140',CC);pth('M646 116L708 164.200',CC,5)});
+ const S=t=>{const s=-16+34*t/6,a=t*2*Math.PI;gB.setAttribute('transform',`translate(${s} 0)`);gB2.setAttribute('transform',`translate(${s} 0)`);gC.setAttribute('transform',`translate(0 ${-s*.78})`);
+  let d='';for(let k=0;k<=60;k++)d+=(k?'L':'M')+(274+s+112*k/60).toFixed(1)+' '+(150-13*Math.sin(k/60*8*Math.PI-(s/112)*8*Math.PI*0+a)).toFixed(1);sine.setAttribute('d',d);rot.setAttribute('d','M58 132A9 18 0 1 1 57.900 132');mk1.setAttribute('cx',58+9*Math.sin(a));mk1.setAttribute('cy',150-18*Math.cos(a))};
+ S(o.t===undefined?3:o.t);return S}
+/* schéma cinématique de l'étau */
+function schEtau(rg,o){o=o||{};const R=k=>rg?rg[k]:undefined;const g=r=>{const n=mk('g',{});add(n,r);return n};
+ const into=(G,f)=>{const old=svg.childNodes.length;f();[...svg.childNodes].slice(old).forEach(n=>G.appendChild(n))};
+ const gJ=g(R(2)),gB=g(R(3)),gR=g(R(1)),gV=g(R(4)),gB2=g(R(3));
+ into(gJ,()=>{pth('M270 126V76H352',J2);pth('M352 52V100',J2);pth('M270 174V252H640',J2)});
+ into(gB,()=>{pth('M112 150H650',B3)});
+ into(gJ,()=>{pth('M236 132H304M236 168H304M270 132V126M270 168V174',J2)});
+ into(gB,()=>{pth('M224 130V170M316 130V170',B3)});
+ into(gR,()=>{pth('M530 128V76H440M440 52V100',R1);pth('M530 172V228M530 274V306',R1);ground(530,306,R1);rct(476,128,108,44,R1);rct(476,229,108,44,R1)});
+ into(gB2,()=>{rct(86,108,26,84,B3);if(!rg)tl(66,157,'D',undefined,'schl').style.fill='#2A2540'});
+ into(gJ,()=>{if(!rg)tl(292,206,'C',undefined,'schl').style.fill='#2A2540'});
+ const sine=add(mk('path',{fill:'none',stroke:B3,'stroke-width':4,'stroke-linecap':'round'}),R(3)),lev=add(mk('path',{fill:'none',stroke:V4,'stroke-width':5,'stroke-linecap':'round'}),R(4));
+ const S=t=>{const s=76*t/6,a=t*2*Math.PI;[gJ,gB,gB2].forEach(n=>n.setAttribute('transform',`translate(${s} 0)`));let d='';for(let k=0;k<=60;k++)d+=(k?'L':'M')+(480+100*k/60).toFixed(1)+' '+(150-13*Math.sin(k/60*8*Math.PI+a)).toFixed(1);sine.setAttribute('d',d);
+  const h=120*Math.max(.14,Math.abs(Math.cos(a/2))),x=99+s;lev.setAttribute('d',`M${x} ${150-h}V${150+h}M${x-14} ${150-h}H${x+14}M${x-14} ${150+h}H${x+14}`)};
+ S(o.t===undefined?0:o.t);return S}
+
+const LK=(id,t)=>`<a class="lnk" href="#s=${id}" onclick="goto('${id}');return false">${t}</a>`;
+const PAGES={};
+/* =====================  LEÇONS  ===================== */
+const tipH=(t,x)=>`<div class="tip"><b>${t}</b> ${x}</div>`,warnH=(t,x)=>`<div class="warn"><b>${t}</b> ${x}</div>`,goodH=x=>`<div class="good">${x}</div>`,eqH=x=>`<div class="eq">${x}</div>`;
+const pin=(c,l)=>`<span class="pc" style="background:${c}">${l}</span>`;
+const G3=(id,title,def,steps,on)=>SCENES.push({id,title,gl:true,steps,build(){this.ctx=M3.show(glEl,def())},on(i){if(this.ctx)on(i,this.ctx)}});
+/* tableau T/R statique : t({TX:1}) */
+const TR=(d,ax)=>`<table class="tr"><tr><th></th><th>T</th><th>R</th></tr>${['X','Y','Z'].map(a=>`<tr><th>${a}</th>${['T','R'].map(k=>`<td class="${d.includes(k+a)?'y':'n'}">${d.includes(k+a)?k+a:'0'}</td>`).join('')}</tr>`).join('')}</table>`;
+
+/* ---------- 1.1 mécanisme ---------- */
+G3('sys','Un mécanisme, c’est quoi ?',()=>brideDef({auto:true}),[
+ {t:'Des pièces qui bossent en équipe',h:`<p>Un <b>mécanisme</b>, c’est un ensemble de pièces reliées par des <b>liaisons</b>, pour remplir une ou plusieurs <b>fonctions</b>.</p><p>Voici la vedette du cours : la <b>bride mécanique</b>. Son boulot : <b>immobiliser une pièce par rapport à un support</b>.</p>${tipH('Regarde bien :','la molette tourne à gauche, et à droite le poussoir monte. Comment ? C’est tout l’objet de ce cours.')}`},
+ {t:'On ouvre : 8 repères',h:`<p>Chaque pièce a son <b>numéro</b>, comme sur un plan. Ici, 8 repères, et 11 pièces en comptant toutes les vis.</p><p>Toi, tu vas apprendre à ne voir que <b>ce qui bouge</b> et <b>comment</b>.</p>`},
+ {t:'Les 2 mensonges utiles',h:`<p>Pour que ce soit calculable, on fait comme si tout était parfait :</p><ul><li><b>Solides parfaits</b> : rigides, indéformables. La distance entre deux points d’une pièce ne change jamais.</li><li><b>Liaisons parfaites</b> : pas de frottement, pas de jeu, une géométrie nickel.</li></ul>${warnH('Du coup :','un <b>ressort</b> ou un <b>joint en caoutchouc</b> n’entre pas dans ce cadre. Eux, ils se déforment, c’est leur métier.')}`},
+ {t:'Le but du jeu : le schéma cinématique',h:`<p>À la fin, toute cette machine tiendra en <b>quelques traits de couleur</b>. Ce dessin s’appelle le <b>schéma cinématique</b> : il montre <b>uniquement les mouvements possibles</b> entre les sous-ensembles.</p><p>Il sert ensuite à étudier la géométrie, les vitesses et les efforts.</p>${goodH('<b>Le chemin :</b> les mouvements → les liaisons → la méthode en 4 étapes.')}`}
+],(i,c)=>{c.set({ex:i===1?1:0,num:i===1})});
+
+/* ---------- 1.2 les six mouvements ---------- */
+const cubeDef=()=>({frame:'Z',floor:-2,cam:[.62,1.08,11],ty:.1,build(g){const h=new T.Group();g.add(h);part(h,box(1.7,1.7,1.7),COL.s2);[[0,.86,0],[0,0,.86],[.86,0,0]].forEach((p,k)=>part(h,k===0?cylY(.42,.04):k===1?cylZ(.42,.04):cylX(.42,.04),'#fff',{p,e:0}));return {g,h,mode:null}},
+ tick(t,c,dt){if(!c.mode)return;c.t+=dt;const u=c.t/3.4;if(u>=1){c.g.remove(c.ar);c.mode=null;c.h.position.set(0,0,0);c.h.quaternion.identity();return}const v=Math.sin(u*2*Math.PI),A=new T.Vector3(...FR.Z[c.mode[1]]);if(c.mode[0]==='T')c.h.position.copy(A).multiplyScalar(v*1.2);else c.h.quaternion.setFromAxisAngle(A,v*1.2)}});
+const MOVN={TX:'Translation suivant X : il avance et recule.',TY:'Translation suivant Y : il va à gauche, à droite.',TZ:'Translation suivant Z : il monte et descend.',RX:'Rotation autour de X : il se couche sur le côté.',RY:'Rotation autour de Y : il pique du nez.',RZ:'Rotation autour de Z : il fait la toupie.'};
+SCENES.push({id:'six',title:'Les 6 mouvements possibles d’un solide',gl:true,lab:'x',own:true,run(){const c=M3.show(glEl,cubeDef()),seen=new Set();
+ labbox.innerHTML=`<div class="mob"><p class="mobt">Appuie sur les 6 cases, une par une.</p><table class="tr big"><tr><th></th><th>T · glisser</th><th>R · tourner</th></tr>${['X','Y','Z'].map(a=>`<tr><th style="color:${AXC[a]}">${a}</th>${['T','R'].map(k=>`<td><button data-m="${k+a}">${k+a}</button></td>`).join('')}</tr>`).join('')}</table><p class="mobm" id="mobm" role="status">Le cube flotte dans l’espace, totalement libre.</p></div>`;
+ labbox.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;labbox.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('act'));b.classList.add('y','act');seen.add(m);document.getElementById('mobm').textContent=MOVN[m]+(seen.size===6?' Les 6 sont vus, bravo !':'');if(c){if(c.ar)c.g.remove(c.ar);c.h.position.set(0,0,0);c.h.quaternion.identity();c.mode=m;c.t=0;c.ar=moveArrow(c.g,m[0],FR.Z[m[1]],AXC[m[1]])}if(seen.size===6)markDone('six')});
+ document.getElementById('stepbody').innerHTML=`<h3>3 façons de glisser, 3 façons de tourner</h3><p>Un objet libre dans l’espace a <b>6 mouvements possibles</b>, jamais un de plus :</p><ul><li><b>T</b> comme <b>translation</b> : TX, TY, TZ. Il glisse sans tourner.</li><li><b>R</b> comme <b>rotation</b> : RX, RY, RZ. Il tourne sur place.</li></ul><p>Chaque mouvement possible s’appelle un <b>degré de liberté</b> (DDL).</p>${tipH('Fais-le avec ton téléphone :','pose-le dans ta main et fais les 6 mouvements. Une fois que tes mains ont compris, ta tête suit.')}${goodH('Le tableau <b>T / R</b> que tu vois là est l’outil de tout le cours. Il ne te quittera plus.')}`}});
+
+/* ---------- 1.3 la règle du 6 : l'exemple des brides ---------- */
+const flDef=()=>({frame:'Y',floor:-2.3,cam:[.72,1.12,13],build(g){const a=new T.Group(),b=new T.Group();g.add(a);g.add(b);
+  const ring=(R,r)=>{const s=new T.Shape();s.absarc(0,0,R,0,Math.PI*2);const h=new T.Path();h.absarc(0,0,r,0,Math.PI*2,true);s.holes.push(h);for(let i=0;i<8;i++){const q=new T.Path(),w=i*Math.PI/4;q.absarc(1.35*Math.cos(w),1.35*Math.sin(w),.13,0,Math.PI*2,true);s.holes.push(q)}return s};
+  part(a,exX(ring(1.7,.75),.35),COL.s1,{p:[.2,0,0]});part(a,cylX(.95,1.4),COL.s1,{p:[1.05,0,0]});
+  part(b,exX(ring(1.7,.35),.35),COL.s2,{p:[-.2,0,0]});part(b,cylX(.74,.36),COL.s2,{p:[.16,0,0]});part(b,cylX(.8,1.4),COL.s2,{p:[-1.05,0,0]});
+  const pl=part(g,exX(ring(1.72,.76),.05),COL.hot,{e:0}),cy=part(g,new T.CylinderGeometry(.77,.77,.34,48,1,true).rotateZ(-Math.PI/2),COL.hot,{p:[.18,0,0],e:0});return {g,a,b,pl,cy,open:0,to:0,spin:0}},
+ tick(t,c,dt){c.open+=(c.to-c.open)*Math.min(1,dt*4);c.b.position.x=-1.6*c.open;c.pl.position.x=0;c.b.rotation.x=c.spin?Math.sin(t*1.1)*2.4:0}});
+G3('ddl','La règle d’or : libertés + blocages = 6',flDef,[
+ {t:'Deux pièces qui se touchent',h:`<p>Dès que deux pièces se touchent, elles se <b>gênent</b>. Et chaque gêne supprime un mouvement.</p>${eqH('1 degré de liberté supprimé = 1 <b>degré de liaison</b>')}<p>Prenons l’exemple du cours : deux brides emboîtées, la <b class="v1">1</b> et la <b class="v2">2</b>.</p>`},
+ {t:'On écarte pour voir les contacts',h:`<p>Quand on les sépare, on voit <b>deux zones de contact</b> (en jaune) :</p><ul><li>un <b>plan contre plan</b></li><li>un <b>petit cylindre</b> dans un trou</li></ul><p>Ces surfaces qui se touchent s’appellent les <b>surfaces fonctionnelles</b>.</p>`},
+ {t:'Le contact plan / plan bloque 3 mouvements',h:`<p>Deux faces plaquées : impossible de les écarter ni de les incliner.</p>${eqH('Interdit : <b>TX</b>, <b>RY</b>, <b>RZ</b>')}`},
+ {t:'Le cylindre court en bloque 2',h:`<p>Le petit centrage empêche de se décaler sur les côtés.</p>${eqH('Interdit : <b>TY</b>, <b>TZ</b>')}<p>Total : 3 + 2 = <b>5 blocages</b>.</p>`},
+ {t:'Ce qui reste',h:`<p>Il ne reste que <b>RX</b> : la pièce tourne autour de l’axe X.</p>${TR(['RX'])}${goodH('Degrés de liberté : <b>1</b> + degrés de liaison : <b>5</b> = <b>6</b> ✓')}${tipH('Réflexe de contrôle :','à chaque exercice, additionne les deux. Si tu ne trouves pas 6, il y a une erreur quelque part.')}`}
+],(i,c)=>{c.to=i===1?1:0;c.pl.visible=i===1||i===2;c.cy.visible=i===1||i===3;c.spin=i===4;c.a.traverse(m=>{if(m.isMesh){m.material.transparent=true;m.material.opacity=(i===2||i===3)?.35:1;m.material.depthWrite=!(i===2||i===3)}})});
+
+/* ---------- 1.4 contacts ---------- */
+const CT={ 'sph-pla':['pon','Un point','Ponctuelle (sphère-plan)'],'sph-cyl':['ann','Une ligne en anneau','Linéaire annulaire'],'sph-sph':['rot','Une surface sphérique','Sphérique (rotule)'],'cyl-pla':['rec','Une ligne droite','Linéaire rectiligne'],'cyl-cyl':['pgl','Une surface cylindrique','Pivot glissant'],'pla-pla':['app','Une surface plane','Appui plan']};
+SCENES.push({id:'ctc',title:'Point, ligne ou surface : tout part du contact',gl:true,lab:'x',run(){
+ const rows=[['sph','Sphère'],['cyl','Cylindre'],['pla','Plan']],cols=[['pla','Plan'],['cyl','Cylindre'],['sph','Sphère']];
+ labbox.innerHTML=`<div class="mob"><p class="mobt">Choisis deux formes : regarde ce que ça donne.</p><table class="tr big ct"><tr><th></th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>${rows.map(r=>`<tr><th>${r[1]}</th>${cols.map(c=>{const k=r[0]+'-'+c[0];return `<td>${CT[k]?`<button data-c="${k}">${LI[CT[k][0]].n}</button>`:''}</td>`}).join('')}</tr>`).join('')}</table><p class="mobm" id="mobm" role="status"></p></div>`;
+ const pick=k=>{const [id,ct,n]=CT[k];M3.show(glEl,liDef(id,{auto:true}));labbox.querySelectorAll('[data-c]').forEach(b=>{b.classList.toggle('act',b.dataset.c===k);b.classList.toggle('y',b.dataset.c===k)});document.getElementById('mobm').innerHTML=`Contact : <b>${ct.toLowerCase()}</b> → liaison <b>${n}</b>, ${nDDL(id)} degrés de liberté. ${LK(id,'La voir en détail')}`};
+ labbox.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>pick(b.dataset.c));pick('sph-pla');
+ document.getElementById('stepbody').innerHTML=`<h3>Dis-moi où ça touche, je te dirai comment ça bouge</h3><p>Un contact est toujours l’un des trois :</p><ul><li><b>ponctuel</b> : un point</li><li><b>linéique</b> : une ligne (droite ou en cercle)</li><li><b>surfacique</b> : toute une surface</li></ul>${goodH('<b>Plus ça touche, moins ça bouge.</b> Un point laisse 5 libertés, une ligne 4, une surface 3 ou moins.')}<p>Le tableau du cours croise les formes : sphère, cylindre, plan. Six combinaisons, <b>six liaisons élémentaires</b>.</p>`}});
+
+/* ---------- 2. une page par liaison ---------- */
+const NLI={0:'zéro',1:'un',2:'deux',3:'trois',4:'quatre',5:'cinq'};
+LID.forEach((id,k)=>{const L=LI[id];SCENES.push({id,title:L.n,gl:true,lab:'x',own:true,run(){
+ const c=M3.show(glEl,liDef(id)),fr=nDDL(id),seen=new Set();
+ labbox.innerHTML=`<div class="mob"><p class="mobt">À toi de tester : <b>ça bouge ou ça bloque ?</b> Tape les 6 cases.</p><table class="tr big"><tr><th></th><th>T · glisser</th><th>R · tourner</th></tr>${['X','Y','Z'].map(a=>`<tr><th style="color:${AXC[a]}">${a}</th>${['T','R'].map(q=>`<td><button data-m="${q+a}" aria-label="${q==='T'?'Translation':'Rotation'} ${a}">?</button></td>`).join('')}</tr>`).join('')}</table><p class="mobm" id="mobm" role="status"></p><button class="btn sec" id="rev">Tout révéler</button></div>`;
+ const m=document.getElementById('mobm');const rv=q=>{const b=labbox.querySelector(`[data-m="${q}"]`),f=has(id,q);b.textContent=f?q:'0';b.classList.add(f?'y':'n');seen.add(q)};
+ const end=()=>{if(seen.size<6)return;markDone(id);document.getElementById('rev').hidden=true;m.innerHTML=(L.link?'TX et RX sont <b>liés</b> : ':'')+`<b>${fr}</b> degré${fr>1?'s':''} de liberté + <b>${6-fr}</b> de liaison = 6 ✓`;document.getElementById('lres').hidden=false};
+ labbox.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const q=b.dataset.m,f=has(id,q);rv(q);labbox.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('act',x===b));m.innerHTML=f?`<b class="g">Ça passe !</b> ${q[0]==='T'?'Elle glisse suivant':'Elle tourne autour de'} ${q[1]}${L.link?', et elle fait les deux en même temps':''}.`:`<b class="r">Bloqué.</b> ${q[0]==='T'?'Impossible de glisser suivant':'Impossible de tourner autour de'} ${q[1]}.`;liPlay(c,id,q);if(seen.size===6)setTimeout(()=>{if(CUR===id)end()},900)});
+ document.getElementById('rev').onclick=()=>{DOF.forEach(rv);end()};
+ document.getElementById('ptitle').textContent=`Liaison ${k+1} / 11`;
+ document.getElementById('stepbody').innerHTML=`<h3>${L.n}</h3><p class="lmod">${L.m}</p><p class="lone">${L.one}</p><dl class="lfi"><div><dt>Contact</dt><dd>${L.ct}</dd></div><div><dt>Dans la vraie vie</dt><dd>${L.ex}</dd></div></dl>${tipH('À retenir :',L.tip)}<h4 class="lh">Son symbole</h4>${symSet(id)}<p class="lkey"><span style="background:${K1}"></span>pièce 1 (fixe) <span style="background:${K2}"></span>pièce 2 (mobile)</p><div id="lres" hidden>${goodH(`<b>${L.n}</b> : ${fr} degré${fr>1?'s':''} de liberté${L.d?` (${L.d.split(' ').join(L.link?' lié à ':', ')})`:''}.`)}</div>`;
+ if(isDone(id)){DOF.forEach(rv);end()}else m.textContent='Commence par deviner, puis vérifie.'}})});
+
+/* ---------- 3.1 liaisons composées ---------- */
+const CMP=[
+ {n:'Glissière',id:'gli',a:[['Appui plan (normale Z)',['TX','TY','RZ']],['Linéaire rectiligne (ligne suivant X, normale Y)',['TX','TZ','RX','RY']]],p:'Un plan dessous, un bord sur le côté : la pièce ne peut plus que filer tout droit. C’est le guidage en translation du cours.'},
+ {n:'Encastrement',id:'enc',a:[['Appui plan (normale Z)',['TX','TY','RZ']],['Linéaire rectiligne (ligne suivant X, normale Y)',['TX','TZ','RX','RY']],['Ponctuelle (normale X)',['TY','TZ','RX','RY','RZ']]],p:'La même, plus une butée au bout : 3 + 2 + 1 = 6 blocages. Plus rien ne bouge.'},
+ {n:'Pivot',id:'piv',a:[['Linéaire annulaire (axe X)',['TX','RX','RY','RZ']],['Appui plan (normale X)',['TY','TZ','RX']]],p:'Un centrage court et une face d’appui : c’est exactement l’exemple des deux brides. Guidage en rotation.'},
+ {n:'Sphérique à doigt',id:'doi',a:[['Rotule',['RX','RY','RZ']],['Ponctuelle décalée (le doigt)',['TX','TY','TZ','RX','RY']]],p:'Le doigt touche la rainure <b>loin du centre</b> de la bille. Comme il est décalé, il bloque une <b>rotation</b> : ici RZ. On la trouve dans le joint de cardan.'}];
+SCENES.push({id:'cmp',title:'Liaisons composées : on additionne les blocages',gl:true,lab:'x',run(){
+ labbox.innerHTML=`<div class="segb" role="group" aria-label="Association">${CMP.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('')}</div><div class="mob" id="cmpb"></div>`;
+ const pick=i=>{const c=CMP[i];labbox.querySelectorAll('.segb button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});M3.show(glEl,liDef(c.id,{auto:true}));
+  const rest=DOF.filter(d=>c.a.every(x=>x[1].includes(d)));
+  document.getElementById('cmpb').innerHTML=`<div class="cmpr">${c.a.map((x,k)=>`${k?'<b class="op">+</b>':''}<figure>${TR(x[1])}<figcaption>${x[0]}</figcaption></figure>`).join('')}<b class="op">=</b><figure>${TR(rest)}<figcaption><b>${c.n}</b></figcaption></figure></div><p>${c.p}</p>`};
+ labbox.querySelectorAll('.segb button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0);
+ document.getElementById('stepbody').innerHTML=`<h3>Un mouvement survit s’il est autorisé partout</h3><p>Entre deux pièces, il y a souvent <b>plusieurs contacts en même temps</b>. On parle de liaison <b>composée</b>.</p>${goodH('<b>La technique :</b> pose les tableaux côte à côte. Une case reste libre seulement si elle est libre dans <b>tous</b> les tableaux. Un seul 0 suffit à bloquer.')}<p>Essaie les quatre associations du cours et vérifie toi-même chaque case.</p>${warnH('Attention au doigt :','les tableaux se comparent <b>au même point</b>. Pour la ponctuelle décalée, on regarde son effet au centre de la rotule.')}`}});
+
+/* ---------- 4. la bride ---------- */
+const sl=(id,l,mx,v,u)=>`<div class="lab"><span>${l}</span><span><input type="range" id="${id}" min="0" max="${mx}" step="${mx/120}" value="${v}" aria-label="${l}"><output id="o-${id}">${u?u(v):''}</output></span></div>`;
+SCENES.push({id:'b0',title:'La bride : prends-la en main',gl:true,lab:'x',run(){const c=M3.show(glEl,brideDef({start:x=>{x.turn=2}}));
+ labbox.innerHTML=sl('br-t','Tourne la molette',6,2)+sl('br-e','Démonte-la',1,0)+`<div class="segb"><button data-v="r" class="on">Pièces</button><button data-v="c">Classes</button><button data-v="n">Numéros</button></div>`;
+ let col=false,num=false;const up=()=>{c&&c.set({col:col?colBr():{},num,ex:+document.getElementById('br-e').value})};
+ document.getElementById('br-t').oninput=e=>{if(c)c.turn=+e.target.value;document.getElementById('o-br-t').textContent=(+e.target.value).toFixed(1).replace('.',',')+' tr'};document.getElementById('br-e').oninput=up;document.getElementById('o-br-t').textContent='2,0 tr';
+ labbox.querySelectorAll('.segb button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v==='n'){num=!num;b.classList.toggle('on',num)}else{col=v==='c';labbox.querySelectorAll('[data-v=r],[data-v=c]').forEach(x=>x.classList.toggle('on',x===b))}up()});up();
+ document.getElementById('stepbody').innerHTML=`<h3>Trois mouvements qui s’enchaînent</h3><ol><li>Tu tournes la <b>molette 6</b>.</li><li>Sa vis pousse ou tire le <b>fourreau 3</b>, qui coulisse.</li><li>La pente du fourreau soulève le <b>poussoir 5</b>.</li></ol>${goodH('<b>Fonction :</b> transformer une <b>rotation autour de X</b> en une <b>translation suivant Y</b>.')}<div class="tw"><table class="plan"><tr><th>Repère</th><th>Pièce</th></tr>${Object.keys(BRP).map(i=>`<tr><td><b>${i}</b></td><td>${BRP[i][0]}</td></tr>`).join('')}</table></div><p><small>La bride est dessinée coupée en deux, comme sur le plan du cours, pour voir l’intérieur.</small></p>`}});
+
+G3('b1','Étape 1 · Les classes d’équivalence',()=>brideDef({auto:true}),[
+ {t:'La question magique',h:`<p>Prends deux pièces et demande-toi :</p>${goodH('<b>« Est-ce qu’elles bougent l’une par rapport à l’autre ? »</b><br>Non → même classe, même couleur.<br>Oui → classes différentes.')}<p>Une <b>classe d’équivalence</b>, c’est un groupe de pièces sans aucun mouvement relatif. Des passagers dans le même bus.</p>`},
+ {t:'Je cherche les encastrements',h:`<p>Les <b>vis 7</b> serrent la plaque 4 sur le corps 2. Les <b>vis 8</b> serrent le corps 2 sur le corps 1. Tout ça est bloqué ensemble.</p>${tipH('Astuce :','les vis d’assemblage sont les agrafes du mécanisme. Suis-les : elles te montrent ce qui va ensemble.')}`},
+ {t:'Je colorie la première classe',h:`${eqH(pin(CA,'A')+' = {1 ; 2 ; 4 ; 7 ; 8}')}<p>C’est le <b>bâti</b> : la partie fixe, celle qui ne bouge pas par rapport au support.</p>`},
+ {t:'Le fourreau est tout seul',h:`${eqH(pin(CB,'B')+' = {3}')}<p>Il coulisse dans le corps, et la molette tourne dedans. Il n’est attaché à personne.</p>`},
+ {t:'Le poussoir et la molette aussi',h:`${eqH(pin(CC,'C')+' = {5} &nbsp;&nbsp; '+pin(CD,'D')+' = {6}')}<p>Le poussoir monte et descend, la molette tourne.</p>`},
+ {t:'L’inventaire complet',h:`${eqH(pin(CA,'A')+' = {1 ; 2 ; 4 ; 7 ; 8}<br>'+pin(CB,'B')+' = {3}<br>'+pin(CC,'C')+' = {5}<br>'+pin(CD,'D')+' = {6}')}${goodH('8 repères deviennent <b>4 classes</b>. Ton problème vient d’être divisé par deux.')}${warnH('Vérifie :','chaque numéro apparaît <b>une fois et une seule</b>. Un oublié ou un doublon, et tout le reste est faux.')}`}
+],(i,c)=>{const S=[{},{op:{1:.25,2:.25,3:.12,4:.25,5:.12,6:.12},num:[7,8]},{col:colBr('A'),op:opBr(['A'],.13),num:[1,2,4,7,8]},{col:colBr('A','B'),op:opBr(['B'],.13),num:[3]},{col:colBr(),op:opBr(['C','D'],.13),num:[5,6]},{col:colBr(),num:true}][i];c.set(Object.assign({ex:0},S))});
+
+/* graphes */
+const GB={A:[390,70,CA],D:[150,190,CD],B:[390,300,CB],C:[630,190,CC]};
+const GE=[['A','D','piv','Pivot','d’axe X'],['A','B','gli','Glissière','d’axe X'],['A','C','pgl','Pivot glissant','d’axe Y'],['B','C','app','Appui plan','de normale X₁'],['B','D','hel','Hélicoïdale','d’axe X']];
+const edge=(P,a,b,rg,c,w)=>pth(`M${P[a][0]} ${P[a][1]}L${P[b][0]} ${P[b][1]}`,c||'#B8B2CC',w||5,rg);
+const lab2=(P,e,rg,dx,dy,q)=>{q=q===undefined?.5:q;const x=P[e[0]][0]+(P[e[1]][0]-P[e[0]][0])*q+(dx||0),y=P[e[0]][1]+(P[e[1]][1]-P[e[0]][1])*q+(dy||0);add(mk('rect',{x:x-74,y:y-22,width:148,height:44,rx:12,fill:'#fff',stroke:'#DAD4EC','stroke-width':1.5}),rg);tl(x,y-3,e[3],rg,'gl1');tl(x,y+15,e[4],rg,'gl2')};
+SCENES.push({id:'b2',title:'Étape 2 · Le graphe des liaisons',vb:'0 0 780 370',build(){GE.forEach((e,i)=>edge(GB,e[0],e[1],`${i+1}-9`));Object.keys(GB).forEach(k=>node(GB[k][0],GB[k][1],k,GB[k][2]))},steps:[
+ {t:'Un cercle par classe',h:`<p>Le graphe, c’est le <b>réseau social</b> du mécanisme : qui est en contact avec qui ?</p><ul><li>une classe = un <b>cercle</b></li><li>une liaison = un <b>trait</b></li></ul>${warnH('Ne cherche pas encore','le nom des liaisons. Ici, on demande seulement : <b>est-ce que ça se touche ?</b>')}`},
+ {t:'A et D se touchent',h:`<p>La molette traverse la plaque guide 4, qui est dans la classe A.</p>`},
+ {t:'A et B se touchent',h:`<p>Le fourreau glisse entre le corps inférieur 1 et le corps supérieur 2.</p>`},
+ {t:'A et C se touchent',h:`<p>Le poussoir passe dans l’alésage du corps supérieur 2.</p>`},
+ {t:'B et C se touchent',h:`<p>Le bas du poussoir, taillé en biais, repose sur la pente du fourreau.</p>`},
+ {t:'B et D se touchent',h:`<p>La vis de la molette est engagée dans le taraudage du fourreau.</p>${goodH('4 cercles, <b>5 traits</b>. C et D ne se touchent pas : pas de trait entre eux.')}${tipH('Pour ne rien oublier :','avec 4 classes, il y a 6 paires possibles. Passe-les toutes en revue : AB, AC, AD, BC, BD, CD.')}`}]});
+
+const PAIR=[null,['A','B'],['A','C'],['A','D'],['B','C'],['B','D']];
+const stepL=(p,ct,mv,ty,sy,d,ex)=>({t:`${p[0]} / ${p[1]} : ${ty}`,h:`<div class="lrow">${pin(BRC[p[0]],p[0])}${pin(BRC[p[1]],p[1])}</div><p><b>1. Contacts :</b> ${ct}</p><p><b>2. Mouvements :</b> ${mv}</p>${TR(d)}<p><b>3. Donc :</b></p>${goodH(`<b>${ty}</b>`)}${symS(sy,'a',BRC[p[0]],BRC[p[1]],'one')}${ex||''}`});
+G3('b3','Étape 3 · Trouver chaque liaison',()=>brideDef({loop(t,c){const k=c.k||0;c.turn=k===3?t*.35%6:3+3*Math.sin(t*.9)}}),[
+ {t:'Toujours les 3 mêmes questions',h:`<p>On prend les classes <b>deux par deux</b>, et on fait comme si le reste n’existait pas.</p><ol><li><b>Quels contacts ?</b> (cylindre, plan, hélice…)</li><li><b>Quels mouvements possibles ?</b> Je remplis le tableau T/R.</li><li><b>Donc quelle liaison ?</b> Avec son axe ou sa normale.</li></ol>${warnH('Un nom sans son axe, c’est incomplet :','on écrit « pivot <b>d’axe X</b> », jamais juste « pivot ».')}`},
+ stepL(['A','B'],'des plans qui se croisent. Le fourreau est encadré dessous, dessus et sur les côtés.','il ne peut que filer tout droit.','Glissière d’axe X','gli',['TX']),
+ stepL(['A','C'],'un cylindre dans un cylindre.','il monte, il descend, et rien ne l’empêche de tourner sur lui-même.','Pivot glissant d’axe Y','pgl',['TY','RY'],tipH('« Mais dans la bride, il ne tourne pas ! »','Exact, mais c’est la rampe B qui l’en empêche. Entre A et C <b>seuls</b>, la rotation est libre. On n’étudie que la paire.')),
+ stepL(['A','D'],'un cylindre dans un cylindre, plus deux collerettes plaquées de chaque côté (plan / plan).','la molette tourne, mais les collerettes l’empêchent d’avancer.','Pivot d’axe X','piv',['RX']),
+ {t:'B / C : Appui plan de normale X₁',h:`<div class="lrow">${pin(CB,'B')}${pin(CC,'C')}</div><p><b>1. Contacts :</b> un plan contre un plan, mais <b>penché</b>.</p><p><b>2. Mouvements :</b> glisser dans le plan (2 façons) et pivoter à plat. On utilise un repère penché lui aussi : <b>X₁</b> est perpendiculaire à la pente.</p>${eqH('Libres : TY₁, TZ₁, RX₁')}<p><b>3. Donc :</b></p>${goodH('<b>Appui plan de normale X₁</b>')}${tipH('Pourquoi un nouveau repère ?','avec X et Y, la pente mélange tout. En penchant le repère, le tableau redevient tout simple.')}`},
+ {t:'B / D : Hélicoïdale d’axe X',h:`<div class="lrow">${pin(CB,'B')}${pin(CD,'D')}</div><p><b>1. Contacts :</b> une hélice dans une hélice (la vis dans le taraudage).</p><p><b>2. Mouvements :</b> TX et RX, mais <b>conjugués</b> : l’un entraîne l’autre.</p>${TR(['TX','RX'])}<p><b>3. Donc :</b></p>${goodH('<b>Hélicoïdale d’axe X</b>, 1 seul degré de liberté')}${symS('hel','a',CB,CD,'one')}`},
+ {t:'Le bilan',h:`<div class="tw"><table class="plan"><tr><th>Classes</th><th>Contact</th><th>Libre</th><th>Liaison</th></tr><tr><td>A / B</td><td>plans / plans</td><td>TX</td><td><b>Glissière</b> d’axe X</td></tr><tr><td>A / C</td><td>cylindre / cylindre</td><td>TY, RY</td><td><b>Pivot glissant</b> d’axe Y</td></tr><tr><td>A / D</td><td>cylindre + plan</td><td>RX</td><td><b>Pivot</b> d’axe X</td></tr><tr><td>B / C</td><td>plan / plan</td><td>TY₁, TZ₁, RX₁</td><td><b>Appui plan</b> de normale X₁</td></tr><tr><td>B / D</td><td>hélice / hélice</td><td>TX et RX liés</td><td><b>Hélicoïdale</b> d’axe X</td></tr></table></div><p>Tu peux maintenant écrire ces noms sur les traits du graphe.</p>`}
+],(i,c)=>{c.k=i;const p=PAIR[i];c.set({col:colBr(),op:p?opBr(p,.07):{},ex:0,num:p?Object.keys(BRP).map(Number).filter(n=>p.includes(BRP[n][1])&&n!==8&&n!==7):false})});
+
+SCENES.push({id:'b4',title:'Étape 4 · Le schéma cinématique',vb:'0 -20 780 330',build(){const S=schBride({D:'1-9',A:'0-9',B:'2-9',C:'3-9'});
+  tl(350,312-14,'','0-9');[['A',420,262,CA,'0-9'],['D',240,118,CD,'1-9'],['B',398,76,CB,'2-9'],['C',700,14,CC,'3-9']].forEach(([l,x,y,c,r])=>{const n=tl(x,y,l,r,'schl');n.style.fill=c});
+  tl(118,206,'pivot','1','schn');tl(330,196,'hélicoïdale','2','schn');tl(612,206,'glissière','2','schn');tl(732,62,'pivot',"3",'schn');tl(732,80,'glissant',"3",'schn');tl(690,214,'appui plan','3','schn');this.S=S;aloop(t=>{if(this.live)S(3+3*Math.sin(t*.9))})},on(i){this.live=i>=4;if(!this.live)this.S(3)},steps:[
+ {t:'Je pose le bâti',h:`<p>On choisit un plan de dessin, ici <b>(X, Y)</b>, celui de la coupe. Puis on place le <b>bâti A</b>, avec ses hachures : « ça, ça ne bouge pas ».</p>${tipH('Règles du dessin :','pas d’échelle, pas d’épaisseur. Mais on respecte la <b>position</b> et l’<b>orientation</b> de chaque liaison.')}`},
+ {t:'La molette D',h:`<p>À gauche : le <b>pivot</b> entre A et D. La boîte bleue appartient à A, la ligne jaune à D. Les deux petites barres, ce sont les collerettes.</p>`},
+ {t:'Le fourreau B',h:`<p>L’<b>hélicoïdale</b> entre D et B, puis la <b>glissière</b> entre B et A. Chaque morceau garde la <b>couleur de sa classe</b>.</p>`},
+ {t:'Le poussoir C',h:`<p>L’<b>appui plan</b> incliné entre B et C, puis le <b>pivot glissant</b> vertical entre C et A. Le dessin est complet.</p>`},
+ {t:'Et maintenant, il vit',h:`<p>Regarde : D tourne, B coulisse, C monte et descend. Les mêmes mouvements que la vraie bride, avec dix traits.</p>${goodH('<b>Test final :</b> suis le mouvement du doigt, de l’entrée à la sortie. Si tu es bloqué quelque part, une liaison est fausse.')}`}]});
+
+SCENES.push({id:'b5',title:'Laboratoire : la bride et son schéma, en même temps',gl:true,both:true,lab:'x',vb:'0 -20 780 330',run(){const c=M3.show(glEl,brideDef({start:x=>{x.turn=2}}));c&&c.set({col:colBr()});const S=schBride();const L=[['A',420,262,CA],['D',240,118,CD],['B',398,76,CB],['C',700,14,CC]];L.forEach(([l,x,y,k])=>{tl(x,y,l,undefined,'schl').style.fill=k});
+ labbox.innerHTML=sl('b5','Tourne la molette D',6,2);const up=()=>{const v=+document.getElementById('b5').value;if(c)c.turn=v;S(v);document.getElementById('o-b5').textContent=v.toFixed(1).replace('.',',')+' tr'};document.getElementById('b5').oninput=up;up();
+ document.getElementById('stepbody').innerHTML=`<h3>En haut la machine, en dessous sa radiographie</h3><p>Bouge le curseur lentement et suis <b>une couleur à la fois</b> dans les deux dessins :</p><ul><li>${pin(CD,'D')} tourne sur place</li><li>${pin(CB,'B')} avance à chaque tour</li><li>${pin(CC,'C')} monte quand B avance</li><li>${pin(CA,'A')} ne bouge jamais</li></ul>${tipH('Le défi :','cache le modèle 3D avec ta main et raconte à voix haute ce que fait la bride, rien qu’avec le schéma. Si tu y arrives, tu sais lire un mécanisme.')}`}});
+
+/* ---------- 5. l'étau ---------- */
+const pinE=i=>pin(ETG[i][1],i);
+SCENES.push({id:'v0',title:'L’étau : prends-le en main',gl:true,lab:'x',run(){const c=M3.show(glEl,etauDef({start:x=>{x.turn=1}}));c&&c.set({});
+ labbox.innerHTML=sl('et-t','Tourne le levier',6,1)+sl('et-s','Fais glisser le levier',1,.5);const f=()=>{if(c){c.turn=+document.getElementById('et-t').value;c.slide=(+document.getElementById('et-s').value-.5)*1.7}document.getElementById('o-et-t').textContent=(+document.getElementById('et-t').value).toFixed(1).replace('.',',')+' tr'};['et-t','et-s'].forEach(i=>document.getElementById(i).oninput=f);f();
+ document.getElementById('stepbody').innerHTML=`<h3>Le deuxième mécanisme du cours</h3><ol><li>Tu tournes le <b>levier vert</b>.</li><li>Il entraîne la <b>vis bleue</b>, qui avance dans le mors fixe rouge.</li><li>La vis tire le <b>mors mobile jaune</b> avec elle.</li></ol>${goodH('<b>Fonction :</b> serrer une pièce entre les deux mors. Rotation du levier → translation du mors.')}<p>Les deux gros blocs sont dessinés <b>transparents</b>, pour voir ce qui passe dedans.</p>`}});
+G3('v1','Étape 1 · Les groupes de l’étau',()=>etauDef({loop(t,c){c.turn=c.k===0?1:3+3*Math.sin(t*.8)}}),[
+ {t:'14 repères, combien de groupes ?',h:`<p>Même question magique : <b>est-ce que ça bouge l’un par rapport à l’autre ?</b></p><p>Avant de continuer, fais ton pronostic : combien de couleurs ?</p>`},
+ {t:'Le groupe rouge : le fixe',h:`${eqH(pinE(1)+' = {4′, 5, 6, 8′, 11}')}<p>La semelle, le mors fixe vissé dessus, sa mordache et les vis qui tiennent tout ça. C’est le <b>bâti</b>.</p>`},
+ {t:'Le groupe jaune : le mors mobile',h:`${eqH(pinE(2)+' = {3, 4, 7, 7′, 8, 9}')}<p>Le mors mobile, sa mordache, et les <b>deux colonnes</b> 7 et 7′, bloquées dedans par la vis 9.</p>${warnH('Piège :','les colonnes <b>traversent</b> le mors rouge, mais elles sont <b>attachées</b> au jaune. On regarde qui est serré avec qui, pas qui est proche de qui.')}`},
+ {t:'Le groupe bleu : la vis',h:`${eqH(pinE(3)+' = {1, 10}')}<p>La vis et sa bague 10, qui l’empêche de sortir du mors jaune.</p>`},
+ {t:'Le groupe vert : le levier',h:`${eqH(pinE(4)+' = {2}')}<p>Tout seul : il coulisse librement dans la tête de la vis.</p>`},
+ {t:'L’inventaire',h:`${eqH(`${pinE(1)} = {4′, 5, 6, 8′, 11}<br>${pinE(2)} = {3, 4, 7, 7′, 8, 9}<br>${pinE(3)} = {1, 10}<br>${pinE(4)} = {2}`)}${warnH('Attention aux numéros dans les diapos :','la liste appelle « groupe 2 » la vis bleue et « groupe 3 » le mors jaune, mais le <b>graphe</b> fait l’inverse. Ici on suit le graphe : 2 = jaune, 3 = bleu. <b>Fie-toi aux couleurs.</b>')}`}
+],(i,c)=>{c.k=i;const on=[null,[1],[2],[3],[4],null][i];c.set(i===0?{raw:true}:on?{on}:{})});
+
+const GV={1:[150,80,R1],3:[630,80,B3],2:[150,290,J2],4:[630,290,V4]};
+const GVE=[[1,2,'gli','Glissière','(A, x)','2 cylindres parallèles'],[1,3,'hel','Hélicoïdale','(B, x)','Filetage / taraudage'],[2,3,'piv','Pivot','(C, x)','Cylindre + épaulement'],[3,4,'pgl','Pivot glissant','(D, y)','Cylindre']];
+SCENES.push({id:'v2',title:'Étape 2 · Le graphe et les contacts',vb:'0 0 780 370',build(){GVE.forEach((e,i)=>{edge(GV,e[0],e[1],`${i+1}-9`);const x=(GV[e[0]][0]+GV[e[1]][0])/2,y=(GV[e[0]][1]+GV[e[1]][1])/2;add(mk('rect',{x:x-98,y:y-16,width:196,height:32,rx:12,fill:'#fff',stroke:'#DAD4EC','stroke-width':1.5}),`${i+1}-9`);tl(x,y+5,e[5],`${i+1}-9`,'gl2')});Object.keys(GV).forEach(k=>node(GV[k][0],GV[k][1],k,GV[k][2]))},steps:[
+ {t:'4 groupes, 6 paires à vérifier',h:`<p>12, 13, 14, 23, 24, 34. On les passe toutes en revue.</p><p>1-4 et 2-4 : le levier vert ne touche <b>que</b> la vis. Pas de trait.</p>`},
+ {t:'1 – 2 : deux cylindres parallèles',h:`<p>Les deux colonnes jaunes coulissent dans deux trous du mors rouge.</p>`},
+ {t:'1 – 3 : filetage / taraudage',h:`<p>La vis bleue est vissée dans le mors fixe rouge.</p>`},
+ {t:'2 – 3 : cylindre + épaulement',h:`<p>La vis tourne dans le mors jaune. La tête d’un côté et la bague 10 de l’autre l’empêchent de glisser.</p>`},
+ {t:'3 – 4 : cylindre',h:`<p>Le levier passe dans le trou de la tête de vis.</p>${goodH('4 cercles et <b>4 traits</b>. On a écrit les contacts, on peut chercher les liaisons.')}`}]});
+
+const VP=[null,[1,2],[1,3],[2,3],[3,4]];
+const sV=(a,b,ct,mv,ty,sy,d,ex)=>({t:`${a} / ${b} : ${ty}`,h:`<div class="lrow">${pinE(a)}${pinE(b)}</div><p><b>1. Contacts :</b> ${ct}</p><p><b>2. Mouvements :</b> ${mv}</p>${TR(d)}<p><b>3. Donc :</b></p>${goodH(`<b>${ty}</b>`)}${symS(sy,'a',ETG[a][1],ETG[b][1],'one')}${ex||''}`});
+G3('v3','Étape 3 · Trouver chaque liaison',()=>etauDef({loop(t,c){c.turn=3+3*Math.sin(t*.8);c.slide=c.k===4?.85*Math.sin(t*1.7):0}}),[
+ {t:'À toi de jouer d’abord',h:`<p>Regarde le graphe de l’étape 2, prends une feuille, et note ta réponse pour chaque trait <b>avant</b> de passer à la suite.</p>${tipH('Rappel :','contacts → mouvements → nom + axe.')}`},
+ sV(1,2,'<b>deux</b> cylindres parallèles.','un seul cylindre laisserait tourner. Avec deux, impossible.','Glissière d’axe (A, x)','gli',['TX'],tipH('L’image :','un doigt dans un trou, tu peux tourner la main. Deux doigts dans deux trous, c’est fini.')),
+ sV(1,3,'filetage dans taraudage.','elle avance parce qu’elle tourne.','Hélicoïdale d’axe (B, x)','hel',['TX','RX']),
+ sV(2,3,'un cylindre et des épaulements des deux côtés.','la vis tourne dans le mors jaune sans pouvoir en sortir.','Pivot d’axe (C, x)','piv',['RX']),
+ sV(3,4,'un cylindre long dans un trou.','il coulisse et il tourne, librement.','Pivot glissant d’axe (D, y)','pgl',['TY','RY']),
+ {t:'Pourquoi le mors jaune avance',h:`<p>La vis bleue avance dans le rouge (<b>hélicoïdale</b>). Le jaune est accroché à la vis (<b>pivot</b>) : il la suit. Mais il ne peut pas tourner avec elle, à cause des colonnes (<b>glissière</b>).</p>${goodH('Trois liaisons, un seul mouvement de sortie : le jaune <b>glisse</b>.')}`}
+],(i,c)=>{c.k=i;const p=VP[i];c.set(p?{on:p}:{})});
+
+SCENES.push({id:'v4',title:'Étape 4 · Le schéma de l’étau, vivant',gl:true,both:true,lab:'x',vb:'0 0 780 340',run(){const c=M3.show(glEl,etauDef({start:x=>{x.turn=1}}));c&&c.set({});const S=schEtau();[['A',606,238,'#2A2540'],['B',604,138,'#2A2540']].forEach(([l,x,y,k])=>{const n=tl(x,y,l,undefined,'schl');n.style.fill=k});
+ labbox.innerHTML=sl('v4','Tourne le levier',6,1);const up=()=>{const v=+document.getElementById('v4').value;if(c)c.turn=v;S(v);document.getElementById('o-v4').textContent=v.toFixed(1).replace('.',',')+' tr'};document.getElementById('v4').oninput=up;up();
+ document.getElementById('stepbody').innerHTML=`<h3>Le schéma final du cours</h3><p>Lis-le de gauche à droite :</p><ul><li><b>D</b> : le levier vert dans la vis bleue, <b>pivot glissant</b></li><li><b>C</b> : la vis bleue dans le mors jaune, <b>pivot</b> (les deux barres bleues l’empêchent de glisser)</li><li><b>B</b> : la vis bleue dans le bâti rouge, <b>hélicoïdale</b></li><li><b>A</b> : les colonnes jaunes dans le bâti rouge, <b>glissière</b></li></ul>${goodH('Tourne le levier : tout ce qui est jaune et bleu avance ensemble, et l’écart entre les deux mors se referme.')}${tipH('Remarque :','A, B, C, D sont ici des <b>points</b> (les centres des liaisons), pas des classes. Dans la bride, c’était l’inverse. Lis toujours la légende.')}`}});
+
+/* =====================  EXERCICE BILAN (serre-joint)  ===================== */
+const SJ=()=>{const y0=60;
+ const g=n=>{const x=mk('g',{});add(x,n);return x},into=(G,f)=>{const o=svg.childNodes.length;f();[...svg.childNodes].slice(o).forEach(n=>G.appendChild(n))};
+ const f=g(),v=g(),p=g();
+ into(f,()=>{add(mk('path',{d:'M120 40H330V96H286V74H154V270H286V250H330V304H120Z',fill:SJ.c?CA:'#C9CCE0',stroke:'#2A2540','stroke-width':3,'stroke-linejoin':'round'}))});
+ into(v,()=>{add(mk('rect',{x:299,y:-6,width:18,height:170,fill:SJ.c?CD:'#D9CFA0',stroke:'#2A2540','stroke-width':3}));for(let i=0;i<13;i++)add(mk('path',{d:`M299 ${4+i*12}l18 6`,stroke:'#2A2540','stroke-width':1.6}));add(mk('rect',{x:262,y:-20,width:92,height:14,rx:7,fill:SJ.c?CD:'#D9CFA0',stroke:'#2A2540','stroke-width':3}));add(mk('circle',{cx:308,cy:170,r:13,fill:SJ.c?CD:'#D9CFA0',stroke:'#2A2540','stroke-width':3}))});
+ into(p,()=>{add(mk('path',{d:'M282 196V176H294A15 15 0 0 0 322 176H334V196Z',fill:SJ.c?CC:'#D99A94',stroke:'#2A2540','stroke-width':3,'stroke-linejoin':'round'}))});
+ return {f,v,p,S:s=>{v.setAttribute('transform',`translate(0 ${s})`);p.setAttribute('transform',`translate(0 ${s})`)}}};
+SCENES.push({id:'bil',title:'Exercice bilan · Le serre-joint',vb:'0 -40 780 380',build(){SJ.c=false;const a=SJ();SJ.c=true;const n=svg.childNodes.length;const b=SJ();[...svg.childNodes].slice(0,3).forEach(x=>x.dataset.s='0');[...svg.childNodes].slice(3).forEach(x=>x.dataset.s='1-9');
+  [['1',137,170,'0-9'],['2',308,60,'0-9'],['3',308,192,'0-9']].forEach(([l,x,y,r])=>{const c=add(mk('circle',{cx:x+(l==='1'?0:58),cy:y,r:14,fill:'#fff',stroke:'#2A2540','stroke-width':2}),r);tl(x+(l==='1'?0:58),y+6,l,r,'gl1')});
+  tl(218,330,'l’objet se serre entre le patin 3 et le bas du corps 1','0-9','cap');
+  const P={A:[520,40,CA],B:[700,40,CD],C:[700,190,CC]};edge(P,'A','B','2-9');edge(P,'B','C','2-9');Object.keys(P).forEach(k=>node(P[k][0],P[k][1],k,P[k][2],'2-9',24));
+  tl(610,22,'hélicoïdale (Y)','3-9','gl2');tl(636,120,'rotule','4-9','gl2');
+  /* schéma */
+  const X=560;pth(`M${X-70} 300V210H${X-14}`,CA,4,'5-9');ground(X-70,300,CA,'5-9');rct(X-14,186,28,48,CA,'5-9');pth(`M${X} 150V262M${X-20} 150H${X+20}`,CD,4,'5-9');add(mk('path',{d:'M560 190q-10 5 0 10t0 10t0 10t0 10',fill:'none',stroke:CD,'stroke-width':4}),'5-9');add(mk('circle',{cx:X,cy:274,r:12,fill:'#fff',stroke:CD,'stroke-width':4}),'5-9');pth(`M${X-15} 266A18 18 0 0 0 ${X+15} 266M${X} 292V304M${X-26} 304H${X+26}`,CC,4,'5-9');
+  aloop(t=>{const s=26+24*Math.sin(t*1.2);a.S(s);b.S(s)})},steps:[
+ {t:'Énoncé',h:`<p>Un serre-joint a 3 pièces : le <b>corps 1</b> (en forme de C), la <b>vis 2</b> avec sa poignée, et le <b>patin 3</b>, monté sur une boule au bout de la vis.</p><p><b>Fais les 4 étapes sur ta feuille :</b></p><ol><li>les classes d’équivalence</li><li>le graphe</li><li>le nom de chaque liaison, avec son axe</li><li>le schéma cinématique</li></ol><p>L’axe Y est vertical. Compte 10 minutes, puis passe à la suite.</p><p><small>Exercice ajouté au cours, pour t’entraîner sur un mécanisme jamais vu.</small></p>`},
+ {t:'Étape 1 · Les classes',h:`<p>Rien n’est encastré avec rien : la vis tourne dans le corps, le patin pivote sur la boule.</p>${eqH(pin(CA,'A')+' = {1} &nbsp; '+pin(CD,'B')+' = {2} &nbsp; '+pin(CC,'C')+' = {3}')}`},
+ {t:'Étape 2 · Le graphe',h:`<p>Qui touche qui ? 1-2 : oui (filetage). 2-3 : oui (la boule). 1-3 : <b>non</b>, il y a l’objet entre les deux.</p><p>3 cercles, 2 traits.</p>`},
+ {t:'Étape 3 · A / B',h:`<p>Contact : hélice dans hélice. Mouvements : TY et RY, liés.</p>${TR(['TY','RY'])}${goodH('<b>Hélicoïdale d’axe Y</b>, 1 degré de liberté')}`},
+ {t:'Étape 3 · B / C',h:`<p>Contact : sphère dans sphère. Mouvements : les 3 rotations.</p>${TR(['RX','RY','RZ'])}${goodH('<b>Rotule</b>, 3 degrés de liberté')}${tipH('À quoi elle sert ?','le patin se met à plat tout seul, même si l’objet est de travers. Et il ne raye pas l’objet, car il ne tourne pas avec la vis.')}`},
+ {t:'Étape 4 · Le schéma',h:`<p>Bâti hachuré à gauche, boîte de l’hélicoïdale avec sa sinusoïde, ligne jaune verticale, boule en bas.</p>${goodH('Si tu as retrouvé ces 3 couleurs, ces 2 symboles et l’axe vertical : <b>tu sais lire un mécanisme</b>.')}`}]});
+
+/* =====================  JEUX  ===================== */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const best=(id,v)=>{const b=+(store('get','jeu:'+id)||0);if(v!==undefined&&v>b)store('set','jeu:'+id,v);return Math.max(b,v||0)};
+const OK_=['Exact !','Bien vu !','Nickel !','C’est ça !','Propre !'],KO_=['Pas encore.','Raté de peu.','Hmm, non.','Presque.'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const proch={enc:['gli','piv','app'],piv:['pgl','hel','gli','enc'],gli:['pgl','piv','enc'],hel:['pgl','piv','gli'],pgl:['piv','hel','gli'],doi:['rot','ann','piv'],rot:['doi','ann','pon'],app:['rec','pon','gli'],ann:['rot','pon','pgl'],rec:['app','pon','ann'],pon:['rec','ann','rot','app']};
+/* moteur de quiz en images */
+function Quiz(id,title,lead,make,N,goal){PAGES[id]={title,html:()=>`<h2>${title}</h2><p class="lead">${lead}</p><div id="qz"></div>`,init(){let R=shuf(make()).slice(0,N),i=0,sc=0;const el=document.getElementById('qz');
+ const draw=()=>{if(i>=R.length){M3.stop();best(id,sc);if(sc>=goal)markDone(id);renderMenu();el.innerHTML=`<div class="qres"><div class="bignum"><b>${sc} / ${R.length}</b><span>${sc>=R.length-1?'Impressionnant. Tu les reconnais les yeux fermés.':sc>=goal?'Bien joué ! Encore un tour pour le sans-faute ?':'Ça vient. Relis les fiches des liaisons ratées et retente.'}</span></div><button class="btn acc" onclick="goto('${id}')">Rejouer</button></div>`;return}
+  const r=R[i];el.innerHTML=`<div class="qhead"><span id="qpos">Manche ${i+1} / ${R.length}</span><span class="score">Score : ${sc}</span></div><div class="qbar"><i style="width:${100*i/R.length}%"></i></div><div class="card gcard"><div id="qfig" class="${r.gl?'glb':'qf'}"></div>${r.q?`<p class="qq">${r.q}</p>`:''}</div><div class="opts">${r.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div id="qfb" role="status"></div>`;
+  const f=document.getElementById('qfig');let ctx=null;if(r.gl)ctx=M3.show(f,liDef(r.gl,{auto:true,quiet:true}));else if(r.fig)f.innerHTML=r.fig;else f.remove();
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,g=k===r.a;if(g)sc++;el.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(j===r.a)x.classList.add('ok');else if(j===k)x.classList.add('ko')});
+   const fb=document.getElementById('qfb');fb.innerHTML=`<div class="${g?'good':'warn'}"><b>${g?rnd(OK_):rnd(KO_)}</b> ${r.e}</div><button class="btn acc" id="qn">${i+1<R.length?'Suivante':'Voir mon score'}</button>`;document.getElementById('qn').onclick=()=>{i++;draw();el.scrollIntoView({block:'start'})};document.getElementById('qn').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:'smooth'})})};draw()}}}
+const opt4=(id)=>{const o=shuf([id,...shuf(proch[id]).slice(0,3)]);return {o:o.map(x=>LI[x].n),a:o.indexOf(id)}};
+const free=id=>LI[id].d?LI[id].d.split(' ').join(LI[id].link?' et ':', '):'rien';
+Quiz('j1','Quelle liaison ?','La pièce orange montre tous ses mouvements possibles, l’un après l’autre. Observe, fais tourner la vue, et nomme la liaison.',()=>LID.map(id=>Object.assign({gl:id,q:'Quel est le nom de cette liaison ?',e:`${LI[id].n} : libre en ${free(id)}. ${LI[id].one}`},opt4(id))),11,8);
+Quiz('j2','Quel symbole ?','Le symbole d’abord, le nom ensuite. Violet : la pièce 1. Orange : la pièce 2.',()=>LID.map(id=>{const vs=['a','b','p'].filter(v=>SYM[id][v]);const v=id==='piv'||id==='hel'?rnd(['a','a','p']):rnd(vs);return Object.assign({fig:symS(id,v,null,null,'xl'),q:'C’est le symbole de quelle liaison ?',e:`${LI[id].n}. ${({piv:'Les deux petites barres bloquent le glissement.',pgl:'La ligne traverse sans barres : ça glisse et ça tourne.',gli:'La ligne s’arrête au bord de la boîte, vue de bout il y a une croix.',hel:'La vague (ou la diagonale), c’est le filetage.',doi:'Le petit trait qui dépasse dans la fente, c’est le doigt.',rot:'Une boule dans un arc, sans doigt.',app:'Deux traits parallèles, plaqués.',ann:'Une boule dans une gouttière.',rec:'Une arête posée sur un plan.',pon:'Une boule posée sur un plan.',enc:'Le petit triangle noirci : soudé, ça ne bouge plus.'})[id]}`},opt4(id))}),11,8);
+const SIT=[['Une porte sur ses gonds','piv','Elle tourne autour d’un seul axe.'],['Un tiroir qu’on ouvre','gli','Il file tout droit, sans tourner.'],['Le bouchon d’une bouteille d’eau','hel','Il monte parce qu’il tourne.'],['La boule d’attelage d’une remorque','rot','Elle tourne dans tous les sens, sans se détacher.'],['Un livre qu’on déplace sur une table','app','Deux glissades et une rotation à plat.'],['La boule de souris sur son tapis (l’exemple du cours)','pon','Une sphère sur un plan : un seul point de contact.'],['Un crayon rond posé sur le bureau','rec','Il touche la table sur toute une ligne.'],['La tige d’une pompe à vélo dans son corps','pgl','Elle glisse et elle peut tourner, les deux librement.'],['Deux plaques d’acier soudées','enc','Zéro mouvement.'],['Le coulisseau du pied à coulisse','gli','Il coulisse sur la règle, et la section rectangulaire l’empêche de tourner.'],['L’articulation en chape (bras, axe, chape)','piv','Une seule rotation : la chape et le circlips empêchent de glisser.'],['Une bille dans une gouttière','ann','Une rotule qui peut glisser le long du tube.'],['Une poulie montée avec clavette et circlips sur son arbre','enc','La clavette bloque la rotation, le circlips bloque le glissement : liaison complète.'],['La vis de l’étau dans le mors fixe','hel','Filetage dans taraudage.'],['Le levier dans la tête de la vis de l’étau','pgl','Il coulisse et il tourne.']];
+Quiz('j6','La liaison dans la vraie vie','Des objets que tu croises tous les jours, et ceux du cours. Quelle liaison se cache derrière ?',()=>SIT.map(([t,id,e])=>Object.assign({q:t,e:`<b>${LI[id].n}.</b> ${e}`},opt4(id))),10,7);
+
+/* ---------- tableau T/R avec axe au hasard ---------- */
+const AX=['X','Y','Z'],oth=a=>AX.filter(x=>x!==a);
+const TRG=[a=>['Pivot d’axe '+a,['R'+a],'une seule rotation, autour de son axe.'],a=>['Glissière d’axe '+a,['T'+a],'une seule translation, suivant son axe.'],a=>['Hélicoïdale d’axe '+a,['T'+a,'R'+a],'T et R sur le même axe, et ils sont liés.'],a=>['Pivot glissant d’axe '+a,['T'+a,'R'+a],'T et R sur le même axe, indépendants.'],()=>['Rotule',['RX','RY','RZ'],'les 3 rotations, aucune translation. Pas besoin d’axe.'],a=>['Appui plan de normale '+a,[...oth(a).map(x=>'T'+x),'R'+a],'on glisse dans le plan (les 2 autres axes) et on pivote autour de la normale.'],a=>['Linéaire annulaire d’axe '+a,['T'+a,'RX','RY','RZ'],'une rotule, plus la translation suivant son axe.'],a=>['Ponctuelle de normale '+a,[...oth(a).map(x=>'T'+x),'RX','RY','RZ'],'tout est libre sauf décoller, c’est-à-dire T suivant la normale.'],a=>{const l=rnd(oth(a));return [`Linéaire rectiligne de normale ${a}, ligne de contact suivant ${l}`,[...oth(a).map(x=>'T'+x),'R'+l,'R'+a],'bloqué : décoller suivant la normale, et basculer autour du 3ᵉ axe.']},()=>['Encastrement',[],'rien ne bouge, que des zéros.']];
+PAGES.j3={title:'Remplis le tableau T / R',html:()=>`<h2>Remplis le tableau T / R</h2><p class="lead">Attention, l’axe change à chaque fois. Tape les cases <b>libres</b>, laisse les autres à 0.</p><div id="qz"></div>`,init(){const R=shuf(TRG).slice(0,8).map(f=>f(rnd(AX)));let i=0,sc=0;const el=document.getElementById('qz');
+ const draw=()=>{if(i>=R.length){best('j3',sc);if(sc>=6)markDone('j3');renderMenu();el.innerHTML=`<div class="qres"><div class="bignum"><b>${sc} / 8</b><span>${sc===8?'Sans faute. Le tableau T/R n’a plus de secret pour toi.':sc>=6?'Solide ! Refais un tour, les axes vont changer.':'Le truc : trouve d’abord l’axe ou la normale, le reste suit.'}</span></div><button class="btn acc" onclick="goto('j3')">Rejouer</button></div>`;return}
+  const r=R[i];el.innerHTML=`<div class="qhead"><span id="qpos">Manche ${i+1} / 8</span><span class="score">Score : ${sc}</span></div><div class="qbar"><i style="width:${100*i/8}%"></i></div><div class="card gcard"><p class="qq big">${r[0]}</p><table class="tr big"><tr><th></th><th>T · glisser</th><th>R · tourner</th></tr>${AX.map(a=>`<tr><th style="color:${AXC[a]}">${a}</th>${['T','R'].map(k=>`<td><button data-m="${k+a}" aria-pressed="false" aria-label="${k+a}">0</button></td>`).join('')}</tr>`).join('')}</table></div><div id="qfb"><button class="btn acc" id="qv">Vérifier</button></div>`;
+  const s=new Set();el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;s.has(m)?s.delete(m):s.add(m);const on=s.has(m);b.classList.toggle('y',on);b.textContent=on?m:'0';b.setAttribute('aria-pressed',on)});
+  document.getElementById('qv').onclick=()=>{let g=true;el.querySelectorAll('[data-m]').forEach(b=>{const m=b.dataset.m,w=r[1].includes(m),h=s.has(m);b.disabled=true;if(w!==h){g=false;b.classList.add('ko')}b.textContent=w?m:'0';b.classList.toggle('y',w)});if(g)sc++;
+   document.getElementById('qfb').innerHTML=`<div class="${g?'good':'warn'}"><b>${g?rnd(OK_):rnd(KO_)}</b> ${r[0]} : ${r[2]}${g?'':' Les cases rouges étaient fausses, elles sont corrigées.'}</div><button class="btn acc" id="qn">${i<7?'Suivante':'Voir mon score'}</button>`;document.getElementById('qn').onclick=()=>{i++;draw()}}};draw()}};
+
+/* ---------- colorier les classes ---------- */
+const CLG={bride:{n:'La bride',cl:[['A',CA],['B',CB],['C',CC],['D',CD]],hint:'A = le bâti (bleu), B = ce qui coulisse (vert), C = la sortie (rouge), D = ce que tu tournes (jaune).',p:Object.keys(BRP).map(i=>[i,BRP[i][0],BRP[i][1]])},
+ etau:{n:'L’étau',cl:[['1',R1],['2',J2],['3',B3],['4',V4]],hint:'1 = le bâti (rouge), 2 = le mors mobile (jaune), 3 = la vis (bleu), 4 = le levier (vert).',p:ETP.map(x=>[x[0],x[1],String(x[2])])}};
+PAGES.j4={title:'Colorie les classes',html:()=>`<h2>Colorie les classes</h2><p class="lead">Donne à chaque pièce la couleur de son groupe. Rappel : <b>pas de mouvement entre elles = même couleur</b>.</p><div class="segb" id="clt"><button data-g="bride">La bride</button><button data-g="etau">L’étau</button></div><div id="qz"></div>`,init(){const el=document.getElementById('qz');
+ const open=g=>{const G=CLG[g],pick={};document.querySelectorAll('#clt button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
+  el.innerHTML=`<div class="card gcard"><div id="qfig" class="glb"></div></div><p>${G.hint}</p><ul class="rows clr">${G.p.map(([r,n],k)=>`<li><span class="num">${r}</span><span class="ct">${n}</span><span class="cbs">${G.cl.map(([l,c])=>`<button data-p="${k}" data-l="${l}" style="--c:${c}" aria-label="${n} : classe ${l}">${l}</button>`).join('')}</span></li>`).join('')}</ul><div id="qfb"></div><button class="btn acc" id="qv">Vérifier</button>`;
+  const ctx=M3.show(document.getElementById('qfig'),g==='bride'?brideDef({start:x=>{x.exT=.55;x.ex=.55}}):etauDef({auto:true}));
+  const paint=()=>{if(!ctx)return;if(g==='bride'){const col={};G.p.forEach(([r],k)=>{if(pick[k])col[r]=G.cl.find(c=>c[0]===pick[k])[1]});ctx.set({col,num:true})}else{const lit=[1,2,3,4].filter(q=>G.p.every((p,k)=>p[2]!==String(q)||pick[k]===String(q)));ctx.set({raw:true,lit})}};paint();
+  el.querySelectorAll('.cbs button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;pick[k]=b.dataset.l;el.querySelectorAll(`.cbs button[data-p="${k}"]`).forEach(x=>x.classList.toggle('on',x===b));b.closest('li').classList.remove('ok','ko');paint()});
+  document.getElementById('qv').onclick=()=>{let n=0;const li=el.querySelectorAll('.clr li');G.p.forEach((p,k)=>{const o=pick[k]===p[2];li[k].classList.toggle('ok',o);li[k].classList.toggle('ko',!o);if(o)n++});const T_=G.p.length,fb=document.getElementById('qfb');
+   if(n===T_){best('j4'+g,1);if(best('j4bride')&&best('j4etau'))markDone('j4');renderMenu();fb.innerHTML=`<div class="good"><b>Tout juste !</b> ${g==='bride'?(isDone('j4')?'Les deux mécanismes sont coloriés.':'Passe maintenant à l’étau, il est plus vicieux.'):(isDone('j4')?'Les deux mécanismes sont coloriés.':'Il te reste la bride.')}</div>`}
+   else fb.innerHTML=`<div class="warn"><b>${n} / ${T_}.</b> Pour les lignes en rouge, repose-toi la question : avec quoi cette pièce est-elle <b>serrée</b> ?${g==='etau'?' Pense aux colonnes 7 et 7′, et à la bague 10.':' Pense aux vis : elles restent avec ce qu’elles serrent.'}</div>`}};
+ document.querySelectorAll('#clt button').forEach(b=>b.onclick=()=>open(b.dataset.g));open('bride')}};
+
+/* ---------- compléter le graphe ---------- */
+const GRG={bride:{P:GB,E:GE.map(e=>[e[0],e[1],e[2],e[4]]),ax:['d’axe X','d’axe Y','de normale X₁']},etau:{P:GV,E:GVE.map(e=>[e[0],e[1],e[2],e[2]==='pgl'?'d’axe y':'d’axe x']),ax:['d’axe x','d’axe y']}};
+PAGES.j5={title:'Complète le graphe',html:()=>`<h2>Complète le graphe</h2><p class="lead">Pour chaque trait, trouve la <b>liaison</b> et son <b>orientation</b>. Aide-toi de la vue 3D.</p><div class="segb" id="clt"><button data-g="bride">La bride</button><button data-g="etau">L’étau</button></div><div id="qz"></div>`,init(){const el=document.getElementById('qz'),op=['piv','gli','hel','pgl','app','rot','enc'];
+ const open=g=>{const G=GRG[g];document.querySelectorAll('#clt button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));const nd=k=>`<g><circle cx="${G.P[k][0]}" cy="${G.P[k][1]}" r="30" fill="${G.P[k][2]}"/><text x="${G.P[k][0]}" y="${G.P[k][1]+9}" class="gnode" text-anchor="middle">${k}</text></g>`;
+  el.innerHTML=`<div class="g2c"><div class="card gcard"><div id="qfig" class="glb"></div></div><div class="card gcard"><svg viewBox="90 20 600 330" class="ggr" role="img" aria-label="Graphe des liaisons">${G.E.map((e,k)=>{const a=G.P[e[0]],b=G.P[e[1]],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;return `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="#B8B2CC" stroke-width="6" id="ge${k}"/><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#B8B2CC" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" class="gl1">${k+1}</text>`}).join('')}${Object.keys(G.P).map(nd).join('')}</svg></div></div><ul class="rows clr">${G.E.map((e,k)=>`<li><span class="num">${k+1}</span><span class="ct">${pin(G.P[e[0]][2],e[0])} ${pin(G.P[e[1]][2],e[1])}</span><span class="sels"><select id="s${k}" aria-label="Liaison du trait ${k+1}"><option value="">Liaison…</option>${op.map(o=>`<option value="${o}">${LI[o].n}</option>`).join('')}</select><select id="x${k}" aria-label="Orientation du trait ${k+1}"><option value="">Axe…</option>${G.ax.map(o=>`<option>${o}</option>`).join('')}</select></span></li>`).join('')}</ul><div id="qfb"></div><button class="btn acc" id="qv">Vérifier</button>`;
+  const c=M3.show(document.getElementById('qfig'),g==='bride'?brideDef({auto:true}):etauDef({loop(t,x){x.turn=3+3*Math.sin(t*.8);x.slide=.6*Math.sin(t*1.7)}}));if(c)c.set(g==='bride'?{col:colBr()}:{});
+  document.getElementById('qv').onclick=()=>{let n=0;const li=el.querySelectorAll('.clr li');G.E.forEach((e,k)=>{const a=document.getElementById('s'+k).value===e[2],b=document.getElementById('x'+k).value===e[3],o=a&&b;li[k].classList.toggle('ok',o);li[k].classList.toggle('ko',!o);document.getElementById('ge'+k).setAttribute('stroke',o?'#1DB563':'#D93A4A');if(o)n++});const fb=document.getElementById('qfb');
+   if(n===G.E.length){best('j5'+g,1);if(best('j5bride')&&best('j5etau'))markDone('j5');renderMenu();fb.innerHTML=`<div class="good"><b>Graphe complet !</b> ${isDone('j5')?'Les deux graphes sont faits. Tu peux tenter l’exercice bilan.':'Encore l’autre mécanisme.'}</div>`}
+   else fb.innerHTML=`<div class="warn"><b>${n} / ${G.E.length}.</b> Pour un trait rouge, vérifie la liaison <b>et</b> l’axe. Reviens à la question : quels contacts, quels mouvements ?</div>`}};
+ document.querySelectorAll('#clt button').forEach(b=>b.onclick=()=>open(b.dataset.g));open('bride')}};
+
+const planRows=(arr,pre)=>arr.map((r,i)=>`<tr><td style="width:34px"><input type="checkbox" data-k="plan:${pre}${i}" onchange="planCk(this)"></td><td>${r[0]}<br>${r[2].map(id=>LK(id,sceneName(id))).join(' · ')}</td><td style="white-space:nowrap">${r[1]} min</td></tr>`).join('');
+function planCk(c){store('set',c.dataset.k,c.checked?1:0)}
+let qScore=0,qDone=0,qCur=0;
+const optH=(fn,i,j,o)=>`<button class="opt" onclick="${fn}"><span class="k">${'abc'[j]}</span><span>${o}</span></button>`;
+PAGES.qcm={title:'QCM d’auto-test',html(){qScore=0;qDone=0;qCur=0;return `<h2>QCM d’auto-test</h2><p class="lead">12 questions, une à la fois. La correction s’affiche dès que tu réponds.</p>
+<div class="qhead"><span id="qpos">Question 1 / ${QCM.length}</span><span class="score" id="score">Score : 0 / 12</span></div>
+<div class="qbar" id="qbar" role="progressbar" aria-label="Questions répondues" aria-valuemin="0" aria-valuemax="${QCM.length}" aria-valuenow="0"><i id="qbari" style="width:0%"></i></div>
+<div id="qres" class="qres" hidden></div>
+<div class="qone" id="qlist">${QCM.map((q,i)=>`<div class="q${i===0?' cur':''}" id="q${i}"><p>${q[0]}</p>${q[1].map((o,j)=>optH(`qAns(${i},${j})`,i,j,o)).join('')}<div class="ex">${q[3]}</div></div>`).join('')}</div>
+<div class="qnav"><button class="btn sec" id="qprev" onclick="qGo(-1)">${IC('arrow-left')}Précédente</button><button class="btn" id="qnext" onclick="qGo(1)" disabled></button></div>
+<button class="btn ghost" onclick="goto('qcm')">${IC('rotate-ccw')}Recommencer le QCM</button>`},init(){qSync()}};
+function qSync(){const q=document.getElementById('q'+qCur);if(!q)return;
+  document.querySelectorAll('#qlist .q').forEach((e,k)=>e.classList.toggle('cur',k===qCur));
+  document.getElementById('qpos').textContent='Question '+(qCur+1)+' / '+QCM.length;
+  document.getElementById('qprev').disabled=qCur===0;
+  const n=document.getElementById('qnext'),last=qCur===QCM.length-1;n.disabled=!q.dataset.d;
+  n.innerHTML=(last?'Voir le résultat':'Question suivante')+IC('arrow-right');
+  document.getElementById('qbari').style.width=(100*qDone/QCM.length)+'%';document.getElementById('qbar').setAttribute('aria-valuenow',qDone)}
+function qGo(d){if(d>0&&qCur===QCM.length-1){qResult();return}qCur=Math.max(0,Math.min(QCM.length-1,qCur+d));qSync();document.getElementById('q'+qCur).scrollIntoView({block:'nearest'})}
+function qResult(){const r=document.getElementById('qres');
+  const msg=qScore>=11?'Excellent !':qScore>=9?'Bien, relis les pièges.':'Refais les exemples puis recommence.';
+  r.innerHTML=`<div class="bignum"><b>${qScore} / 12</b><span>${msg}</span></div>`;r.hidden=false;r.scrollIntoView({block:'center'})}
+function qAns(i,j){const q=document.getElementById('q'+i);if(q.dataset.d)return;q.dataset.d=1;const b=q.querySelectorAll('button');b.forEach(x=>x.disabled=true);b[QCM[i][2]].classList.add('ok');if(j!==QCM[i][2])b[j].classList.add('ko');else qScore++;q.querySelector('.ex').style.display='block';qDone++;document.getElementById('score').textContent='Score : '+qScore+' / 12';if(qDone===12)markDone('qcm');qSync()}
+/* =====================  PAGES  ===================== */
+const PLAN_FULL=[['Les bases : un mécanisme, 6 mouvements, la règle du 6',25,['sys','six','ddl','ctc']],['Les liaisons d’arbre',25,['enc','piv','gli','hel','pgl']],['Les liaisons de contact',30,['doi','rot','app','ann','rec','pon']],['Premiers jeux : reconnaître une liaison et son symbole',20,['j1','j2']],['Composées et caractéristiques, puis le tableau T/R',25,['cmp','car','j3']],['La méthode complète sur la bride',45,['b0','b1','b2','b3','b4','b5']],['La méthode complète sur l’étau',35,['v0','v1','v2','v3','v4']],['Colorier, compléter, puis l’exercice bilan',40,['j4','j5','bil']],['Fiche mémo, QCM et examen blanc',30,['memo','j6','qcm','exam']]];
+const PLAN_EXPRESS=[['Les 6 mouvements et la règle du 6',12,['six','ddl']],['Les 5 liaisons de la bride et de l’étau',20,['piv','gli','hel','pgl','app']],['Les 4 étapes sur la bride',30,['b1','b2','b3','b4']],['Un graphe à compléter',10,['j5']],['Fiche mémo + examen blanc',18,['memo','exam']]];
+PAGES.plan={title:'Plan de révision',html(){return `<h2>Liaisons mécaniques : lire un mécanisme</h2><p class="lead">Objectif : regarder une machine et voir tout de suite ce qui bouge, comment, et le dessiner en quelques traits.</p>
+<div class="cards"><div class="cd a"><h4>1. Comprendre</h4>Les 6 mouvements, puis 11 liaisons en 3D que tu testes toi-même.</div><div class="cd v"><h4>2. Appliquer</h4>La méthode en 4 étapes, sur les deux mécanismes du cours : la bride et l’étau.</div><div class="cd o"><h4>3. Jouer</h4>6 jeux, un exercice bilan, un QCM et un examen blanc.</div></div>
+${goodH('<b>Les 4 étapes à connaître par cœur :</b> classes d’équivalence → graphe → liaisons → schéma cinématique. « <b>C</b>olorie, <b>G</b>ribouille, <b>L</b>ie, <b>S</b>chématise. »')}
+<h3>Parcours complet, environ 4 h 30 en 3 séances</h3><table class="plan chk"><tr><th></th><th>Étape (clique pour ouvrir)</th><th>Durée</th></tr>${planRows(PLAN_FULL,'f')}</table>
+<h3>Parcours express, environ 1 h 30</h3><table class="plan chk"><tr><th></th><th>Étape</th><th>Durée</th></tr>${planRows(PLAN_EXPRESS,'x')}</table>
+${tipH('Pour retenir vraiment :','fais les gestes. Une porte, un tiroir, un bouchon : ton salon est rempli de liaisons.')}`},init(){document.querySelectorAll('#page input[data-k]').forEach(c=>{c.checked=!!store('get',c.dataset.k)})}};
+
+PAGES.car={title:'Caractéristiques des liaisons',html(){const c=(k,a,b,ta,tb)=>`<div class="duo"><div class="cd a"><h4>${a}</h4>${ta}</div><span class="ou">ou</span><div class="cd o"><h4>${b}</h4>${tb}</div></div>`;return `<h2>Caractéristiques des liaisons</h2><p class="lead">On connaît le mouvement. Il reste 4 questions pour décrire complètement une liaison.</p>
+<h3>1. Est-ce que ça bouge encore un peu ?</h3>${c(1,'Complète','Partielle','Plus aucun mouvement. Assemblage boulonné, soudé ou collé ; ajustement serré ; coincement conique ; poulie avec clavette et circlips.','Il reste au moins un mouvement. Articulation en chape, pied à coulisse, boule de souris, vis.')}
+<h3>2. Est-ce que ça revient tout seul ?</h3>${c(2,'Élastique','Rigide','Un élément se déforme et revient en place, comme un <b>ressort</b>.','Rien ne se déforme.')}
+<h3>3. Est-ce que je peux la défaire sans rien casser ?</h3>${c(3,'Démontable','Indémontable','Assemblage <b>boulonné</b> : une clé et c’est bon.','Soudé, collé : pour séparer, il faut abîmer.')}
+<h3>4. Qu’est-ce qui retient les pièces ?</h3>${c(4,'Par adhérence','Par obstacle','Ça tient parce que ça <b>frotte</b> : liaison par cône, embrayage.','Ça tient parce qu’une pièce <b>fait barrage</b> : clavette, goupille.')}
+${goodH('<b>Exemple complet :</b> deux plaques boulonnées → liaison <b>complète, rigide, démontable</b>.')}${warnH('Ça peut être les deux :','le cours écrit « par adhérence <b>ou (et)</b> par obstacle ». Une même liaison peut cumuler.')}`},init(){}};
+
+PAGES.memo={title:'Fiche mémo',html(){return `<h2>La fiche mémo</h2><p>Tout le cours sur une page. À relire juste avant l’examen.</p>
+<div class="cards"><div class="cd a"><h4>La règle d’or</h4>Degrés de liberté + degrés de liaison = <b>6</b></div><div class="cd v"><h4>Contacts</h4>Point → ponctuelle. Ligne → linéaire. Surface → le reste. <b>Plus ça touche, moins ça bouge.</b></div><div class="cd o"><h4>Les 4 étapes</h4><ol><li><b>Classes</b> : ça ne bouge pas entre elles → même couleur</li><li><b>Graphe</b> : un cercle par classe, un trait par contact</li><li><b>Liaisons</b> : contacts → mouvements → nom + axe</li><li><b>Schéma</b> : axes, symboles, couleurs, bâti hachuré</li></ol></div></div>
+<h3>Les 11 liaisons</h3><div class="tw"><table class="plan memt"><tr><th>Liaison</th><th>DDL</th><th>Libre</th><th>Symboles</th></tr>${LID.map(id=>{const L=LI[id];return `<tr><td><b>${LK(id,L.n)}</b><br><small>${L.m}</small></td><td><b class="big2">${nDDL(id)}</b></td><td>${L.d?L.d.split(' ').join(L.link?' lié à ':', '):'rien'}</td><td class="ms">${['a','b','p'].filter(v=>SYM[id][v]).map(v=>symS(id,v)).join('')}</td></tr>`}).join('')}</table></div>
+<h3>Ne te fais pas avoir</h3><div class="cards"><div class="cd r"><h4>Pivot ou pivot glissant ?</h4>Cherche les <b>arrêts</b> de chaque côté. Il y en a → pivot. Il n’y en a pas → pivot glissant.</div><div class="cd r"><h4>Hélicoïdale ou pivot glissant ?</h4>Même tableau, mais dans l’hélicoïdale T et R sont <b>liés</b> : 1 DDL contre 2.</div><div class="cd r"><h4>Rotule ou sphérique à doigt ?</h4>Cherche le <b>doigt</b>. Avec doigt : 2 rotations. Sans : 3.</div><div class="cd r"><h4>L’axe oublié</h4>Toujours « <b>d’axe</b> … » ou « <b>de normale</b> … ». Seuls l’encastrement et la rotule s’en passent.</div><div class="cd r"><h4>Les vis d’assemblage</h4>Elles vont dans la classe de ce qu’elles <b>serrent</b>.</div><div class="cd r"><h4>Le mouvement « en vrai »</h4>À l’étape 3, on isole <b>deux classes</b>. Le reste du mécanisme n’existe plus.</div></div>
+<h3>Les deux corrigés du cours</h3><div class="cards"><div class="cd g"><h4>La bride</h4>A = {1 ; 2 ; 4 ; 7 ; 8}, B = {3}, C = {5}, D = {6}<ul><li>A/B glissière d’axe X</li><li>A/C pivot glissant d’axe Y</li><li>A/D pivot d’axe X</li><li>B/C appui plan de normale X₁</li><li>B/D hélicoïdale d’axe X</li></ul></div><div class="cd g"><h4>L’étau</h4>1 rouge, 2 jaune, 3 bleu, 4 vert<ul><li>1/2 glissière (A, x)</li><li>1/3 hélicoïdale (B, x)</li><li>2/3 pivot (C, x)</li><li>3/4 pivot glissant (D, y)</li></ul></div></div>
+<h3>Ma checklist avant de rendre la copie</h3><table class="plan">${['Chaque pièce est dans une classe, et une seule','J’ai passé en revue toutes les paires de classes','Chaque liaison a son axe ou sa normale','Libertés + blocages = 6 à chaque fois','Le schéma garde les couleurs des classes','Le bâti est hachuré','J’ai suivi le mouvement de l’entrée à la sortie'].map((t,i)=>`<tr><td style="width:34px"><input type="checkbox" data-k="memo:${i}" onchange="planCk(this)"></td><td>${t}</td></tr>`).join('')}</table>`},init(){document.querySelectorAll('#page input[data-k]').forEach(c=>{c.checked=!!store('get',c.dataset.k)})}};
+
+/* =====================  QUESTIONS  ===================== */
+const QCM=[
+ ['Combien de mouvements possibles a un solide totalement libre ?',['3','6','12'],1,'3 translations et 3 rotations.'],
+ ['Une liaison laisse 2 degrés de liberté. Combien de degrés de liaison ?',['4','2','6'],0,'2 + 4 = 6.'],
+ ['Un contact sphère / plan donne une liaison…',['rotule','ponctuelle','appui plan'],1,'Un seul point de contact.'],
+ ['Quel mouvement est bloqué dans une ponctuelle de normale Z ?',['RZ','TX','TZ'],2,'Elle ne peut pas décoller ni s’enfoncer. Tout le reste est libre.'],
+ ['L’hélicoïdale a combien de degrés de liberté ?',['1','2','3'],0,'TX et RX sont liés : Tx = f(Rx).'],
+ ['Une classe d’équivalence regroupe des pièces…',['qui se touchent','sans mouvement relatif entre elles','de même matière'],1,'Pas de mouvement entre elles : elles forment un seul bloc.'],
+ ['Dans un graphe des liaisons, un trait représente…',['une pièce','un mouvement','une liaison entre deux classes'],2,'Cercle = classe, trait = liaison.'],
+ ['Pivot et pivot glissant se distinguent par…',['la translation suivant l’axe','la rotation','la couleur'],0,'Le pivot a des arrêts qui bloquent la translation.'],
+ ['Dans la bride, la liaison entre le poussoir C et le corps A est…',['une glissière d’axe Y','un pivot glissant d’axe Y','un pivot d’axe Y'],1,'Cylindre dans cylindre, sans arrêt : TY et RY.'],
+ ['Un appui plan de normale Y laisse libres…',['TX, TZ et RY','TY et RY','TX, TY et RZ'],0,'On glisse dans le plan XZ et on tourne autour de la normale Y.'],
+ ['Le schéma cinématique doit respecter…',['l’échelle et les épaisseurs','la position et l’orientation des liaisons','la matière des pièces'],1,'Pas d’échelle, pas d’épaisseur, mais l’architecture du mécanisme.'],
+ ['Dans l’étau, les colonnes 7 et 7′ sont dans le groupe…',['rouge, le bâti','jaune, le mors mobile','bleu, la vis'],1,'Elles sont bloquées dans le mors mobile par la vis 9.']
+];
+const BANK=[
+ ['Un ressort peut-il être un « solide parfait » ?',['Oui','Non, il se déforme','Oui, s’il est en acier'],1,'Un solide parfait est indéformable.'],
+ ['Hypothèse d’une liaison parfaite :',['pas de frottement, géométrie parfaite','frottement faible','pas de contact'],0,'Sans frottement, sans jeu, surfaces parfaites.'],
+ ['Un contact cylindre / plan est…',['ponctuel','linéique','surfacique'],1,'Une ligne droite.'],
+ ['Un contact sphère / cylindre donne…',['une linéaire annulaire','une rotule','un pivot glissant'],0,'La ligne de contact est un cercle, un anneau.'],
+ ['La rotule laisse libres…',['3 translations','1 translation et 2 rotations','3 rotations'],2,'La bille est prisonnière mais tourne dans tous les sens.'],
+ ['La sphérique à doigt a…',['1 DDL','2 DDL','3 DDL'],1,'Une rotule moins une rotation.'],
+ ['La linéaire annulaire a…',['4 DDL','3 DDL','5 DDL'],0,'3 rotations + 1 translation.'],
+ ['Quelle liaison a 5 degrés de liberté ?',['Appui plan','Rotule','Ponctuelle'],2,'Un seul blocage.'],
+ ['Quelle liaison est la plus « collante » ?',['Pivot','Encastrement','Glissière'],1,'0 degré de liberté.'],
+ ['Appui plan + linéaire rectiligne donne…',['un pivot','un encastrement','une glissière'],2,'C’est le guidage en translation.'],
+ ['Linéaire annulaire + appui plan donne…',['un pivot','une rotule','une glissière'],0,'C’est le guidage en rotation.'],
+ ['Pour composer deux liaisons, un mouvement reste libre s’il est libre…',['dans l’une des deux','dans les deux','dans aucune'],1,'Un seul blocage suffit à l’interdire.'],
+ ['Une liaison boulonnée est…',['indémontable','démontable','élastique'],1,'On la défait sans rien abîmer.'],
+ ['Une clavette retient les pièces par…',['obstacle','adhérence','collage'],0,'Elle fait barrage à la rotation.'],
+ ['Un embrayage transmet par…',['obstacle','soudure','adhérence'],2,'Il fonctionne grâce au frottement.'],
+ ['Un tiroir est guidé par une liaison…',['pivot','glissière','hélicoïdale'],1,'Une seule translation.'],
+ ['Un pied à coulisse contient une liaison…',['complète','partielle','élastique'],1,'Il reste un mouvement : la translation.'],
+ ['Pour nommer un appui plan, on précise…',['son axe','son centre','sa normale'],2,'La direction perpendiculaire au plan.'],
+ ['Première étape de la méthode :',['tracer le schéma','trouver les classes d’équivalence','nommer les liaisons'],1,'On regroupe d’abord ce qui ne bouge pas ensemble.'],
+ ['Avec 4 classes, combien de paires faut-il vérifier ?',['4','6','8'],1,'AB, AC, AD, BC, BD, CD.'],
+ ['Dans la bride, la classe A contient…',['{1 ; 2 ; 4 ; 7 ; 8}','{1 ; 2 ; 3 ; 4}','{1 ; 8}'],0,'Les deux corps, la plaque guide et toutes les vis d’assemblage.'],
+ ['Dans la bride, la liaison molette / fourreau (D/B) est…',['un pivot','une hélicoïdale d’axe X','une glissière'],1,'Une vis dans un taraudage.'],
+ ['La liaison molette / corps (D/A) est un pivot parce que…',['la molette est ronde','des collerettes bloquent la translation','elle est vissée dans le corps'],1,'Plan / plan de chaque côté : TX est interdit.'],
+ ['Fonction de la bride :',['transformer une rotation autour de X en translation suivant Y','transformer une translation en rotation','soulever un moteur'],0,'La molette tourne, le poussoir monte.'],
+ ['Dans l’étau, deux cylindres parallèles donnent…',['un pivot glissant','une glissière','un pivot'],1,'Le deuxième cylindre bloque la rotation.'],
+ ['Dans l’étau, la vis et le mors mobile (2/3) forment…',['un pivot d’axe x','une hélicoïdale','un encastrement'],0,'Cylindre + épaulements : la vis tourne sans glisser dans le mors.'],
+ ['Dans l’étau, le levier dans la vis (3/4) est…',['un encastrement','une glissière','un pivot glissant d’axe y'],2,'Il coulisse et tourne dans son trou.'],
+ ['Que représentent les hachures sous un schéma ?',['une pièce cassée','le bâti, la partie fixe','un ressort'],1,'La référence qui ne bouge pas.'],
+ ['Le petit triangle noirci dans un angle signifie…',['un encastrement','un pivot','une rotule'],0,'Les deux traits sont liés, sans mouvement.'],
+ ['Symbole : un rectangle traversé par une ligne, sans barres d’arrêt.',['Pivot','Pivot glissant','Glissière'],1,'Sans arrêt, ça glisse et ça tourne.'],
+ ['Symbole : un rectangle avec une vague à l’intérieur.',['Hélicoïdale','Glissière','Linéaire annulaire'],0,'La vague, c’est le filetage.'],
+ ['À l’étape 3, on étudie…',['tout le mécanisme à la fois','deux classes, en oubliant le reste','une seule pièce'],1,'Sinon on confond la liaison avec le mouvement réel.']
+];
+const EXIDS=[],EXQ={},EXLIM={},EXANS={};
+const GAMES=[['j1',11],['j2',11],['j3',8],['j6',10]];
+const POOL=()=>QCM.concat(BANK);
+
+
+/* ---------- utilitaires ---------- */
+let LOCK=false,CH=null,chTimer=null,EXM=null,exTimer=null;
+const pad2=n=>String(n).padStart(2,'0');
+const fmtT=s=>pad2(Math.floor(s/60))+':'+pad2(s%60);
+const toNum=v=>parseFloat(String(v).replace(',','.').replace('−','-').trim());
+const chalEl=document.getElementById('chal'),qcmCard=document.getElementById('qcmcard');
+const sel=(id,i)=>{const s=store('get','q:'+id+':'+i);return s?+String(s).slice(1):null};
+const qOK=id=>EXQ[id].filter((q,i)=>sel(id,i)===q[2]).length;
+function chalUsed(id){const u=store('get','chal:'+id);return u===undefined||u===null||u===''?null:+u}
+function chalPts(id){const u=chalUsed(id);if(u===null)return 0;const lim=EXLIM[id]*60;return u<=lim?20+Math.round(10*(lim-u)/lim):10}
+
+/* ---------- points et badges ---------- */
+function points(){let p=0;
+  ORDER.forEach(id=>{if(isDone(id))p+=5});
+  GAMES.forEach(([id])=>{p+=5*best(id)});
+  p+=5*(+(store('get','exam:best')||0));
+  return p}
+const BADGES=[
+ ['rocket','Premier pas','Termine ta première scène',()=>ORDER.some(isDone)],
+ ['layers','Les 6 mouvements','Termine les 4 scènes « Les bases »',()=>['sys','six','ddl','ctc'].every(isDone)],
+ ['repeat','Testeur en chef','Teste les 11 liaisons à la main',()=>LID.every(isDone)],
+ ['target','Œil de lynx','Au moins 10/11 à « Quelle liaison ? »',()=>best('j1')>=10],
+ ['zap','Bilingue symboles','Au moins 10/11 à « Quel symbole ? »',()=>best('j2')>=10],
+ ['network','Lecteur de mécanismes','Termine la bride et l’étau',()=>['b0','b1','b2','b3','b4','b5','v0','v1','v2','v3','v4'].every(isDone)],
+ ['flag','Atelier complet','Réussis les 6 jeux et l’exercice bilan',()=>['j1','j2','j3','j4','j5','j6','bil'].every(isDone)],
+ ['graduation-cap','Examen réussi','Obtiens au moins 7/10 à l’examen blanc',()=>+(store('get','exam:best')||0)>=7]
+];
+
+const nBadges=()=>BADGES.filter(b=>b[3]()).length;
+const allBadges=()=>nBadges()===BADGES.length;
+
+PAGES.badges={title:'Points et badges',html(){const got=BADGES.map(b=>b[3]());const n=got.filter(Boolean).length;const all=allBadges();
+ return `<h2>Points et badges</h2>
+<div class="bighead"><div class="bignum"><b>${points()}</b><span>points</span></div><div class="bignum sm"><b>${n} / ${BADGES.length}</b><span>badges obtenus</span></div></div>
+<p>Les points se gagnent en <b>terminant des scènes</b> (5), en jouant aux <b>jeux</b> (5 par bonne réponse, ton meilleur score) et à l’<b>examen blanc</b> (5 par bonne réponse).</p>
+<div class="bgrid">${BADGES.map((b,i)=>`<div class="bdg-c${got[i]?' got':''}"><span class="bdg">${IC(got[i]?b[0]:'lock')}</span><h4>${b[1]}</h4><p>${b[2]}</p><span class="stt">${got[i]?IC('check')+'Obtenu':'Verrouillé'}</span></div>`).join('')}</div>
+<div class="bdg-c master${all?' got':''}"><span class="bdg">${IC(all?'trophy':'lock')}</span><div><h4>Maître du chapitre</h4><p>Débloque tous les autres badges.</p></div></div>
+<h3>Mes records</h3><table class="plan"><tr><th>Jeu</th><th>Meilleur score</th></tr>${GAMES.map(([id,n])=>`<tr><td>${LK(id,sceneName(id))}</td><td>${best(id)?best(id)+' / '+n:'Pas encore joué'}</td></tr>`).join('')}</table>`},init(){}};
+
+/* ---------- mini-QCM d'un exercice ---------- */
+function renderExQcm(id){
+  const qs=EXQ[id];
+  qcmCard.innerHTML=`<h2>Mini-QCM : as-tu retenu l’essentiel ?</h2><div class="in"><div class="score" id="exs"></div>${qs.map((q,i)=>`<div class="q" id="eq${i}"><p><span class="qn">Q${i+1}.</span> ${q[0]}</p>${q[1].map((o,j)=>optH(`exqAns('${id}',${i},${j})`,i,j,o)).join('')}<div class="ex">${q[3]}</div></div>`).join('')}<button class="btn ghost" onclick="exqReset('${id}')">${IC('rotate-ccw')}Refaire ce QCM</button></div>`;
+  qs.forEach((q,i)=>{const s=sel(id,i);if(s!==null)paintQ(id,i,s)});
+  exqScore(id)}
+function paintQ(id,i,j){const q=document.getElementById('eq'+i),b=q.querySelectorAll('button');b.forEach(x=>x.disabled=true);b[EXQ[id][i][2]].classList.add('ok');if(j!==EXQ[id][i][2])b[j].classList.add('ko');q.querySelector('.ex').style.display='block'}
+function exqScore(id){const a=EXQ[id].filter((q,i)=>sel(id,i)!==null).length;document.getElementById('exs').textContent='Score : '+qOK(id)+' / 3'+(a===3?(qOK(id)===3?'  — sans faute !':'  — relis la correction'):'');renderMenu()}
+function exqAns(id,i,j){if(sel(id,i)!==null)return;store('set','q:'+id+':'+i,'s'+j);paintQ(id,i,j);exqScore(id)}
+function exqReset(id){EXQ[id].forEach((q,k)=>store('set','q:'+id+':'+k,''));renderExQcm(id)}
+
+/* ---------- défi chrono ---------- */
+function stopChrono(){if(chTimer){clearInterval(chTimer);chTimer=null}}
+function clearExercise(){stopChrono();LOCK=false;CH=null;chalEl.style.display='none';chalEl.innerHTML='';delete chalEl.dataset.state;qcmCard.style.display='none';qcmCard.innerHTML='';if(exTimer){clearInterval(exTimer);exTimer=null}syncExTabs()}
+function setupExercise(id){CH={id,state:'idle',lim:EXLIM[id]*60,used:0};chalEl.style.display='';qcmCard.style.display='';renderChal();renderExQcm(id)}
+function chalTick(){const left=Math.max(0,CH.lim-Math.floor((Date.now()-CH.t0)/1000));
+  const tm=document.getElementById('tm');if(tm){tm.textContent=fmtT(left);tm.classList.toggle('low',left<=60)}
+  const pb=document.getElementById('pbi');if(pb)pb.style.width=(100*left/CH.lim)+'%';
+  if(left<=0)chalStop(true)}
+function chalStart(){CH.state='run';CH.t0=Date.now();LOCK=true;step=0;stopAuto();renderStep();renderChal();stopChrono();chTimer=setInterval(chalTick,250);chalTick()}
+function chalStop(timeout){if(CH.state!=='run')return;stopChrono();CH.used=Math.min(Math.round((Date.now()-CH.t0)/1000),timeout?CH.lim:99999);if(timeout)CH.used=CH.lim+1;CH.late=!!timeout;CH.state='stopped';renderChal()}
+function chalGiveUp(){stopChrono();CH.state='idle';LOCK=false;renderStep();renderChal()}
+function chalCheck(){const id=CH.id,ans=EXANS[id];let ok=true;
+  ans.forEach((a,i)=>{const inp=document.getElementById('ca'+i),v=toNum(inp.value),good=!isNaN(v)&&Math.abs(v-a[1])<0.011;inp.classList.toggle('ok',good);inp.classList.toggle('ko',!good);inp.setAttribute('aria-invalid',good?'false':'true');if(!good)ok=false});
+  if(ok){const prev=chalUsed(id);if(prev===null||CH.used<prev)store('set','chal:'+id,CH.used);CH.state='won';LOCK=false;renderStep();renderChal();renderMenu()}
+  else{document.getElementById('cmsg').innerHTML=IC('circle-x')+'<span>Pas encore : regarde les cases en rouge, refais un calcul (le chrono est arrêté). Tu peux aussi voir la correction.</span>'}}
+function chalReveal(){CH.state='idle';LOCK=false;renderStep();renderChal();setExTab('corr')}
+function renderChal(){
+  const lim=EXLIM[CH.id];qcmCard.style.display=(CH.state==='run'||CH.state==='stopped')?'none':'';
+  chalEl.dataset.state=CH.state;
+  if(CH.state==='idle'){
+    chalEl.innerHTML=`<div class="row"><span class="ch-t">${IC('timer')}Défi chrono</span><span class="ch-lim">Limite : <b>${lim} min</b></span><button class="btn acc" onclick="chalStart()">${IC('play')}Lancer le chrono</button></div><div class="note">Résous l’exercice sur papier, sans regarder. La correction est cachée pendant le défi.</div>`}
+  else if(CH.state==='run'){
+    chalEl.innerHTML=`<div class="row"><span class="tm" id="tm" role="timer" aria-label="Temps restant">${fmtT(CH.lim)}</span><div class="pb"><i id="pbi" style="width:100%"></i></div></div><div class="row act"><button class="btn acc" onclick="chalStop(false)">${IC('check')}J’ai terminé</button><button class="btn sec" onclick="chalGiveUp()">${IC('x')}Abandonner</button></div><div class="note">${IC('lock')}<span>Correction verrouillée. Quand tu as tes résultats, clique « J’ai terminé ».</span></div>`;chalTick()}
+  else if(CH.state==='stopped'){
+    chalEl.innerHTML=`<div class="row"><span class="ch-t">${CH.late?IC('triangle-alert')+'Temps écoulé':IC('timer')+'Temps : '+fmtT(CH.used)+' / '+fmtT(CH.lim)}</span></div><div class="note">Entre tes résultats pour vérifier${CH.late?' (sans bonus de temps)':''} :</div><div class="ans">${EXANS[CH.id].map((a,i)=>`<label>${a[0]}<input id="ca${i}" inputmode="decimal" autocomplete="off" onkeydown="if(event.key==='Enter')chalCheck()"></label>`).join('')}</div><div class="row act"><button class="btn acc" onclick="chalCheck()">Vérifier</button><button class="btn sec" onclick="chalReveal()">Voir la correction (sans points)</button></div><div class="note" id="cmsg" role="status"></div>`}
+  else if(CH.state==='won'){
+    const pts=CH.used<=CH.lim?20+Math.round(10*(CH.lim-CH.used)/CH.lim):10;
+    chalEl.innerHTML=`<div class="row"><span class="ch-t won">${IC('circle-check')}Résultats justes en ${fmtT(CH.used)}</span><span class="ch-lim">${CH.used<=CH.lim?'dans le temps':'hors temps'}</span></div><div class="note">+${pts} points. Compare maintenant avec la correction, puis fais le mini-QCM en dessous.</div><div class="row act"><button class="btn acc" onclick="setExTab('corr')">Voir la correction${IC('arrow-right')}</button><button class="btn sec" onclick="CH.state='idle';renderChal()">${IC('rotate-ccw')}Refaire le défi</button></div>`}
+  syncExTabs()
+}
+
+/* ---------- onglets Énoncé / Défi / Correction ---------- */
+let EXTAB='enonce';
+function setExTab(t){if(!CH)return;if(t==='corr'&&LOCK)return;EXTAB=t;document.body.dataset.tab=t;
+  if(t!=='corr'){step=0;if(!LOCK)stopAuto();renderStep()}
+  else{if(step===0&&SC&&SC.steps&&SC.steps.length>1)step=1;renderStep()}
+  syncExTabs()}
+function syncExTabs(){const el=document.getElementById('extabs');if(!el)return;if(!CH){el.innerHTML='';return}
+  el.innerHTML=[['enonce','Énoncé','file-text'],['defi','Défi','timer'],['corr','Correction',LOCK?'lock':'list-checks']].map(([k,l,ic])=>`<button role="tab" id="tab-${k}" aria-selected="${EXTAB===k}" class="${EXTAB===k?'on':''}"${k==='corr'&&LOCK?' disabled title="Correction verrouillée pendant le défi"':''} onclick="setExTab('${k}')">${IC(ic)}<span>${l}</span></button>`).join('')}
+
+/* ---------- examen blanc ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+PAGES.exam={title:'Examen blanc',html(){EXM=null;const b=store('get','exam:best');return `<h2>Examen blanc</h2><p>10 questions tirées au hasard dans tout le cours, <b>12 minutes</b> au chrono. Tu vois les corrections à la fin. Ton meilleur score compte pour tes points.</p><dl class="facts"><div><dt>Questions</dt><dd>10</dd></div><div><dt>Durée</dt><dd>12 min</dd></div><div><dt>Meilleur score</dt><dd>${b===undefined?'—':(b||0)+' / 10'}</dd></div></dl><button class="btn acc lg" onclick="examStart()">${IC('play')}Commencer l’examen</button>`},init(){}};
+function examStart(){
+  EXM={qs:shuffle(POOL()).slice(0,10),sel:Array(10).fill(null),t0:Date.now(),lim:720,done:false,cur:0};
+  pageEl.innerHTML=`<div class="xbar" id="xbar"><span class="tm" id="xtimer" role="timer" aria-label="Temps restant">12:00</span><div class="pb"><i id="xpb" style="width:100%"></i></div><span class="xpos" id="xpos"></span><button class="btn acc" onclick="examFinish()">${IC('check')}Terminer et corriger</button></div>
+<h2 class="xh">Examen blanc</h2>
+<div class="qone" id="xlist">${EXM.qs.map((q,i)=>`<div class="q${i===0?' cur':''}" id="xq${i}"><p><span class="qn">Q${i+1}.</span> ${q[0]}</p>${q[1].map((o,j)=>optH(`examSel(${i},${j})`,i,j,o)).join('')}<div class="ex">${q[3]}</div></div>`).join('')}</div>
+<div class="qnav" id="xnav"><button class="btn sec" id="xprev" onclick="examGo(-1)">${IC('arrow-left')}Précédente</button><button class="btn" id="xnext" onclick="examGo(1)">Suivante${IC('arrow-right')}</button></div>
+<details class="xmap" id="xmap"><summary>${IC('list')}Questions</summary><div class="xgrid">${EXM.qs.map((q,i)=>`<button id="xg${i}" onclick="examGo(${i}-EXM.cur)" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div></details>`;
+  examSync();
+  if(exTimer)clearInterval(exTimer);exTimer=setInterval(()=>{const left=Math.max(0,EXM.lim-Math.floor((Date.now()-EXM.t0)/1000));const t=document.getElementById('xtimer');if(t){t.textContent=fmtT(left);t.classList.toggle('low',left<=60)}const pb=document.getElementById('xpb');if(pb)pb.style.width=(100*left/EXM.lim)+'%';if(left<=0)examFinish()},250);window.scrollTo(0,0)}
+function examSync(){if(!EXM)return;document.querySelectorAll('#xlist .q').forEach((e,k)=>e.classList.toggle('cur',k===EXM.cur));
+  const p=document.getElementById('xpos');if(p)p.textContent='Question '+(EXM.cur+1)+' / 10';
+  const a=document.getElementById('xprev'),b=document.getElementById('xnext');if(a)a.disabled=EXM.cur===0;if(b)b.disabled=EXM.cur===9;
+  EXM.sel.forEach((s,i)=>{const g=document.getElementById('xg'+i);if(g){g.classList.toggle('ans',s!==null);g.classList.toggle('on',i===EXM.cur)}})}
+function examGo(d){if(!EXM||EXM.done)return;EXM.cur=Math.max(0,Math.min(9,EXM.cur+d));examSync()}
+function examSel(i,j){if(!EXM||EXM.done)return;EXM.sel[i]=j;document.querySelectorAll('#xq'+i+' button').forEach((b,k)=>b.classList.toggle('sel',k===j));examSync()}
+function examFinish(){if(!EXM||EXM.done)return;EXM.done=true;clearInterval(exTimer);exTimer=null;
+  let sc=0;EXM.qs.forEach((q,i)=>{const b=document.querySelectorAll('#xq'+i+' button');b.forEach(x=>{x.disabled=true;x.classList.remove('sel')});b[q[2]].classList.add('ok');const s=EXM.sel[i];if(s===q[2])sc++;else if(s!==null)b[s].classList.add('ko');document.querySelector('#xq'+i+' .ex').style.display='block'});
+  const best=+(store('get','exam:best')||0);if(sc>best)store('set','exam:best',sc);if(sc>=7)markDone('exam');renderMenu();
+  const used=Math.min(EXM.lim,Math.round((Date.now()-EXM.t0)/1000));
+  const msg=sc>=9?'Excellent !':sc>=7?'Bien joué, relis les pièges.':'Pas grave : refais les exemples puis retente.';
+  document.getElementById('xbar').outerHTML=`<div class="xres"><div class="bignum"><b>${sc} / 10</b><span>${msg}</span></div><dl class="facts"><div><dt>Durée</dt><dd>${fmtT(used)}</dd></div><div><dt>Meilleur score</dt><dd>${Math.max(sc,best)} / 10</dd></div></dl><button class="btn acc" onclick="goto('exam')">${IC('rotate-ccw')}Nouvel examen</button></div>`;
+  ['xnav','xmap'].forEach(k=>{const e=document.getElementById(k);if(e)e.remove()});
+  document.getElementById('xlist').classList.remove('qone');window.scrollTo(0,0)}
+
+
+const GROUPS=[
+ {h:'Commencer',items:[['plan','Plan de révision']]},
+ {h:'1 · Les bases',items:[['sys','Un mécanisme, c’est quoi ?'],['six','Les 6 mouvements'],['ddl','La règle d’or : 6'],['ctc','Point, ligne ou surface']]},
+ {h:'2 · Les 11 liaisons',items:LID.map(id=>[id,LI[id].n])},
+ {h:'3 · Aller plus loin',items:[['cmp','Liaisons composées'],['car','Caractéristiques']]},
+ {h:'4 · La méthode : la bride',items:[['b0','La bride en main'],['b1','Étape 1 · Les classes'],['b2','Étape 2 · Le graphe'],['b3','Étape 3 · Les liaisons'],['b4','Étape 4 · Le schéma'],['b5','La bride et son schéma']]},
+ {h:'5 · La méthode : l’étau',items:[['v0','L’étau en main'],['v1','Étape 1 · Les groupes'],['v2','Étape 2 · Le graphe'],['v3','Étape 3 · Les liaisons'],['v4','Étape 4 · Le schéma vivant']]},
+ {h:'6 · Fiche mémo',items:[['memo','Tout sur une page']]},
+ {h:'7 · Jeux et exercices',items:[['j1','Quelle liaison ?'],['j2','Quel symbole ?'],['j3','Remplis le tableau T/R'],['j4','Colorie les classes'],['j5','Complète le graphe'],['j6','La liaison dans la vraie vie'],['bil','Exercice bilan : le serre-joint']]},
+ {h:'8 · Auto-test',items:[['qcm','QCM (12 questions)'],['exam','Examen blanc (chrono)'],['badges','Points et badges']]}
+];
+
+const ORDER=[],NAME={},GRP={},GIDX={};
+GROUPS.forEach((g,gi)=>g.items.forEach(([id,n])=>{ORDER.push(id);NAME[id]=n;GRP[id]=g.h;GIDX[id]=gi}));
+const BYID={};SCENES.forEach(s=>BYID[s.id]=s);
+const sceneName=id=>NAME[id]||id;
+
+/* ---------- mémoire locale (avec repli si indisponible) ---------- */
+const MEM={};
+function store(op,k,v){const key='rjm:'+k;
+  try{if(op==='set'){localStorage.setItem(key,v);MEM[key]=v;return}
+      const r=localStorage.getItem(key);return r===null?MEM[key]:(r==='0'?0:r)}
+  catch(e){if(op==='set'){MEM[key]=v;return}return MEM[key]}}
+function isDone(id){return !!store('get','done:'+id)}
+function markDone(id){if(isDone(id))return;store('set','done:'+id,1);renderMenu()}
+
+/* ---------- destinations et vues ---------- */
+const DEST=[['home','Accueil','house'],['cours','Cours','book-open'],['exos','Jeux','pencil-line'],['tests','Tests','clipboard-check'],['badges','Badges','award']];
+function destOf(id){if(!id)return 'home';if(id==='home'||id==='cours'||id==='exos'||id==='tests'||id==='badges')return id;
+  if(['j1','j2','j3','j4','j5','j6','bil'].includes(id))return 'exos';if(id==='qcm'||id==='exam')return 'tests';return 'cours'}
+const stH=id=>`<span class="st${isDone(id)?' done':''}">${isDone(id)?IC('check'):''}</span>`;
+const nDone=items=>items.filter(([id])=>isDone(id)).length;
+const splitH=h=>{const m=h.match(/^(\d+) · (.*)$/);return m?[m[1],m[2]]:['',h]};
+function lastPos(){const id=store('get','last');if(!id||!ORDER.includes(id))return null;const s=BYID[id];
+  const n=s&&s.steps?s.steps.length:0;return {id,n,step:Math.min(+(store('get','laststep')||0),Math.max(0,n-1))}}
+function resume(){const L=lastPos();if(!L){goto('plan');return}goto(L.id);
+  if(L.n&&SC&&SC.steps&&!PAGES[L.id]){step=L.step;if(EXIDS.includes(L.id)&&step>0)setExTab('corr');else renderStep()}}
+function openGroup(gi){const it=GROUPS[gi].items;const nx=it.find(([id])=>!isDone(id))||it[0];goto(nx[0])}
+const VIEWS={
+ home:{title:'Accueil',html(){
+  const L=lastPos(),tot=ORDER.length,n=ORDER.filter(isDone).length;
+  const res=L?`<section class="resume" aria-label="Reprendre"><div class="r-txt"><h2>Reprendre où tu t’es arrêtée</h2><p class="r-title">${NAME[L.id]}</p><p class="r-path">${GRP[L.id]}</p></div>${L.n?`<div class="frac" aria-label="Étape ${L.step+1} sur ${L.n}"><b>${L.step+1}</b><span>/</span><b>${L.n}</b><small>étapes</small></div>`:''}<button class="btn acc lg" onclick="resume()">Reprendre${IC('arrow-right')}</button></section>`
+   :`<section class="resume" aria-label="Commencer"><div class="r-txt"><h2>Commencer les révisions</h2><p class="r-title">Plan de révision</p><p class="r-path">Deux parcours, selon le temps dont tu disposes.</p></div><button class="btn acc lg" onclick="goto('plan')">Ouvrir le plan de révision${IC('arrow-right')}</button></section>`;
+  const Q=[['memo','Fiche mémo','file-text'],['qcm','QCM','list-checks'],['exam','Examen blanc','graduation-cap'],['j1','Quelle liaison ?','target'],['exos','Tous les jeux','pencil-line'],['plan','Plan de révision','calendar-check']];
+  return `<h2 class="sr">Accueil</h2>${res}<div class="dash">
+<section class="quick"><h3>Accès rapides</h3><ul class="rows">${Q.map(([id,l,ic])=>`<li><button onclick="goto('${id}')"><span class="qi">${IC(ic)}</span><span class="ct">${l}</span>${IC('chevron-right','chev')}</button></li>`).join('')}</ul></section>
+<section class="chaps"><h3>Progression par chapitre</h3><ul class="rows">${GROUPS.map((g,gi)=>{if(gi===0)return '';const [num,t]=splitH(g.h),d=nDone(g.items),T=g.items.length;return `<li><button onclick="openGroup(${gi})"><span class="cn">${num}</span><span class="ct">${t}</span><span class="cc">${d} / ${T}</span><span class="cb" aria-hidden="true"><i style="width:${Math.round(100*d/T)}%"></i></span></button></li>`}).join('')}</ul></section>
+<section class="sum"><h3>Résumé</h3><ul class="rows"><li><span>Scènes terminées</span><b>${n} / ${tot}</b></li><li><span>Points</span><b>${points()}</b></li><li><span>Badges</span><b>${nBadges()} / ${BADGES.length}</b></li></ul><button class="btn sec" onclick="goto('badges')">${IC('award')}Voir les badges</button></section>
+</div>`}},
+ cours:{title:'Cours',html(){const open=GIDX[(lastPos()||{}).id]??1;
+  return `<h2>Cours</h2>${GROUPS.map((g,gi)=>`<details class="cgrp"${gi===open?' open':''}><summary><span class="ct">${g.h}</span><span class="cc">${nDone(g.items)} / ${g.items.length}</span>${IC('chevron-down')}</summary><ul class="rows">${g.items.map(([id,nm])=>`<li><button onclick="goto('${id}')">${stH(id)}<span class="ct">${nm}</span>${IC('chevron-right','chev')}</button></li>`).join('')}</ul></details>`).join('')}
+<div style="margin-top:24px;max-width:360px"><div id="reset2"><button class="btn sec" data-reset style="width:100%"></button></div></div>`}},
+ exos:{title:'Jeux et exercices',html(){const D={j1:'11 manches en 3D : reconnais la liaison qui bouge',j2:'11 manches : du symbole au nom',j3:'8 manches : l’axe change à chaque fois',j4:'La bride, puis l’étau : une couleur par groupe',j5:'La bride, puis l’étau : la liaison et son axe',j6:'10 objets de tous les jours et du cours',bil:'Un mécanisme jamais vu : les 4 étapes, puis le corrigé'};
+  return `<h2>Jeux et exercices</h2><p class="lead">On apprend plus vite en se trompant ici qu’à l’examen.</p><ul class="rows">${['j1','j2','j3','j4','j5','j6','bil'].map(id=>{const g=GAMES.find(x=>x[0]===id);return `<li><button onclick="goto('${id}')">${stH(id)}<span class="ct">${NAME[id]}<span class="sub">${D[id]}${g&&best(id)?' · Meilleur score '+best(id)+' / '+g[1]:''}</span></span>${IC('chevron-right','chev')}</button></li>`}).join('')}</ul>`}},
+ tests:{title:'Tests',html(){const b=store('get','exam:best');
+  return `<h2>Tests</h2><ul class="rows"><li><button onclick="goto('qcm')">${stH('qcm')}<span class="ct">QCM d’auto-test<span class="sub">12 questions, une à la fois, correction immédiate</span></span>${IC('chevron-right','chev')}</button></li><li><button onclick="goto('exam')">${stH('exam')}<span class="ct">Examen blanc<span class="sub">10 questions, 12 minutes · Meilleur score ${b===undefined?'—':(b||0)+' / 10'}</span></span>${IC('chevron-right','chev')}</button></li><li><button onclick="goto('badges')">${stH('badges')}<span class="ct">Points et badges<span class="sub">${points()} points · ${nBadges()} / ${BADGES.length} badges</span></span>${IC('chevron-right','chev')}</button></li></ul>`}}
+};
+function goDest(d){closeSide();goto(d)}
+
+/* ---------- menu ---------- */
+const menu=document.getElementById('menu');
+const OPEN=new Set();let autoOpened=null;
+function renderMenu(){
+  const act=destOf(CUR);
+  const dh=DEST.map(([id,l,ic])=>`<button class="dbtn${act===id?' on':''}" onclick="goDest('${id}')"${act===id?' aria-current="page"':''}>${IC(ic)}<span>${l}</span></button>`).join('');
+  document.getElementById('dest').innerHTML=dh;
+  document.getElementById('tabbar').innerHTML=dh.replace(/class="dbtn/g,'class="tbtn');
+  if(CUR&&GIDX[CUR]!==undefined&&autoOpened!==CUR){OPEN.add(GIDX[CUR]);autoOpened=CUR}
+  menu.innerHTML='';let n=0;
+  GROUPS.forEach((g,gi)=>{const d=document.createElement('div');d.className='grp'+(OPEN.has(gi)?' open':'');
+    const nd=nDone(g.items);n+=nd;
+    const h=document.createElement('button');h.className='gh';h.setAttribute('aria-expanded',OPEN.has(gi));h.innerHTML=`<span class="t">${g.h}</span><span class="c">${nd} / ${g.items.length}</span>${IC('chevron-down')}`;
+    h.onclick=()=>{OPEN.has(gi)?OPEN.delete(gi):OPEN.add(gi);d.classList.toggle('open');h.setAttribute('aria-expanded',OPEN.has(gi))};d.appendChild(h);
+    const box=document.createElement('div');box.className='items';
+    g.items.forEach(([id,name])=>{const b=document.createElement('button');b.dataset.id=id;if(id===CUR){b.className='on';b.setAttribute('aria-current','page')}if(isDone(id))b.classList.add('done');
+      b.innerHTML=`${stH(id)}<span>${name}</span>`;b.onclick=()=>{goto(id);closeSide()};box.appendChild(b)});
+    d.appendChild(box);menu.appendChild(d)});
+  const tot=ORDER.length;
+  document.getElementById('prog').innerHTML=`<div class="pl"><span>Progression</span><b>${n} / ${tot}</b></div><div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${n}"><i style="width:${Math.round(100*n/tot)}%"></i></div><div id="pts"><span>${IC('star')}${points()} points</span><span>${IC('award')}${nBadges()} / ${BADGES.length} badges</span></div>`}
+
+/* ---------- menu latéral (tablette) ---------- */
+const sideEl=document.getElementById('side'),burger=document.getElementById('burger');
+function openSide(){sideEl.classList.add('open');burger.setAttribute('aria-expanded','true');const f=sideEl.querySelector('#sclose');if(f)f.focus()}
+function closeSide(){if(!sideEl.classList.contains('open'))return;sideEl.classList.remove('open');burger.setAttribute('aria-expanded','false');disarmReset()}
+burger.onclick=()=>sideEl.classList.contains('open')?closeSide():openSide();
+document.getElementById('sclose').onclick=()=>{closeSide();burger.focus()};
+document.getElementById('scrim').onclick=closeSide;
+
+/* ---------- agrandissement du schéma ---------- */
+const zoomEl=document.getElementById('zoom');
+function openZoom(){const c=svg.cloneNode(true);c.removeAttribute('id');const b=zoomEl.querySelector('.zbody');b.innerHTML='';b.appendChild(c);zoomEl.hidden=false;document.body.classList.add('noscroll');document.getElementById('zclose').focus()}
+function closeZoom(){if(zoomEl.hidden)return;zoomEl.hidden=true;document.body.classList.remove('noscroll');zoomEl.querySelector('.zbody').innerHTML='';document.getElementById('zoombtn').focus()}
+document.getElementById('zoombtn').onclick=openZoom;
+document.getElementById('zclose').onclick=closeZoom;
+zoomEl.onclick=e=>{if(e.target===zoomEl)closeZoom()};
+
+/* ---------- lecteur ---------- */
+let CUR=null;
+const mainEl=document.getElementById('main'),pageEl=document.getElementById('page');
+function setView(v){document.body.dataset.view=v;if(v!=='ex')delete document.body.dataset.tab}
+function setVisibility(){svg.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('show',inRange(e.dataset.s,step)))}
+function renderStep(){
+  if(!SC||!SC.steps)return;
+  const st=SC.steps[step];
+  document.getElementById('stepbody').innerHTML=`<h3>${st.t}</h3>${st.h}`;
+  setVisibility();if(SC.on)SC.on(step);
+  const dots=document.getElementById('dots');dots.innerHTML='';
+  SC.steps.forEach((_,i)=>{const d=document.createElement('i');d.className=i===step?'on':(i<step?'done':'');d.title='Étape '+(i+1);d.setAttribute('role','button');d.setAttribute('aria-label','Étape '+(i+1));if(i===step)d.setAttribute('aria-current','step');d.onclick=()=>{if(LOCK)return;step=i;renderStep()};dots.appendChild(d)});
+  document.getElementById('prev').disabled=LOCK||step===0;document.getElementById('next').disabled=LOCK||step===SC.steps.length-1;
+  document.getElementById('ptitle').innerHTML=`<span class="stp">Étape</span><span class="frac sm" aria-label="Étape ${step+1} sur ${SC.steps.length}"><b>${step+1}</b><i>/</i><b>${SC.steps.length}</b></span>`;
+  if(SC.id===CUR&&ORDER.includes(CUR))store('set','laststep',step);
+  if(step===SC.steps.length-1)markDone(SC.id);
+}
+const LABS={};const glEl=document.getElementById('gl');
+function goto(id){
+  stopAuto();clearExercise();closeZoom();M3.stop();LN++;document.body.dataset.fig='';disarmReset();CUR=id;
+  if(VIEWS[id]){
+    SC=null;mainEl.style.display='none';pageEl.style.display='block';
+    document.getElementById('crumb').innerHTML=`<b>${VIEWS[id].title}</b>`;
+    pageEl.innerHTML=VIEWS[id].html();bindReset();setView(id==='home'?'home':'hub');
+  }else{
+    const i=ORDER.indexOf(id);
+    document.getElementById('crumb').innerHTML=GRP[id]+' › <b>'+NAME[id]+'</b>';
+    document.getElementById('sprev').style.visibility=i>0?'visible':'hidden';
+    document.getElementById('snext').style.visibility=i<ORDER.length-1?'visible':'hidden';
+    if(!['qcm','exam','badges'].includes(id))store('set','last',id);
+    if(PAGES[id]){
+      if(!['qcm','exam','j1','j2','j3','j4','j5','j6'].includes(id))markDone(id);
+      mainEl.style.display='none';pageEl.style.display='block';pageEl.innerHTML=PAGES[id].html();PAGES[id].init&&PAGES[id].init();setView('page');
+    }else{
+      pageEl.style.display='none';mainEl.style.display='';
+      SC=BYID[id];step=0;document.body.dataset.fig=SC.both?'both':SC.gl?'gl':'';
+      document.getElementById('stitle').textContent=SC.title;
+      svg.setAttribute('viewBox',SC.vb||'0 0 780 340');labbox.innerHTML='';clear();
+      const lab=!!SC.lab;
+      ['prev','next','replay','auto','dots'].forEach(k=>document.getElementById(k).style.display=lab?'none':'');
+      document.getElementById('ptitle').textContent=lab?'Laboratoire':'Étape 1';
+      if(lab){setView('lab');SC.run();svg.querySelectorAll('[data-s]').forEach(e=>e.classList.add('show'));if(!SC.own)markDone(id)}
+      else if(EXIDS.includes(id)){setView('ex');SC.build();setupExercise(id);setExTab('enonce')}
+      else{setView('scene');SC.build();renderStep()}
+    }
+  }
+  renderMenu();
+  try{history.replaceState(null,'','#s='+id)}catch(e){}
+  window.scrollTo(0,0);
+}
+function go(d){if(LOCK||!SC||!SC.steps||pageEl.style.display==='block')return;if(document.body.dataset.view==='ex'&&EXTAB!=='corr')return;step=Math.max(0,Math.min(SC.steps.length-1,step+d));renderStep()}
+function stopAuto(){if(timer){clearInterval(timer);timer=null}const a=document.getElementById('auto');a.innerHTML=IC('play')+'Lecture auto';a.setAttribute('aria-pressed','false')}
+document.getElementById('prev').onclick=()=>{stopAuto();go(-1)};
+document.getElementById('next').onclick=()=>{stopAuto();go(1)};
+document.getElementById('replay').onclick=()=>{if(LOCK)return;stopAuto();step=0;if(document.body.dataset.view==='ex'&&SC.steps.length>1)step=1;renderStep()};
+document.getElementById('auto').onclick=()=>{if(LOCK)return;if(timer){stopAuto();return}
+  const a=document.getElementById('auto');a.innerHTML=IC('pause')+'Pause';a.setAttribute('aria-pressed','true');if(step>=SC.steps.length-1)step=0;renderStep();
+  timer=setInterval(()=>{if(step>=SC.steps.length-1){stopAuto();return}go(1)},5000)};
+document.getElementById('sprev').onclick=()=>{const i=ORDER.indexOf(CUR);if(i>0)goto(ORDER[i-1])};
+document.getElementById('snext').onclick=()=>{const i=ORDER.indexOf(CUR);if(i<ORDER.length-1)goto(ORDER[i+1])};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!zoomEl.hidden){closeZoom();return}if(sideEl.classList.contains('open')){closeSide();burger.focus();return}}
+  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
+  if(e.key==='ArrowRight'){stopAuto();go(1)}else if(e.key==='ArrowLeft'){stopAuto();go(-1)}});
+
+/* ---------- recommencer la progression (double clic de confirmation) ---------- */
+const RESET_LBL=()=>IC('rotate-ccw')+'<span>Recommencer ma progression</span>';
+let resetT=null;
+function disarmReset(){clearTimeout(resetT);document.querySelectorAll('[data-reset]').forEach(b=>{b.classList.remove('sure');b.innerHTML=RESET_LBL()})}
+function bindReset(){document.querySelectorAll('[data-reset]').forEach(b=>{if(b.dataset.bound)return;b.dataset.bound=1;b.innerHTML=RESET_LBL();b.setAttribute('aria-live','polite');
+  b.onclick=()=>{
+    if(!b.classList.contains('sure')){disarmReset();b.classList.add('sure');b.innerHTML=IC('triangle-alert')+'<span>Cliquer encore pour tout effacer</span>';resetT=setTimeout(disarmReset,4000);return}
+    disarmReset();
+    try{Object.keys(localStorage).filter(k=>k.indexOf('rjm:')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    Object.keys(MEM).forEach(k=>delete MEM[k]);
+    closeSide();goto('home')}})}
+
+/* ---------- démarrage ---------- */
+paintIcons();bindReset();
+(function(){
+  const hm=location.hash.match(/s=([a-z0-9]+)(?:&t=(\d+))?/);
+  const id=hm&&(ORDER.includes(hm[1])||VIEWS[hm[1]])?hm[1]:'home';
+  goto(id);
+  if(hm&&hm[2]&&SC&&SC.steps&&!PAGES[id]&&!VIEWS[id]){step=Math.min(+hm[2],SC.steps.length-1);renderStep()}
+})();
+</script>
+<script src="../assets/track.js?v=d4cf13af"></script>
+</body>
+</html>
